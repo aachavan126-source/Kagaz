@@ -13,6 +13,7 @@ const { title, description, canonicalPath = '/', jsonLd } = Astro.props;
 const siteUrl = 'https://kagazready.in';
 const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
 const fullTitle = title.includes('KagazReady') ? title : `${title} | KagazReady.in`;
+const noIndex = process.env.SITE_NOINDEX === 'true';
 ---
 
 <!doctype html>
@@ -22,6 +23,7 @@ const fullTitle = title.includes('KagazReady') ? title : `${title} | KagazReady.
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <meta name="theme-color" content="#0f2942" />

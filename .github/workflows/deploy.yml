@@ -33,6 +33,7 @@ jobs:
         env:
           SITE_URL: https://aachavan126-source.github.io
           SITE_BASE: /Kagaz
+          SITE_NOINDEX: "true"
         run: npm run build
 
       - name: Upload Pages artifact
