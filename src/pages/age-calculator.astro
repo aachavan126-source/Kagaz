@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AgeTool from '../components/AgeTool.astro';
+import AdSlot from '../components/AdSlot.astro';
+---
+
+<Layout
+  title="Exam Age Eligibility Checker (SSC, UPSC, IBPS, RRB, State PSC)"
+  description="Check your exact age on any exam cutoff date with automatic OBC (+3 yrs), SC/ST (+5 yrs), and PwBD (+10/+13/+15 yrs) category relaxation."
+  canonicalPath="/age-calculator"
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <div class="mb-6">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900">Exam Age Eligibility Checker</h1>
+      <p class="text-slate-600 mt-2 max-w-2xl">
+        Calculate your exact age in years, months, and days on the exam’s cutoff date, including standard Indian category age relaxation.
+      </p>
+    </div>
+
+    <AgeTool minAge={18} maxAge={32} />
+
+    <AdSlot slotName="Age Tool Bottom" format="horizontal" />
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 space-y-4 text-slate-700 leading-relaxed">
+      <h2 class="text-xl font-bold text-navy-900">Standard Central Govt Age Relaxations</h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm">
+        <li><strong>General / EWS:</strong> No upper age relaxation (+0 years).</li>
+        <li><strong>OBC (Non-Creamy Layer):</strong> +3 years above General upper limit.</li>
+        <li><strong>SC / ST:</strong> +5 years above General upper limit.</li>
+        <li><strong>PwBD:</strong> +10 years (General), +13 years (OBC-NCL), +15 years (SC/ST).</li>
+      </ul>
+      <p class="text-xs text-slate-500">
+        State PSCs (like BPSC, UPPSC, MPSC) often have separate relaxation rules for female candidates and state domicile holders. Always confirm with the official notification PDF.
+      </p>
+    </div>
+  </section>
+</Layout>

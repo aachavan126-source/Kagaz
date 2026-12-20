@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Contact Us"
+  description="Get in touch with the KagazReady.in team to suggest a new exam preset, report an updated specification, or ask a question."
+  canonicalPath="/contact"
+>
+  <section class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mb-4">Contact Us</h1>
+    <p class="text-slate-600 mb-8">
+      Have a suggestion for a new State PSC / entrance exam preset, spotted an updated photo/signature rule, or want to report a bug? We would love to hear from you.
+    </p>
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Email Support</div>
+          <a href="mailto:hello@kagazready.in" class="text-navy-800 font-bold text-lg hover:text-accent-600 transition-colors">
+            hello@kagazready.in
+          </a>
+          <p class="text-xs text-slate-500 mt-1">Typical reply within 1–2 business days.</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Request an Exam Preset</div>
+          <p class="text-sm text-slate-700">
+            Email us the exam name and a link to the official notification PDF, and we will add a ready preset.
+          </p>
+        </div>
+      </div>
+
+      <form id="contact-form" class="space-y-4 pt-2 border-t border-slate-100">
+        <h2 class="text-lg font-bold text-navy-800">Send a Quick Message</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="c-name" class="block text-sm font-medium text-slate-700 mb-1">Your Name</label>
+            <input id="c-name" type="text" required placeholder="e.g. Rahul Sharma" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+          </div>
+          <div>
+            <label for="c-email" class="block text-sm font-medium text-slate-700 mb-1">Your Email</label>
+            <input id="c-email" type="email" required placeholder="you@example.com" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+          </div>
+        </div>
+        <div>
+          <label for="c-topic" class="block text-sm font-medium text-slate-700 mb-1">Subject / Exam Name</label>
+          <input id="c-topic" type="text" required placeholder="e.g. Request TNPSC preset or updated SSC rule" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+        </div>
+        <div>
+          <label for="c-msg" class="block text-sm font-medium text-slate-700 mb-1">Message</label>
+          <textarea id="c-msg" rows="4" required placeholder="Share details here..." class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800"></textarea>
+        </div>
+        <button type="submit" class="inline-flex items-center justify-center rounded-xl bg-navy-800 px-6 py-3 text-sm font-semibold text-white hover:bg-navy-700 transition-colors cursor-pointer">
+          Open in Email App
+        </button>
+        <p class="text-xs text-slate-500">
+          This opens your default email app addressed to <strong>hello@kagazready.in</strong> with your message pre-filled.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = (document.getElementById('c-name') as HTMLInputElement).value.trim();
+      const email = (document.getElementById('c-email') as HTMLInputElement).value.trim();
+      const topic = (document.getElementById('c-topic') as HTMLInputElement).value.trim();
+      const msg = (document.getElementById('c-msg') as HTMLTextAreaElement).value.trim();
+      const subject = encodeURIComponent(`[KagazReady] ${topic}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
+      window.location.href = `mailto:hello@kagazready.in?subject=${subject}&body=${body}`;
+    });
+  </script>
+</Layout>

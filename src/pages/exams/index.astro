@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { EXAMS } from '../data/exams';
+import { url } from '../utils/url';
+---
+
+<Layout
+  title="All Exam Photo & Signature Presets"
+  description="Browse all supported Indian competitive exam presets — SSC, UPSC, IBPS, RRB, NEET, JEE, BPSC, UPPSC, MPSC, and CTET."
+  canonicalPath="/exams"
+>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mb-2">All Supported Exam Presets</h1>
+    <p class="text-slate-600 mb-8 max-w-2xl">
+      Select your exam below to open its pre-configured photo, signature, declaration, and age-eligibility kit along with official size tables and rejection checklists.
+    </p>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {EXAMS.map((exam) => (
+        <a
+          href={url(`/exams/${exam.slug}`)}
+          class="group bg-white rounded-2xl border border-slate-200 p-5 hover:border-navy-700 hover:shadow-md transition-all flex flex-col justify-between gap-3"
+        >
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-accent-600 bg-accent-50 px-2.5 py-0.5 rounded-full">
+              {exam.category}
+            </span>
+            <h2 class="font-bold text-lg text-navy-900 mt-2 group-hover:text-accent-600 transition-colors">
+              {exam.name}
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">{exam.conductingBody}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-xs text-slate-600 flex items-center justify-between">
+            <span>Photo {exam.photo.minKB}–{exam.photo.maxKB} KB · Sign {exam.signature.minKB}–{exam.signature.maxKB} KB</span>
+            <span class="font-bold text-navy-800">→</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>

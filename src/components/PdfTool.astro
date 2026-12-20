@@ -1,0 +1,234 @@
+---
+interface Props {
+  defaultMaxKB?: number;
+}
+const { defaultMaxKB = 200 } = Astro.props;
+---
+
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" id="kr-pdf-tool">
+  <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-navy-800 text-white text-xs font-bold">PDF</span>
+      <h3 class="font-bold text-navy-900 text-sm sm:text-base">Document / Marksheet to Exact-Size PDF</h3>
+    </div>
+    <span class="inline-flex items-center gap-1.5 text-xs font-medium text-ready-600 bg-ready-50 border border-emerald-200 rounded-full px-2.5 py-1">
+      <span class="h-1.5 w-1.5 rounded-full bg-ready-600"></span>
+      Runs locally — zero upload
+    </span>
+  </div>
+
+  <div class="p-5 sm:p-6 space-y-5">
+    <label
+      id="pdf-dropzone"
+      class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-navy-700 hover:bg-slate-50 transition-colors rounded-xl p-8 text-center cursor-pointer"
+    >
+      <input type="file" accept="image/jpeg,image/png,image/webp" multiple class="sr-only" id="pdf-files" />
+      <svg class="h-9 w-9 text-navy-700 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+      </svg>
+      <span class="text-sm font-semibold text-navy-900" id="pdf-upload-label">
+        Tap to select 1 or more document photos (Marksheet, Aadhaar, Certificate)
+      </span>
+      <span class="text-xs text-slate-500 mt-1">Converts &amp; merges into a clean A4 PDF under your exact KB limit</span>
+    </label>
+
+    <div class="grid sm:grid-cols-3 gap-4 items-end">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Target Max PDF Size</label>
+        <select id="pdf-target-kb" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-800">
+          <option value="50" selected={defaultMaxKB === 50}>Under 50 KB</option>
+          <option value="100" selected={defaultMaxKB === 100}>Under 100 KB (BPSC / Strict)</option>
+          <option value="200" selected={defaultMaxKB === 200}>Under 200 KB (Standard)</option>
+          <option value="300" selected={defaultMaxKB === 300}>Under 300 KB (UPSC / NTA)</option>
+          <option value="500" selected={defaultMaxKB === 500}>Under 500 KB (MPSC / Bank)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Color Mode</label>
+        <select id="pdf-color-mode" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-800">
+          <option value="color">Original Colour</option>
+          <option value="grayscale">Scan Grayscale (Smaller PDF)</option>
+        </select>
+      </div>
+      <button
+        type="button"
+        id="pdf-generate-btn"
+        disabled
+        class="w-full rounded-xl bg-navy-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm py-2.5 px-4 hover:bg-navy-700 transition-colors cursor-pointer"
+      >
+        Build &amp; Compress PDF
+      </button>
+    </div>
+
+    <div id="pdf-list" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-700 space-y-1"></div>
+
+    <div id="pdf-result" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="text-sm font-bold text-emerald-900" id="pdf-result-title">PDF Ready!</div>
+        <div class="text-xs text-emerald-800 mt-0.5" id="pdf-result-meta">—</div>
+      </div>
+      <button
+        type="button"
+        id="pdf-download-btn"
+        class="rounded-xl bg-ready-600 hover:bg-emerald-700 text-white font-bold text-sm px-5 py-2.5 cursor-pointer transition-colors"
+      >
+        Download PDF
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { PDFDocument } from 'pdf-lib';
+
+  const fileInput = document.getElementById('pdf-files') as HTMLInputElement;
+  const uploadLabel = document.getElementById('pdf-upload-label') as HTMLElement;
+  const targetKbSelect = document.getElementById('pdf-target-kb') as HTMLSelectElement;
+  const colorSelect = document.getElementById('pdf-color-mode') as HTMLSelectElement;
+  const generateBtn = document.getElementById('pdf-generate-btn') as HTMLButtonElement;
+  const listEl = document.getElementById('pdf-list') as HTMLElement;
+  const resultEl = document.getElementById('pdf-result') as HTMLElement;
+  const resultTitle = document.getElementById('pdf-result-title') as HTMLElement;
+  const resultMeta = document.getElementById('pdf-result-meta') as HTMLElement;
+  const downloadBtn = document.getElementById('pdf-download-btn') as HTMLButtonElement;
+
+  let selectedFiles: File[] = [];
+  let generatedBytes: Uint8Array | null = null;
+
+  function loadImageFromFile(file: File): Promise<HTMLImageElement> {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        resolve(img);
+      };
+      img.onerror = reject;
+      img.src = url;
+    });
+  }
+
+  async function buildPdf(maxWidth: number, quality: number, grayscale: boolean): Promise<Uint8Array> {
+    const pdfDoc = await PDFDocument.create();
+    for (const file of selectedFiles) {
+      const img = await loadImageFromFile(file);
+      const scale = Math.min(1, maxWidth / img.naturalWidth);
+      const w = Math.max(200, Math.round(img.naturalWidth * scale));
+      const h = Math.max(200, Math.round(img.naturalHeight * scale));
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d')!;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+
+      if (grayscale) {
+        const id = ctx.getImageData(0, 0, w, h);
+        const d = id.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          // gentle contrast bump for crisp text
+          const boosted = Math.min(255, Math.max(0, (g - 128) * 1.18 + 136));
+          d[i] = boosted;
+          d[i + 1] = boosted;
+          d[i + 2] = boosted;
+        }
+        ctx.putImageData(id, 0, 0);
+      }
+
+      const dataUrl = canvas.toDataURL('image/jpeg', quality);
+      const jpgBytes = await fetch(dataUrl).then((r) => r.arrayBuffer());
+      const embedded = await pdfDoc.embedJpg(jpgBytes);
+
+      // Fit cleanly onto standard A4 page (595 x 842 pt)
+      const isLandscape = w > h;
+      const pageW = isLandscape ? 842 : 595;
+      const pageH = isLandscape ? 595 : 842;
+      const margin = 20;
+      const fit = Math.min((pageW - margin * 2) / w, (pageH - margin * 2) / h);
+      const drawW = w * fit;
+      const drawH = h * fit;
+
+      const page = pdfDoc.addPage([pageW, pageH]);
+      page.drawImage(embedded, {
+        x: (pageW - drawW) / 2,
+        y: (pageH - drawH) / 2,
+        width: drawW,
+        height: drawH,
+      });
+    }
+    return pdfDoc.save();
+  }
+
+  fileInput?.addEventListener('change', () => {
+    selectedFiles = Array.from(fileInput.files || []);
+    if (!selectedFiles.length) return;
+    uploadLabel.textContent = `${selectedFiles.length} image(s) selected`;
+    listEl.innerHTML = selectedFiles.map((f, i) => `<div><strong>${i + 1}.</strong> ${f.name} (${(f.size / 1024).toFixed(0)} KB)</div>`).join('');
+    listEl.classList.remove('hidden');
+    generateBtn.disabled = false;
+    resultEl.classList.add('hidden');
+  });
+
+  generateBtn?.addEventListener('click', async () => {
+    if (!selectedFiles.length) return;
+    generateBtn.disabled = true;
+    generateBtn.textContent = 'Compressing…';
+
+    const targetKB = parseInt(targetKbSelect.value, 10) || 200;
+    const targetBytes = targetKB * 1024;
+    const grayscale = colorSelect.value === 'grayscale';
+
+    // Progressive dimension & quality ladder to stay under targetKB while preserving legibility
+    const attempts: [number, number][] = [
+      [1400, 0.78],
+      [1200, 0.68],
+      [1000, 0.58],
+      [900, 0.48],
+      [800, 0.40],
+      [700, 0.34],
+      [600, 0.28],
+      [500, 0.22],
+    ];
+
+    let best: Uint8Array | null = null;
+    for (const [w, q] of attempts) {
+      const bytes = await buildPdf(w, q, grayscale);
+      best = bytes;
+      if (bytes.byteLength <= targetBytes) break;
+    }
+
+    generatedBytes = best;
+    const kb = (generatedBytes!.byteLength / 1024).toFixed(1);
+    const ok = generatedBytes!.byteLength <= targetBytes;
+
+    resultEl.classList.remove('hidden');
+    if (ok) {
+      resultEl.className = 'rounded-xl border border-emerald-200 bg-emerald-50 p-4 flex flex-wrap items-center justify-between gap-4';
+      resultTitle.textContent = `✅ PDF Ready — ${kb} KB`;
+      resultMeta.textContent = `${selectedFiles.length} page(s) · Fits strictly under ${targetKB} KB.`;
+    } else {
+      resultEl.className = 'rounded-xl border border-amber-200 bg-amber-50 p-4 flex flex-wrap items-center justify-between gap-4';
+      resultTitle.textContent = `⚠️ Smallest achieved: ${kb} KB`;
+      resultMeta.textContent = `Try "Scan Grayscale" or split pages into separate PDFs to fit under ${targetKB} KB.`;
+    }
+
+    generateBtn.disabled = false;
+    generateBtn.textContent = 'Build & Compress PDF';
+  });
+
+  downloadBtn?.addEventListener('click', () => {
+    if (!generatedBytes) return;
+    const blob = new Blob([generatedBytes], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'kagazready-document.pdf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+</script>

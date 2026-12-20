@@ -1,0 +1,127 @@
+---
+interface Props {
+  minAge?: number;
+  maxAge?: number;
+  cutoffNote?: string;
+}
+
+const {
+  minAge = 21,
+  maxAge = 32,
+  cutoffNote = 'Standard central govt relaxation shown as a helpful estimate. Always confirm exact dates in the official notification PDF.',
+} = Astro.props;
+---
+
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" id="kr-age-tool">
+  <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+    <h3 class="font-bold text-navy-900 text-sm sm:text-base">📅 Exam Age Eligibility Checker</h3>
+    <span class="text-xs font-medium text-slate-500">With Category Relaxation</span>
+  </div>
+
+  <div class="p-5 sm:p-6 space-y-5">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Date of Birth</label>
+        <input id="age-dob" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-800" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">As-on Cutoff Date</label>
+        <input id="age-cutoff" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-800" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">General Age Limit</label>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="age-min" type="number" min="14" max="60" value={minAge} placeholder="Min" class="w-full rounded-lg border border-slate-300 px-2.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-navy-800" />
+          <input id="age-max" type="number" min="18" max="99" value={maxAge} placeholder="Max" class="w-full rounded-lg border border-slate-300 px-2.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-navy-800" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Category Relaxation</label>
+        <select id="age-cat" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-800">
+          <option value="0">General / EWS (+0 yrs)</option>
+          <option value="3">OBC-NCL (+3 yrs)</option>
+          <option value="5">SC / ST (+5 yrs)</option>
+          <option value="10">PwBD General (+10 yrs)</option>
+          <option value="13">PwBD + OBC (+13 yrs)</option>
+          <option value="15">PwBD + SC/ST (+15 yrs)</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="age-output" class="hidden rounded-xl border p-4 space-y-1">
+      <div class="text-lg font-extrabold" id="age-verdict">—</div>
+      <div class="text-sm font-medium" id="age-exact">—</div>
+      <div class="text-xs opacity-80" id="age-range-note">—</div>
+    </div>
+
+    <p class="text-xs text-slate-500">{cutoffNote}</p>
+  </div>
+</div>
+
+<script>
+  const dobEl = document.getElementById('age-dob') as HTMLInputElement;
+  const cutoffEl = document.getElementById('age-cutoff') as HTMLInputElement;
+  const minEl = document.getElementById('age-min') as HTMLInputElement;
+  const maxEl = document.getElementById('age-max') as HTMLInputElement;
+  const catEl = document.getElementById('age-cat') as HTMLSelectElement;
+  const outEl = document.getElementById('age-output') as HTMLElement;
+  const verdictEl = document.getElementById('age-verdict') as HTMLElement;
+  const exactEl = document.getElementById('age-exact') as HTMLElement;
+  const rangeEl = document.getElementById('age-range-note') as HTMLElement;
+
+  if (cutoffEl && !cutoffEl.value) {
+    cutoffEl.value = new Date().toISOString().split('T')[0];
+  }
+
+  function calcAge() {
+    if (!dobEl.value || !cutoffEl.value) return;
+    const dob = new Date(dobEl.value + 'T00:00:00');
+    const cut = new Date(cutoffEl.value + 'T00:00:00');
+    if (dob > cut) {
+      outEl.className = 'rounded-xl border border-rose-200 bg-rose-50 text-rose-900 p-4 space-y-1';
+      verdictEl.textContent = 'Date of Birth must be before the cutoff date.';
+      exactEl.textContent = '';
+      rangeEl.textContent = '';
+      return;
+    }
+
+    let years = cut.getFullYear() - dob.getFullYear();
+    let months = cut.getMonth() - dob.getMonth();
+    let days = cut.getDate() - dob.getDate();
+
+    if (days < 0) {
+      months -= 1;
+      const prevMonth = new Date(cut.getFullYear(), cut.getMonth(), 0);
+      days += prevMonth.getDate();
+    }
+    if (months < 0) {
+      years -= 1;
+      months += 12;
+    }
+
+    const minAge = parseInt(minEl.value, 10) || 18;
+    const baseMax = parseInt(maxEl.value, 10) || 32;
+    const relax = parseInt(catEl.value, 10) || 0;
+    const effectiveMax = baseMax >= 99 ? 99 : baseMax + relax;
+
+    const tooYoung = years < minAge;
+    const tooOld = baseMax < 99 && (years > effectiveMax || (years === effectiveMax && (months > 0 || days > 0)));
+    const eligible = !tooYoung && !tooOld;
+
+    outEl.className = eligible
+      ? 'rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 p-4 space-y-1'
+      : 'rounded-xl border border-rose-200 bg-rose-50 text-rose-900 p-4 space-y-1';
+
+    verdictEl.textContent = eligible ? '✅ Likely Eligible Based on Age' : '❌ Outside Age Limit';
+    exactEl.textContent = `Exact age on cutoff date: ${years} years, ${months} months, ${days} days`;
+    rangeEl.textContent =
+      baseMax >= 99
+        ? `Minimum required age: ${minAge} years (No upper age limit)`
+        : `Allowed range with selected relaxation: ${minAge} to ${effectiveMax} years`;
+  }
+
+  [dobEl, cutoffEl, minEl, maxEl, catEl].forEach((el) => {
+    el?.addEventListener('input', calcAge);
+    el?.addEventListener('change', calcAge);
+  });
+</script>

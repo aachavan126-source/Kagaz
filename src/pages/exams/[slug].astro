@@ -1,0 +1,261 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ImageTool from '../../components/ImageTool.astro';
+import AgeTool from '../../components/AgeTool.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { EXAMS, type ExamPreset, type SpecItem } from '../../data/exams';
+import { url } from '../../utils/url';
+
+export function getStaticPaths() {
+  return EXAMS.map((exam) => ({
+    params: { slug: exam.slug },
+    props: { exam },
+  }));
+}
+
+interface Props {
+  exam: ExamPreset;
+}
+
+const { exam } = Astro.props;
+
+const allSpecs: { item: SpecItem; mode: 'photo' | 'signature'; fit: 'cover' | 'contain' }[] = [
+  { item: exam.photo, mode: 'photo', fit: 'cover' },
+  { item: exam.signature, mode: 'signature', fit: 'contain' },
+  ...(exam.extra || []).map((x) => ({
+    item: x,
+    mode: (x.label.toLowerCase().includes('postcard') ? 'photo' : 'signature') as 'photo' | 'signature',
+    fit: (x.label.toLowerCase().includes('postcard') ? 'cover' : 'contain') as 'cover' | 'contain',
+  })),
+];
+
+const related = EXAMS.filter((e) => e.slug !== exam.slug).slice(0, 4);
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: exam.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://kagazready.in/' },
+    { '@type': 'ListItem', position: 2, name: 'Exams', item: 'https://kagazready.in/exams' },
+    { '@type': 'ListItem', position: 3, name: exam.shortName, item: `https://kagazready.in/exams/${exam.slug}` },
+  ],
+};
+---
+
+<Layout
+  title={`${exam.name} Resizer (${exam.photo.minKB}–${exam.photo.maxKB} KB)`}
+  description={exam.summary}
+  canonicalPath={`/exams/${exam.slug}`}
+  jsonLd={[faqJsonLd, breadcrumbJsonLd]}
+>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <!-- Breadcrumbs -->
+    <nav class="text-xs text-slate-500 mb-4 flex items-center gap-2">
+      <a href={url('/')} class="hover:text-navy-800">Home</a>
+      <span>/</span>
+      <a href={url('/exams')} class="hover:text-navy-800">Exams</a>
+      <span>/</span>
+      <span class="text-navy-800 font-semibold">{exam.shortName}</span>
+    </nav>
+
+    <!-- Title Block -->
+    <div class="mb-6">
+      <div class="inline-flex items-center gap-2 mb-2">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-accent-600 bg-accent-50 border border-orange-200 px-2.5 py-0.5 rounded-full">
+          {exam.category}
+        </span>
+        <span class="text-xs text-slate-500">{exam.conductingBody}</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-navy-900">{exam.name} Resizer</h1>
+      <p class="text-slate-600 mt-2 max-w-3xl text-sm sm:text-base">{exam.summary}</p>
+    </div>
+
+    <!-- Preset Tabs -->
+    <div class="flex flex-wrap gap-2 mb-4" id="exam-tabs">
+      {allSpecs.map((s, idx) => (
+        <button
+          type="button"
+          class={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors cursor-pointer ${
+            idx === 0
+              ? 'bg-navy-800 text-white border-navy-800'
+              : 'bg-white text-slate-700 border-slate-300 hover:border-navy-800'
+          }`}
+          data-label={`${exam.shortName} — ${s.item.label}`}
+          data-w={s.item.widthPx}
+          data-h={s.item.heightPx}
+          data-min={s.item.minKB}
+          data-max={s.item.maxKB}
+          data-mode={s.mode}
+          data-fit={s.fit}
+          data-nd={s.item.nameDateDefault ? '1' : '0'}
+        >
+          {s.item.label} ({s.item.minKB}–{s.item.maxKB} KB)
+        </button>
+      ))}
+    </div>
+
+    <!-- Live Tool -->
+    <ImageTool
+      id={`tool-${exam.slug}`}
+      mode="photo"
+      defaultLabel={`${exam.shortName} — ${exam.photo.label}`}
+      defaultWidth={exam.photo.widthPx}
+      defaultHeight={exam.photo.heightPx}
+      defaultMinKB={exam.photo.minKB}
+      defaultMaxKB={exam.photo.maxKB}
+      defaultNameDate={Boolean(exam.photo.nameDateDefault)}
+      defaultFit="cover"
+      examSlug={exam.slug}
+    />
+
+    <AdSlot slotName={`${exam.shortName} After Tool`} format="horizontal" />
+
+    <!-- Official Specs Table -->
+    <div class="mt-8 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <h2 class="text-xl font-extrabold text-navy-900 mb-4">
+        {exam.shortName} Official Upload Specifications
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left border border-slate-200 rounded-xl overflow-hidden">
+          <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-600">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Document</th>
+              <th class="px-4 py-3 font-semibold">Dimensions</th>
+              <th class="px-4 py-3 font-semibold">File Size</th>
+              <th class="px-4 py-3 font-semibold">Format</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {allSpecs.map(({ item }) => (
+              <tr>
+                <td class="px-4 py-3 font-semibold text-navy-900">
+                  {item.label}
+                  <div class="text-xs font-normal text-slate-500 mt-0.5">{item.notes}</div>
+                </td>
+                <td class="px-4 py-3 text-slate-700 whitespace-nowrap">
+                  {item.widthPx} × {item.heightPx} px
+                  <div class="text-xs text-slate-500">{item.cmSize}</div>
+                </td>
+                <td class="px-4 py-3 font-semibold text-ready-600 whitespace-nowrap">
+                  {item.minKB} – {item.maxKB} KB
+                </td>
+                <td class="px-4 py-3 text-slate-700">{item.format}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 flex flex-wrap items-center justify-between gap-3">
+        <span><strong>PDF Documents:</strong> {exam.pdfNote}</span>
+        <a href={url('/pdf-compressor')} class="text-accent-600 font-bold hover:underline shrink-0">Open PDF Tool →</a>
+      </div>
+      <p class="text-[11px] text-slate-500 mt-3">
+        Note: Specs are based on standard recent notifications. Always double-check the latest official {exam.shortName} notification PDF before submitting your form.
+      </p>
+    </div>
+
+    <!-- Common Rejection Mistakes & Do's / Don'ts -->
+    <div class="grid md:grid-cols-2 gap-6 mt-8">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="text-lg font-extrabold text-navy-900 mb-3">⚠️ Common Rejection Mistakes</h2>
+        <ul class="space-y-2.5 text-sm text-slate-700">
+          {exam.mistakes.map((m) => (
+            <li class="flex items-start gap-2">
+              <span class="text-amber-600 font-bold mt-0.5">•</span>
+              <span>{m}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-emerald-800 mb-2">✅ Do’s</h2>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            {exam.dos.map((d) => (
+              <li class="flex items-start gap-2"><span class="text-ready-600 font-bold">✓</span><span>{d}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div class="pt-3 border-t border-slate-100">
+          <h2 class="text-lg font-extrabold text-rose-800 mb-2">❌ Don’ts</h2>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            {exam.donts.map((d) => (
+              <li class="flex items-start gap-2"><span class="text-rose-600 font-bold">✕</span><span>{d}</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Embedded Age Checker -->
+    <div class="mt-8">
+      <AgeTool minAge={exam.ageDefaults.minAge} maxAge={exam.ageDefaults.maxAge} cutoffNote={exam.ageDefaults.cutoffNote} />
+    </div>
+
+    <!-- FAQs -->
+    <div class="mt-8 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <h2 class="text-xl font-extrabold text-navy-900 mb-4">Frequently Asked Questions ({exam.shortName})</h2>
+      <div class="divide-y divide-slate-200">
+        {exam.faqs.map((faq) => (
+          <details class="py-3.5 group">
+            <summary class="font-semibold text-navy-900 text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>{faq.q}</span>
+              <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+
+    <!-- Related Exams -->
+    <div class="mt-10">
+      <h2 class="text-lg font-extrabold text-navy-900 mb-4">Other Exam Form Kits</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {related.map((r) => (
+          <a href={url(`/exams/${r.slug}`)} class="bg-white rounded-xl border border-slate-200 p-4 hover:border-navy-700 transition-colors">
+            <div class="text-xs font-bold text-accent-600">{r.category}</div>
+            <div class="font-bold text-navy-900 text-sm mt-0.5">{r.shortName}</div>
+            <div class="text-xs text-slate-500 mt-1">Photo {r.photo.minKB}–{r.photo.maxKB} KB</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const tabs = document.querySelectorAll<HTMLButtonElement>('#exam-tabs button');
+    const tool = document.querySelector<HTMLElement>('.kr-img-tool');
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabs.forEach((t) => {
+          const isActive = t === btn;
+          t.className = isActive
+            ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors cursor-pointer bg-navy-800 text-white border-navy-800'
+            : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-navy-800';
+        });
+        (tool as any)?.__applyPreset?.({
+          label: btn.dataset.label,
+          widthPx: Number(btn.dataset.w),
+          heightPx: Number(btn.dataset.h),
+          minKB: Number(btn.dataset.min),
+          maxKB: Number(btn.dataset.max),
+          mode: btn.dataset.mode,
+          fit: btn.dataset.fit,
+          nameDate: btn.dataset.nd === '1',
+        });
+      });
+    });
+  </script>
+</Layout>

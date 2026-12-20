@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PdfTool from '../components/PdfTool.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Document to Exact-Size PDF Compressor — KagazReady.in',
+  applicationCategory: 'UtilityApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+};
+---
+
+<Layout
+  title="Free PDF Compressor for Exam Forms (Under 100 KB / 200 KB / 300 KB)"
+  description="Convert and compress marksheets, Aadhaar, Caste & Domicile certificate photos into a clean A4 PDF strictly under 100 KB, 200 KB, or 300 KB — 100% private in your browser."
+  canonicalPath="/pdf-compressor"
+  jsonLd={jsonLd}
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <div class="mb-6">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900">PDF Document Builder &amp; Compressor</h1>
+      <p class="text-slate-600 mt-2 max-w-2xl">
+        Combine 1 or more photos of your 10th/12th marksheet, Aadhaar, Caste, Income, or Domicile certificate into a clean A4 PDF strictly under your portal’s KB limit.
+      </p>
+    </div>
+
+    <PdfTool defaultMaxKB={200} />
+
+    <AdSlot slotName="PDF Tool Bottom" format="horizontal" />
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 space-y-4 text-slate-700 leading-relaxed">
+      <h2 class="text-xl font-bold text-navy-900">Common Govt Portal PDF Size Limits</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left border border-slate-200 rounded-xl overflow-hidden">
+          <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-600">
+            <tr>
+              <th class="px-4 py-2.5">Exam / Portal</th>
+              <th class="px-4 py-2.5">Typical Document PDF Limit</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><td class="px-4 py-2.5 font-medium">BPSC (Certificates)</td><td class="px-4 py-2.5">Under 100 KB</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">UPSC (Photo ID Proof)</td><td class="px-4 py-2.5">20 KB – 300 KB</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">NEET UG / JEE Main (Category/10th)</td><td class="px-4 py-2.5">50 KB – 300 KB</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">MPSC / IBPS / Railways</td><td class="px-4 py-2.5">Under 300 KB – 500 KB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-500">
+        Tip: If a multi-page marksheet refuses to fit under 100 KB in colour, switch Color Mode to <strong>Scan Grayscale</strong> — text becomes sharper and file size drops significantly.
+      </p>
+    </div>
+  </section>
+</Layout>

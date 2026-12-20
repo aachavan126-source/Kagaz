@@ -1,0 +1,710 @@
+export interface SpecItem {
+  label: string;
+  widthPx: number;
+  heightPx: number;
+  cmSize: string;
+  minKB: number;
+  maxKB: number;
+  format: 'JPG' | 'PDF';
+  nameDateDefault?: boolean;
+  notes: string;
+}
+
+export interface ExamFAQ {
+  q: string;
+  a: string;
+}
+
+export interface ExamPreset {
+  slug: string;
+  name: string;
+  shortName: string;
+  category: 'National' | 'Banking' | 'Railways' | 'Entrance' | 'State PSC' | 'Teaching';
+  conductingBody: string;
+  summary: string;
+  popular: boolean;
+  photo: SpecItem;
+  signature: SpecItem;
+  extra?: SpecItem[];
+  pdfNote: string;
+  ageDefaults: {
+    minAge: number;
+    maxAge: number;
+    cutoffNote: string;
+  };
+  mistakes: string[];
+  dos: string[];
+  donts: string[];
+  faqs: ExamFAQ[];
+}
+
+export const EXAMS: ExamPreset[] = [
+  {
+    slug: 'ssc-cgl-chsl',
+    name: 'SSC CGL / CHSL Photo & Signature',
+    shortName: 'SSC CGL/CHSL',
+    category: 'National',
+    conductingBody: 'Staff Selection Commission (SSC)',
+    summary:
+      'Resize your passport photo and signature to exact SSC CGL, CHSL, MTS, and GD dimensions and strict KB limits — ready for upload without rejection.',
+    popular: true,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 20,
+      maxKB: 50,
+      format: 'JPG',
+      nameDateDefault: false,
+      notes: 'Clear light background, front-facing, both ears visible, no cap or dark glasses. Keep a clean version if the portal uses live webcam capture.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 315,
+      heightPx: 158,
+      cmSize: '4.0 cm × 2.0 cm',
+      minKB: 10,
+      maxKB: 20,
+      format: 'JPG',
+      notes: 'Sign on plain white unruled paper with black or dark blue ink. Avoid ALL CAPS signatures and keep it crisp and legible.',
+    },
+    pdfNote: 'Supporting certificates (when requested during scrutiny/DV) are typically uploaded as clear PDFs under 100 KB–200 KB.',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 30,
+      cutoffNote: 'General limit varies by post (18–27, 20–30, or up to 32 years). Standard relaxation applies for OBC/SC/ST/PwD.',
+    },
+    mistakes: [
+      'Uploading a blurred or dark-background selfie instead of a proper passport photo.',
+      'Wearing spectacles with glare or sunglasses in the photograph.',
+      'Signature written in CAPITAL LETTERS (SSC explicitly rejects block-letter signatures).',
+      'Image file smaller than 20 KB or larger than 50 KB causing instant portal upload failure.',
+    ],
+    dos: [
+      'Use a plain white or light-coloured background with even lighting.',
+      'Keep your face centered, looking directly into the camera.',
+      'Crop tightly around the signature with clean white margins.',
+      'Save and upload strictly as a .jpg / .jpeg file.',
+    ],
+    donts: [
+      'Do not use heavy mobile beauty filters or tilted angles.',
+      'Do not upload a PNG or WebP screenshot renamed to .jpg.',
+      'Do not sign on ruled notebook paper or with a faint gel pen.',
+    ],
+    faqs: [
+      {
+        q: 'What is the exact photo size for SSC CGL and CHSL?',
+        a: 'SSC typically requires a JPEG photograph of 3.5 cm × 4.5 cm (around 276 × 354 px at 200 DPI) strictly between 20 KB and 50 KB.',
+      },
+      {
+        q: 'What is the SSC signature file size limit?',
+        a: 'The signature must be in JPEG format, roughly 4.0 cm × 2.0 cm, and strictly between 10 KB and 20 KB.',
+      },
+      {
+        q: 'Is Name and Date required on the SSC photo?',
+        a: 'Recent SSC notifications have moved to live photo capture on the portal and no longer require printing the date on uploaded photos, though you can still toggle the Name & Date strip if a specific post asks for it.',
+      },
+      {
+        q: 'Are my photos uploaded to KagazReady servers?',
+        a: 'No. All cropping, contrast cleanup, and KB compression run 100% inside your browser on your own device.',
+      },
+    ],
+  },
+  {
+    slug: 'upsc-cse',
+    name: 'UPSC CSE Photo & Signature',
+    shortName: 'UPSC CSE',
+    category: 'National',
+    conductingBody: 'Union Public Service Commission (UPSC)',
+    summary:
+      'Format your UPSC Civil Services, NDA, and CDS photograph (with optional Name & Date strip) and signature within exact 20 KB–300 KB and pixel bounds.',
+    popular: true,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 450,
+      heightPx: 550,
+      cmSize: 'Square/Portrait (350–1000 px)',
+      minKB: 20,
+      maxKB: 300,
+      format: 'JPG',
+      nameDateDefault: true,
+      notes: 'UPSC requires the face to occupy about 3/4th of the photo area, and recent cycles mandate printing your Name and Date of Photo (DOP) at the bottom.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 550,
+      heightPx: 250,
+      cmSize: '350–1000 px width',
+      minKB: 20,
+      maxKB: 300,
+      format: 'JPG',
+      notes: 'Clean black ink signature on white unruled paper, clear enough to be read easily on the admit card.',
+    },
+    pdfNote: 'Photo ID proof (Aadhaar, PAN, Voter ID, Passport, or DL) is required as a single PDF between 20 KB and 300 KB.',
+    ageDefaults: {
+      minAge: 21,
+      maxAge: 32,
+      cutoffNote: 'General category candidates must be 21–32 years as of 1 August of the exam year (relaxations for OBC/SC/ST/PwBD).',
+    },
+    mistakes: [
+      'Forgetting to add the candidate Name and Date of Photo (taken within the last 10 days of application start).',
+      'Photo dimensions falling below 350 px or exceeding 1000 px.',
+      'Uploading a photo where the face is too small or zoomed too far out.',
+      'Submitting a blurry ID proof PDF exceeding 300 KB.',
+    ],
+    dos: [
+      'Add a clean white bottom strip showing your full Name and Date of Photo.',
+      'Use a recent colour photograph with a plain white background.',
+      'Ensure your signature is crisp, dark, and properly cropped.',
+      'Compress your ID proof PDF below 300 KB while keeping text readable.',
+    ],
+    donts: [
+      'Do not cover your face or chin with the Name & Date text strip.',
+      'Do not use an outdated photograph older than allowed by the notification.',
+      'Do not submit password-protected PDFs for ID proof.',
+    ],
+    faqs: [
+      {
+        q: 'What is the UPSC photo pixel and KB requirement?',
+        a: 'UPSC accepts JPG images between 20 KB and 300 KB with width and height typically between 350 px and 1000 px (3:4 or 1:1 portrait framing works cleanly).',
+      },
+      {
+        q: 'How do I add Name and Date on my UPSC photo?',
+        a: 'Use the built-in Name & Date toggle in the tool above. It adds a crisp white bar below the image without hiding any part of your face.',
+      },
+      {
+        q: 'What size should the UPSC ID proof PDF be?',
+        a: 'The government photo ID PDF must be between 20 KB and 300 KB, unencrypted, and clearly readable.',
+      },
+    ],
+  },
+  {
+    slug: 'ibps-po-clerk',
+    name: 'IBPS PO / Clerk Photo, Signature & Thumb',
+    shortName: 'IBPS PO/Clerk',
+    category: 'Banking',
+    conductingBody: 'Institute of Banking Personnel Selection (IBPS)',
+    summary:
+      'Complete IBPS PO, Clerk, RRB, and SBI upload kit: Passport Photo, Signature, Left Thumb Impression, and Handwritten Declaration sized in seconds.',
+    popular: true,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 200,
+      heightPx: 230,
+      cmSize: '4.5 cm × 3.5 cm (200×230 px)',
+      minKB: 20,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Recent passport-style colour photo against a light/white background.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 140,
+      heightPx: 60,
+      cmSize: '140 × 60 px',
+      minKB: 10,
+      maxKB: 20,
+      format: 'JPG',
+      notes: 'Sign on white paper with black ink pen. Signature in CAPITAL LETTERS is not accepted.',
+    },
+    extra: [
+      {
+        label: 'Left Thumb Impression',
+        widthPx: 240,
+        heightPx: 240,
+        cmSize: '240 × 240 px (3×3 cm)',
+        minKB: 20,
+        maxKB: 50,
+        format: 'JPG',
+        notes: 'Use black or blue ink pad on plain white paper. Avoid smudging so ridges remain visible.',
+      },
+      {
+        label: 'Handwritten Declaration',
+        widthPx: 800,
+        heightPx: 400,
+        cmSize: '800 × 400 px (10×5 cm)',
+        minKB: 50,
+        maxKB: 100,
+        format: 'JPG',
+        notes: 'Write in English with black ink on white paper in your own handwriting (not capital letters).',
+      },
+    ],
+    pdfNote: 'Educational/category certificates are generally checked at document verification or uploaded as PDF under 500 KB.',
+    ageDefaults: {
+      minAge: 20,
+      maxAge: 30,
+      cutoffNote: 'IBPS PO is typically 20–30 years; IBPS Clerk is 20–28 years (relaxation applies for reserved categories).',
+    },
+    mistakes: [
+      'Mixing up the Left Thumb Impression and Signature files during upload.',
+      'Writing the Handwritten Declaration in ALL CAPS (leads to rejection).',
+      'Signature image larger than 20 KB or blurry because it was photographed from too far away.',
+      'Forgetting that IBPS requires exact 800 × 400 px for the handwritten declaration.',
+    ],
+    dos: [
+      'Use clean black ink for both signature and handwritten declaration.',
+      'Verify each file individually: Photo (20–50 KB), Sign (10–20 KB), Thumb (20–50 KB), Declaration (50–100 KB).',
+      'Use the signature contrast booster to make paper backgrounds pure white.',
+    ],
+    donts: [
+      'Do not use someone else’s handwriting for the declaration.',
+      'Do not upload a smudged or faint thumb impression.',
+    ],
+    faqs: [
+      {
+        q: 'What is the IBPS handwritten declaration size?',
+        a: 'IBPS specifies 800 × 400 pixels (about 10 cm × 5 cm at 200 DPI) in JPG format between 50 KB and 100 KB.',
+      },
+      {
+        q: 'What is the IBPS left thumb impression size?',
+        a: 'The left thumb impression should be 240 × 240 pixels in JPG format between 20 KB and 50 KB.',
+      },
+      {
+        q: 'Can I sign in capital letters for IBPS?',
+        a: 'No. IBPS strictly forbids signatures and declarations written in capital (block) letters.',
+      },
+    ],
+  },
+  {
+    slug: 'rrb-ntpc',
+    name: 'RRB NTPC / Group D Photo & Signature',
+    shortName: 'RRB NTPC',
+    category: 'Railways',
+    conductingBody: 'Railway Recruitment Boards (RRB)',
+    summary:
+      'Resize your photograph and signature to exact Railway Recruitment Board (RRB NTPC, ALP, Group D, JE) pixel and KB limits.',
+    popular: true,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 320,
+      heightPx: 410,
+      cmSize: '3.5 cm × 4.5 cm (320×410 px)',
+      minKB: 30,
+      maxKB: 70,
+      format: 'JPG',
+      notes: 'Plain white background only. Face must be clearly visible without sunglasses, cap, or shadow across the face.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 300,
+      heightPx: 140,
+      cmSize: '50 mm × 20 mm',
+      minKB: 30,
+      maxKB: 70,
+      format: 'JPG',
+      notes: 'Running handwriting signature (not block letters) with black or blue ink on plain white paper.',
+    },
+    pdfNote: 'SC/ST/OBC/EWS certificates (when claiming fee concession or travel pass) are uploaded as PDF under 300 KB–500 KB.',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 33,
+      cutoffNote: 'Undergraduate posts usually 18–30/33 years; Graduate posts 18–33/36 years depending on the notification.',
+    },
+    mistakes: [
+      'Uploading a photo under 30 KB (RRB often rejects files below 30 KB, unlike SSC).',
+      'Using a blue or grey studio backdrop instead of plain white.',
+      'Signing inside a very small box so the cropped image turns pixelated.',
+    ],
+    dos: [
+      'Keep both photo and signature between 30 KB and 70 KB.',
+      'Use a bright, shadow-free white background for the photo.',
+      'Keep the exact filename simple without spaces or special characters.',
+    ],
+    donts: [
+      'Do not wear tinted glasses or caps.',
+      'Do not compress your signature below 30 KB if the portal enforces a 30 KB minimum.',
+    ],
+    faqs: [
+      {
+        q: 'Why does my RRB photo get rejected even when it is under 50 KB?',
+        a: 'Many RRB portals enforce a minimum size of 30 KB for both photos and signatures. Files below 30 KB fail validation.',
+      },
+      {
+        q: 'What background colour is allowed for RRB NTPC photos?',
+        a: 'A plain white background is strictly recommended by Railway Recruitment Boards.',
+      },
+    ],
+  },
+  {
+    slug: 'neet-ug',
+    name: 'NEET UG Photo, Postcard & Signature',
+    shortName: 'NEET UG',
+    category: 'Entrance',
+    conductingBody: 'National Testing Agency (NTA)',
+    summary:
+      'Format your NEET UG passport photo, postcard-size photo (4×6 inch), signature, and finger impressions to exact NTA guidelines.',
+    popular: true,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 413,
+      heightPx: 531,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 10,
+      maxKB: 200,
+      format: 'JPG',
+      nameDateDefault: true,
+      notes: '80% face coverage (ears visible) against a white background. Toggle Name & Date strip at the bottom as required by NTA.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 350,
+      heightPx: 150,
+      cmSize: 'Horizontal signature',
+      minKB: 4,
+      maxKB: 30,
+      format: 'JPG',
+      notes: 'Black ink on plain white paper, running handwriting.',
+    },
+    extra: [
+      {
+        label: 'Postcard Photo (4×6 inch)',
+        widthPx: 600,
+        heightPx: 900,
+        cmSize: '4" × 6" (10 cm × 15 cm)',
+        minKB: 10,
+        maxKB: 200,
+        format: 'JPG',
+        nameDateDefault: true,
+        notes: 'Same recent white-background photo scaled to 4:6 portrait aspect ratio with Name & Date printed below.',
+      },
+      {
+        label: 'Left & Right Fingers/Thumb',
+        widthPx: 400,
+        heightPx: 300,
+        cmSize: 'Landscape impression',
+        minKB: 10,
+        maxKB: 200,
+        format: 'JPG',
+        notes: 'Clean blue/black ink impressions of left and right hand fingers and thumbs on white paper.',
+      },
+    ],
+    pdfNote: 'Category, PwBD, and Class 10 certificates are usually uploaded as PDF between 50 KB and 300 KB.',
+    ageDefaults: {
+      minAge: 17,
+      maxAge: 99,
+      cutoffNote: 'Minimum age is 17 years as of 31 December of the admission year. Currently there is no upper age limit.',
+    },
+    mistakes: [
+      'Uploading the same 3.5×4.5 ratio image into the 4×6 Postcard Photo slot.',
+      'Forgetting Name and Date of Photo on both passport and postcard images.',
+      'Signature exceeding the strict 30 KB limit.',
+    ],
+    dos: [
+      'Use the exact same photo session for both Passport and Postcard photos.',
+      'Ensure both ears are visible and lighting is even on a white wall.',
+      'Keep Class 10 / Category PDFs clearly legible under 300 KB.',
+    ],
+    donts: [
+      'Do not wear a mask, cap, or reflective goggles.',
+      'Do not submit a Polaroid or low-light phone snapshot.',
+    ],
+    faqs: [
+      {
+        q: 'What is the difference between NEET passport and postcard photo?',
+        a: 'Both use the same image (10–200 KB, JPG), but the passport photo is 3.5×4.5 cm while the postcard photo is 4×6 inches (2:3 ratio).',
+      },
+      {
+        q: 'What is the NEET UG signature size limit?',
+        a: 'The signature must be in JPG format strictly between 4 KB and 30 KB.',
+      },
+    ],
+  },
+  {
+    slug: 'jee-main',
+    name: 'JEE Main Photo & Signature',
+    shortName: 'JEE Main',
+    category: 'Entrance',
+    conductingBody: 'National Testing Agency (NTA)',
+    summary:
+      'Resize your JEE Main passport photo (10–200 KB) and signature (4–30 KB) cleanly for NTA online registration.',
+    popular: true,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 413,
+      heightPx: 531,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 10,
+      maxKB: 200,
+      format: 'JPG',
+      notes: 'Colour or B&W with 80% face coverage (without mask), ears visible, against a plain white background.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 350,
+      heightPx: 150,
+      cmSize: 'Horizontal signature',
+      minKB: 4,
+      maxKB: 30,
+      format: 'JPG',
+      notes: 'Clear signature on white paper with black/blue ink, between 4 KB and 30 KB.',
+    },
+    pdfNote: 'Category/PwD certificates (if applicable) must be uploaded as PDFs between 50 KB and 300 KB.',
+    ageDefaults: {
+      minAge: 15,
+      maxAge: 99,
+      cutoffNote: 'There is no age limit for appearing in JEE Main, provided you meet Class 12 passing-year rules.',
+    },
+    mistakes: [
+      'Uploading a photo with heavy background shadows.',
+      'Signature exceeding 30 KB or having dark grey paper background.',
+      'Uploading PNG files instead of JPG/JPEG.',
+    ],
+    dos: [
+      'Crop neatly so your face fills about 80% of the frame.',
+      'Keep your signature well-lit and clean using our contrast filter.',
+    ],
+    donts: [
+      'Do not use old school-uniform photos taken years ago.',
+      'Do not edit or filter your facial features.',
+    ],
+    faqs: [
+      {
+        q: 'What is the JEE Main photo size in KB?',
+        a: 'NTA requires the JEE Main photograph to be in JPG/JPEG format between 10 KB and 200 KB.',
+      },
+      {
+        q: 'What is the JEE Main signature size limit?',
+        a: 'Your signature must be between 4 KB and 30 KB in JPG/JPEG format.',
+      },
+    ],
+  },
+  {
+    slug: 'bpsc',
+    name: 'BPSC CCE Photo & Signature',
+    shortName: 'BPSC',
+    category: 'State PSC',
+    conductingBody: 'Bihar Public Service Commission (BPSC)',
+    summary:
+      'Prepare your BPSC Combined Competitive Exam (CCE), TRE, and Bihar govt form signature (English & Hindi) and documents under exact KB limits.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 250,
+      heightPx: 250,
+      cmSize: '250 × 250 px',
+      minKB: 10,
+      maxKB: 25,
+      format: 'JPG',
+      notes: 'Clean bright background, front-facing. Note: BPSC often uses live webcam capture plus an uploaded signature image.',
+    },
+    signature: {
+      label: 'Signature (English / Hindi)',
+      widthPx: 220,
+      heightPx: 100,
+      cmSize: '220 × 100 px',
+      minKB: 5,
+      maxKB: 15,
+      format: 'JPG',
+      notes: 'BPSC requires BOTH English and Hindi signatures, each strictly under 15 KB and 220 × 100 px.',
+    },
+    pdfNote: 'Matriculation, Graduation, Caste, and Domicile certificates are uploaded individually as PDFs under 100 KB.',
+    ageDefaults: {
+      minAge: 20,
+      maxAge: 37,
+      cutoffNote: 'General male upper age limit is typically 37 years (40 years for female/BC/EBC, 42 for SC/ST).',
+    },
+    mistakes: [
+      'Uploading a signature larger than 15 KB — BPSC strictly rejects > 15 KB files.',
+      'Forgetting that Hindi and English signatures are separate upload boxes.',
+      'Uploading blurry marksheet PDFs over the strict 100 KB ceiling.',
+    ],
+    dos: [
+      'Resize both English and Hindi signatures to 220 × 100 px and under 15 KB.',
+      'Use our PDF Compressor to keep certificates crisp yet under 100 KB.',
+    ],
+    donts: [
+      'Do not leave wide empty white space around the signature — it makes the text tiny at 220×100 px.',
+    ],
+    faqs: [
+      {
+        q: 'What is the BPSC signature size limit?',
+        a: 'BPSC typically requires 220 × 100 pixels in JPG format strictly below 15 KB for both English and Hindi signatures.',
+      },
+      {
+        q: 'What is the PDF certificate size limit for BPSC?',
+        a: 'Most uploaded certificates must be in PDF format under 100 KB.',
+      },
+    ],
+  },
+  {
+    slug: 'uppsc',
+    name: 'UPPSC PCS / RO-ARO Photo & Signature',
+    shortName: 'UPPSC',
+    category: 'State PSC',
+    conductingBody: 'Uttar Pradesh Public Service Commission (UPPSC)',
+    summary:
+      'Format your UPPSC OTR, PCS, and RO/ARO photograph and signature to exact 3.5×4.5 cm dimensions and KB limits.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 20,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Clear colour passport photo with light background and full face visible.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 276,
+      heightPx: 118,
+      cmSize: '3.5 cm × 1.5 cm',
+      minKB: 10,
+      maxKB: 30,
+      format: 'JPG',
+      notes: 'UPPSC commonly requires your signature (and sometimes your name written cleanly below it inside the same image depending on the cycle).',
+    },
+    pdfNote: 'Certificates uploaded during mains/OTR are typically clear PDFs under 200 KB–300 KB.',
+    ageDefaults: {
+      minAge: 21,
+      maxAge: 40,
+      cutoffNote: 'General limit is typically 21–40 years as of 1 July of the recruitment year (relaxations apply for UP reserved categories).',
+    },
+    mistakes: [
+      'Uploading a photo and signature combined improperly when the portal expects a single composite or separate file.',
+      'Photo older than 6 months or wearing glasses with flash reflection.',
+      'File size exceeding 50 KB during OTR submission.',
+    ],
+    dos: [
+      'Double-check your OTR profile preview carefully before locking.',
+      'Ensure the signature is crisp and dark against plain white paper.',
+    ],
+    donts: [
+      'Do not use low-resolution WhatsApp-forwarded photos.',
+    ],
+    faqs: [
+      {
+        q: 'What is the UPPSC OTR photo size?',
+        a: 'UPPSC requires a 3.5 cm × 4.5 cm JPEG photograph, usually under 50 KB.',
+      },
+      {
+        q: 'What is the UPPSC signature dimension?',
+        a: 'The standard width × height ratio is 3.5 cm × 1.5 cm in JPEG format between 10 KB and 30 KB.',
+      },
+    ],
+  },
+  {
+    slug: 'mpsc',
+    name: 'MPSC Rajyaseva Photo & Signature',
+    shortName: 'MPSC',
+    category: 'State PSC',
+    conductingBody: 'Maharashtra Public Service Commission (MPSC)',
+    summary:
+      'Resize your MPSC Rajyaseva, Combine Group B/C, and technical exam photo and signature cleanly under 50 KB.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 20,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Recent passport photograph with plain white background and clear face.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 276,
+      heightPx: 118,
+      cmSize: '3.5 cm × 1.5 cm',
+      minKB: 10,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Sign on white unruled paper using black ink pen.',
+    },
+    pdfNote: 'Domicile, Non-Creamy Layer, Caste, and Educational PDFs should generally be clear and under 500 KB.',
+    ageDefaults: {
+      minAge: 19,
+      maxAge: 38,
+      cutoffNote: 'Open category upper limit is typically 38 years (43 years for reserved categories in Maharashtra).',
+    },
+    mistakes: [
+      'Uploading scanned PDFs larger than 500 KB to the MPSC profile portal.',
+      'Cropping the photo too tightly so shoulders/ears are cut off.',
+      'Faint pencil or light-blue ink signature that fails legibility check.',
+    ],
+    dos: [
+      'Keep both photo and signature crisp in JPG format between 20–50 KB (photo) and 10–50 KB (sign).',
+      'Use clean black ink for your signature.',
+    ],
+    donts: [
+      'Do not upload tilted phone photos of printed documents.',
+    ],
+    faqs: [
+      {
+        q: 'What is the MPSC photo and signature size?',
+        a: 'MPSC generally accepts a 3.5 × 4.5 cm photo (20–50 KB) and signature (10–50 KB) in JPG format.',
+      },
+      {
+        q: 'Can I compress my Maharashtra domicile PDF here?',
+        a: 'Yes! Use the PDF Compressor tool on KagazReady to reduce document size right inside your browser.',
+      },
+    ],
+  },
+  {
+    slug: 'ctet',
+    name: 'CTET Photo & Signature Resizer',
+    shortName: 'CTET',
+    category: 'Teaching',
+    conductingBody: 'Central Board of Secondary Education (CBSE)',
+    summary:
+      'Resize your CTET Paper I & Paper II photograph (10–100 KB) and signature (3–30 KB) accurately for CBSE online submission.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 10,
+      maxKB: 100,
+      format: 'JPG',
+      notes: 'Recent passport-size colour photo with light/white background.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 276,
+      heightPx: 118,
+      cmSize: '3.5 cm × 1.5 cm',
+      minKB: 3,
+      maxKB: 30,
+      format: 'JPG',
+      notes: 'Clear horizontal signature on white paper, strictly between 3 KB and 30 KB.',
+    },
+    pdfNote: 'Keep your B.Ed / D.El.Ed and marksheet scans handy for counselling/verification (under 200 KB PDF).',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 99,
+      cutoffNote: 'There is no upper age limit to appear for CTET.',
+    },
+    mistakes: [
+      'Signature file exceeding the strict 30 KB ceiling.',
+      'Uploading a selfie with patterned wallpaper in the background.',
+      'Using PNG instead of JPG/JPEG format.',
+    ],
+    dos: [
+      'Keep your photo between 10 KB and 100 KB and signature between 3 KB and 30 KB.',
+      'Preview both images on the final confirmation page before paying the fee.',
+    ],
+    donts: [
+      'Do not leave large blank borders around your signature.',
+    ],
+    faqs: [
+      {
+        q: 'What is the CTET photo size in KB?',
+        a: 'CBSE CTET requires a JPG photograph of 3.5 cm × 4.5 cm between 10 KB and 100 KB.',
+      },
+      {
+        q: 'What is the CTET signature size in KB?',
+        a: 'The CTET signature must be in JPG format between 3 KB and 30 KB.',
+      },
+    ],
+  },
+];
+
+export function getExamBySlug(slug: string): ExamPreset | undefined {
+  return EXAMS.find((e) => e.slug === slug);
+}
+
+export const CATEGORIES = ['All', 'National', 'Banking', 'Railways', 'Entrance', 'State PSC', 'Teaching'] as const;

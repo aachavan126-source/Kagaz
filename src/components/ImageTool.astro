@@ -1,0 +1,554 @@
+---
+interface Props {
+  id?: string;
+  mode?: 'photo' | 'signature';
+  defaultLabel?: string;
+  defaultWidth?: number;
+  defaultHeight?: number;
+  defaultMinKB?: number;
+  defaultMaxKB?: number;
+  defaultNameDate?: boolean;
+  defaultFit?: 'cover' | 'contain';
+  examSlug?: string;
+}
+
+const {
+  id = 'kr-image-tool',
+  mode = 'photo',
+  defaultLabel = mode === 'signature' ? 'Signature' : 'Passport Photograph',
+  defaultWidth = mode === 'signature' ? 315 : 276,
+  defaultHeight = mode === 'signature' ? 158 : 354,
+  defaultMinKB = mode === 'signature' ? 10 : 20,
+  defaultMaxKB = mode === 'signature' ? 20 : 50,
+  defaultNameDate = false,
+  defaultFit = mode === 'signature' ? 'contain' : 'cover',
+  examSlug = 'custom',
+} = Astro.props;
+---
+
+<div
+  class="kr-img-tool bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
+  data-tool-id={id}
+  data-mode={mode}
+  data-exam-slug={examSlug}
+  data-default-fit={defaultFit}
+>
+  <!-- Top Bar -->
+  <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-navy-800 text-white text-xs font-bold">
+        {mode === 'signature' ? '✍' : '📷'}
+      </span>
+      <h3 class="font-bold text-navy-900 text-sm sm:text-base" data-role="tool-label">{defaultLabel}</h3>
+    </div>
+    <span class="inline-flex items-center gap-1.5 text-xs font-medium text-ready-600 bg-ready-50 border border-emerald-200 rounded-full px-2.5 py-1">
+      <span class="h-1.5 w-1.5 rounded-full bg-ready-600"></span>
+      Runs locally — zero upload
+    </span>
+  </div>
+
+  <div class="p-5 sm:p-6 grid lg:grid-cols-12 gap-6">
+    <!-- Left: Controls -->
+    <div class="lg:col-span-6 space-y-4">
+      <!-- Dropzone -->
+      <label
+        data-role="dropzone"
+        class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-navy-700 hover:bg-slate-50 transition-colors rounded-xl p-6 text-center cursor-pointer"
+      >
+        <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" data-role="file-input" />
+        <svg class="h-8 w-8 text-navy-700 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+        </svg>
+        <span class="text-sm font-semibold text-navy-900" data-role="upload-text">
+          Tap to select {mode === 'signature' ? 'signature image' : 'photo'}
+        </span>
+        <span class="text-xs text-slate-500 mt-1">JPG, PNG, or WebP · Drag &amp; drop supported</span>
+      </label>
+
+      <!-- Dimensions & KB Target -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-1">Width (px)</label>
+          <input type="number" min="40" max="2000" value={defaultWidth} data-role="width" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-1">Height (px)</label>
+          <input type="number" min="40" max="2000" value={defaultHeight} data-role="height" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-1">Min KB</label>
+          <input type="number" min="1" max="1000" value={defaultMinKB} data-role="min-kb" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-1">Max KB</label>
+          <input type="number" min="2" max="2000" value={defaultMaxKB} data-role="max-kb" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+        </div>
+      </div>
+
+      <!-- Fit Mode & Framing -->
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-slate-700">Framing</span>
+          <div class="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs font-semibold">
+            <button type="button" data-role="fit-cover" class={`px-3 py-1 rounded-md cursor-pointer transition-colors ${defaultFit === 'cover' ? 'bg-navy-800 text-white' : 'text-slate-600'}`}>
+              Fill / Crop
+            </button>
+            <button type="button" data-role="fit-contain" class={`px-3 py-1 rounded-md cursor-pointer transition-colors ${defaultFit === 'contain' ? 'bg-navy-800 text-white' : 'text-slate-600'}`}>
+              Fit Full
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <label class="space-y-1">
+            <span class="font-medium text-slate-600 flex justify-between">Zoom <span data-role="zoom-val">100%</span></span>
+            <input type="range" min="100" max="250" value="100" data-role="zoom" class="w-full" />
+          </label>
+          <label class="space-y-1">
+            <span class="font-medium text-slate-600 flex justify-between">Vertical Shift <span data-role="y-val">0%</span></span>
+            <input type="range" min="-50" max="50" value="0" data-role="offset-y" class="w-full" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Signature / Document White BG Cleanup -->
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+        <label class="flex items-center gap-2.5 cursor-pointer select-none">
+          <input type="checkbox" checked={mode === 'signature'} data-role="clean-bg" class="h-4 w-4 rounded border-slate-300 accent-navy-800" />
+          <span class="text-xs font-semibold text-slate-800">
+            Clean White Background &amp; Boost Ink Contrast
+          </span>
+        </label>
+        <div class="text-xs" data-role="clean-controls">
+          <label class="space-y-1 block">
+            <span class="font-medium text-slate-600 flex justify-between">Paper Whiteness <span data-role="threshold-val">175</span></span>
+            <input type="range" min="110" max="235" value="175" data-role="threshold" class="w-full" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Name & Date of Photo Strip -->
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-3">
+        <label class="flex items-center gap-2.5 cursor-pointer select-none">
+          <input type="checkbox" checked={defaultNameDate} data-role="nd-toggle" class="h-4 w-4 rounded border-slate-300 accent-navy-800" />
+          <span class="text-xs font-semibold text-slate-800">
+            Add Name &amp; Date of Photo Strip (bottom white bar)
+          </span>
+        </label>
+        <div class={`grid sm:grid-cols-2 gap-2.5 ${defaultNameDate ? '' : 'hidden'}`} data-role="nd-fields">
+          <input type="text" placeholder="YOUR FULL NAME" data-role="nd-name" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold uppercase focus:outline-none focus:ring-2 focus:ring-navy-800" />
+          <input type="text" placeholder="DOP: 20-12-2026" data-role="nd-date" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-navy-800" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Live Preview & Download -->
+    <div class="lg:col-span-6 flex flex-col justify-between gap-4">
+      <div class="rounded-xl border border-slate-200 checker-bg p-4 min-h-[260px] flex flex-col items-center justify-center relative">
+        <div data-role="empty-state" class="text-center text-slate-500 text-sm px-4">
+          <p class="font-semibold text-slate-700 mb-1">Live Output Preview</p>
+          <p class="text-xs">Upload an image on the left to preview exact pixels, KB size, and framing.</p>
+        </div>
+        <img
+          data-role="preview-img"
+          alt="Resized output preview"
+          class="hidden max-h-[300px] max-w-full rounded border border-slate-300 bg-white shadow-sm"
+        />
+      </div>
+
+      <!-- Status Card -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="bg-white rounded-lg border border-slate-200 py-2 px-3">
+            <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Output Size</div>
+            <div class="text-base font-extrabold text-navy-900" data-role="out-kb">—</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 py-2 px-3">
+            <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Dimensions</div>
+            <div class="text-base font-extrabold text-navy-900" data-role="out-dims">{defaultWidth} × {defaultHeight}</div>
+          </div>
+        </div>
+
+        <div data-role="status-badge" class="text-xs font-semibold text-center rounded-lg px-3 py-2 bg-slate-200/70 text-slate-600">
+          Waiting for image…
+        </div>
+
+        <button
+          type="button"
+          disabled
+          data-role="download-btn"
+          class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-navy-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm py-3.5 px-5 hover:bg-navy-700 transition-colors cursor-pointer"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          Download Ready JPG
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function padJpegToMinBytes(blob: Blob, minBytes: number): Promise<Blob> {
+    if (blob.size >= minBytes) return Promise.resolve(blob);
+    return blob.arrayBuffer().then((buf) => {
+      const src = new Uint8Array(buf);
+      // Insert valid JPEG COM (0xFF 0xFE) comment segments right after SOI (0xFF 0xD8)
+      const extraNeeded = minBytes - src.length;
+      const chunks: Uint8Array[] = [src.slice(0, 2)];
+      let remaining = extraNeeded;
+      while (remaining > 0) {
+        const dataLen = Math.min(remaining - 4, 65000);
+        const safeLen = Math.max(0, dataLen);
+        const segLen = safeLen + 2;
+        const header = new Uint8Array([0xff, 0xfe, (segLen >> 8) & 0xff, segLen & 0xff]);
+        const pad = new Uint8Array(safeLen);
+        pad.fill(0x20); // spaces
+        chunks.push(header, pad);
+        remaining -= safeLen + 4;
+      }
+      chunks.push(src.slice(2));
+      return new Blob(chunks, { type: 'image/jpeg' });
+    });
+  }
+
+  function canvasToJpegBlob(canvas: HTMLCanvasElement, quality: number): Promise<Blob> {
+    return new Promise((resolve, reject) => {
+      canvas.toBlob(
+        (blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error('Failed to encode JPEG'));
+        },
+        'image/jpeg',
+        quality
+      );
+    });
+  }
+
+  function initImageTool(root: HTMLElement) {
+    if (root.dataset.initialized === '1') return;
+    root.dataset.initialized = '1';
+
+    const fileInput = root.querySelector('[data-role="file-input"]') as HTMLInputElement;
+    const dropzone = root.querySelector('[data-role="dropzone"]') as HTMLLabelElement;
+    const widthInput = root.querySelector('[data-role="width"]') as HTMLInputElement;
+    const heightInput = root.querySelector('[data-role="height"]') as HTMLInputElement;
+    const minKbInput = root.querySelector('[data-role="min-kb"]') as HTMLInputElement;
+    const maxKbInput = root.querySelector('[data-role="max-kb"]') as HTMLInputElement;
+    const fitCoverBtn = root.querySelector('[data-role="fit-cover"]') as HTMLButtonElement;
+    const fitContainBtn = root.querySelector('[data-role="fit-contain"]') as HTMLButtonElement;
+    const zoomInput = root.querySelector('[data-role="zoom"]') as HTMLInputElement;
+    const zoomVal = root.querySelector('[data-role="zoom-val"]') as HTMLElement;
+    const offsetYInput = root.querySelector('[data-role="offset-y"]') as HTMLInputElement;
+    const yVal = root.querySelector('[data-role="y-val"]') as HTMLElement;
+    const cleanBg = root.querySelector('[data-role="clean-bg"]') as HTMLInputElement;
+    const cleanControls = root.querySelector('[data-role="clean-controls"]') as HTMLElement;
+    const thresholdInput = root.querySelector('[data-role="threshold"]') as HTMLInputElement;
+    const thresholdVal = root.querySelector('[data-role="threshold-val"]') as HTMLElement;
+    const ndToggle = root.querySelector('[data-role="nd-toggle"]') as HTMLInputElement;
+    const ndFields = root.querySelector('[data-role="nd-fields"]') as HTMLElement;
+    const ndName = root.querySelector('[data-role="nd-name"]') as HTMLInputElement;
+    const ndDate = root.querySelector('[data-role="nd-date"]') as HTMLInputElement;
+    const previewImg = root.querySelector('[data-role="preview-img"]') as HTMLImageElement;
+    const emptyState = root.querySelector('[data-role="empty-state"]') as HTMLElement;
+    const outKb = root.querySelector('[data-role="out-kb"]') as HTMLElement;
+    const outDims = root.querySelector('[data-role="out-dims"]') as HTMLElement;
+    const statusBadge = root.querySelector('[data-role="status-badge"]') as HTMLElement;
+    const downloadBtn = root.querySelector('[data-role="download-btn"]') as HTMLButtonElement;
+    const uploadText = root.querySelector('[data-role="upload-text"]') as HTMLElement;
+
+    let loadedImage: HTMLImageElement | null = null;
+    let currentBlob: Blob | null = null;
+    let currentPreviewUrl: string | null = null;
+    let fitMode: 'cover' | 'contain' = (root.dataset.defaultFit as 'cover' | 'contain') || 'cover';
+
+    // Default DOP date to today DD-MM-YYYY
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, '0');
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const yyyy = now.getFullYear();
+    if (!ndDate.value) ndDate.value = `DOP: ${dd}-${mm}-${yyyy}`;
+
+    function syncCleanControls() {
+      cleanControls.classList.toggle('hidden', !cleanBg.checked);
+    }
+    syncCleanControls();
+
+    function syncFitButtons() {
+      const active = 'bg-navy-800 text-white';
+      const inactive = 'text-slate-600';
+      if (fitMode === 'cover') {
+        fitCoverBtn.className = `px-3 py-1 rounded-md cursor-pointer transition-colors ${active}`;
+        fitContainBtn.className = `px-3 py-1 rounded-md cursor-pointer transition-colors ${inactive}`;
+      } else {
+        fitContainBtn.className = `px-3 py-1 rounded-md cursor-pointer transition-colors ${active}`;
+        fitCoverBtn.className = `px-3 py-1 rounded-md cursor-pointer transition-colors ${inactive}`;
+      }
+    }
+
+    async function render() {
+      const targetW = Math.max(40, Math.min(2000, parseInt(widthInput.value, 10) || 276));
+      const targetH = Math.max(40, Math.min(2000, parseInt(heightInput.value, 10) || 354));
+      const minKB = Math.max(1, parseFloat(minKbInput.value) || 1);
+      const maxKB = Math.max(minKB, parseFloat(maxKbInput.value) || 50);
+      const zoom = (parseInt(zoomInput.value, 10) || 100) / 100;
+      const offsetYPct = (parseInt(offsetYInput.value, 10) || 0) / 100;
+
+      zoomVal.textContent = `${Math.round(zoom * 100)}%`;
+      yVal.textContent = `${Math.round(offsetYPct * 100)}%`;
+      thresholdVal.textContent = thresholdInput.value;
+      outDims.textContent = `${targetW} × ${targetH}`;
+
+      if (!loadedImage) return;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      // Pure white base
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, targetW, targetH);
+
+      // Reserve bottom strip if Name & Date enabled
+      const stripH = ndToggle.checked ? Math.max(36, Math.round(targetH * 0.16)) : 0;
+      const drawH = targetH - stripH;
+
+      const iw = loadedImage.naturalWidth;
+      const ih = loadedImage.naturalHeight;
+      const baseScale =
+        fitMode === 'cover'
+          ? Math.max(targetW / iw, drawH / ih)
+          : Math.min(targetW / iw, drawH / ih);
+
+      const scale = baseScale * zoom;
+      const rw = iw * scale;
+      const rh = ih * scale;
+      const dx = (targetW - rw) / 2;
+      const dy = (drawH - rh) / 2 + offsetYPct * drawH * 0.6;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, targetW, drawH);
+      ctx.clip();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(loadedImage, dx, dy, rw, rh);
+      ctx.restore();
+
+      // Optional signature / document white background cleanup
+      if (cleanBg.checked) {
+        const thresh = parseInt(thresholdInput.value, 10) || 175;
+        const imgData = ctx.getImageData(0, 0, targetW, drawH);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          if (lum > thresh) {
+            d[i] = 255;
+            d[i + 1] = 255;
+            d[i + 2] = 255;
+          } else {
+            // Boost dark ink crispness
+            const v = Math.max(0, Math.round((lum / thresh) * 90));
+            d[i] = v;
+            d[i + 1] = v;
+            d[i + 2] = v;
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      // Optional Name & Date strip
+      if (ndToggle.checked && stripH > 0) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, drawH, targetW, stripH);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, drawH);
+        ctx.lineTo(targetW, drawH);
+        ctx.stroke();
+
+        const nameLine = (ndName.value.trim() || 'CANDIDATE NAME').toUpperCase();
+        const dateLine = ndDate.value.trim() || `DOP: ${dd}-${mm}-${yyyy}`;
+        const fontSize = Math.max(10, Math.min(24, Math.floor(stripH * 0.34)));
+
+        ctx.fillStyle = '#0f172a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `700 ${fontSize}px Arial, sans-serif`;
+        ctx.fillText(nameLine, targetW / 2, drawH + stripH * 0.34, targetW - 12);
+        ctx.font = `600 ${Math.max(9, fontSize - 2)}px Arial, sans-serif`;
+        ctx.fillText(dateLine, targetW / 2, drawH + stripH * 0.72, targetW - 12);
+      }
+
+      // Binary search JPEG quality to fit <= maxKB cleanly
+      const maxBytes = maxKB * 1024;
+      const minBytes = minKB * 1024;
+      let low = 0.08;
+      let high = 0.98;
+      let bestBlob = await canvasToJpegBlob(canvas, 0.85);
+
+      if (bestBlob.size > maxBytes) {
+        let fitted: Blob | null = null;
+        for (let i = 0; i < 8; i++) {
+          const mid = (low + high) / 2;
+          const b = await canvasToJpegBlob(canvas, mid);
+          if (b.size <= maxBytes) {
+            fitted = b;
+            low = mid;
+          } else {
+            high = mid;
+          }
+        }
+        bestBlob = fitted ?? (await canvasToJpegBlob(canvas, 0.06));
+      } else {
+        // Try higher quality while staying within maxBytes
+        for (let i = 0; i < 5; i++) {
+          const mid = (bestBlob.size < minBytes ? 0.95 : (low + high) / 2);
+          const b = await canvasToJpegBlob(canvas, mid);
+          if (b.size <= maxBytes) {
+            bestBlob = b;
+            low = mid;
+          } else {
+            high = mid;
+          }
+        }
+      }
+
+      // If still under minKB, safely pad with valid JPEG COM comment bytes
+      if (bestBlob.size < minBytes) {
+        bestBlob = await padJpegToMinBytes(bestBlob, Math.round(minBytes + 1024));
+      }
+
+      currentBlob = bestBlob;
+      if (currentPreviewUrl) URL.revokeObjectURL(currentPreviewUrl);
+      currentPreviewUrl = URL.createObjectURL(bestBlob);
+
+      previewImg.src = currentPreviewUrl;
+      previewImg.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+      downloadBtn.disabled = false;
+
+      const sizeKB = bestBlob.size / 1024;
+      outKb.textContent = `${sizeKB.toFixed(1)} KB`;
+
+      if (sizeKB >= minKB && sizeKB <= maxKB) {
+        statusBadge.textContent = `✅ ${sizeKB.toFixed(1)} KB (${targetW}×${targetH} px) — Ready for upload!`;
+        statusBadge.className = 'text-xs font-semibold text-center rounded-lg px-3 py-2 bg-emerald-50 border border-emerald-200 text-emerald-800';
+      } else if (sizeKB > maxKB) {
+        statusBadge.textContent = `⚠️ ${sizeKB.toFixed(1)} KB is slightly above ${maxKB} KB. Try slightly smaller px dimensions.`;
+        statusBadge.className = 'text-xs font-semibold text-center rounded-lg px-3 py-2 bg-amber-50 border border-amber-200 text-amber-800';
+      } else {
+        statusBadge.textContent = `ℹ️ ${sizeKB.toFixed(1)} KB — Below ${minKB} KB minimum.`;
+        statusBadge.className = 'text-xs font-semibold text-center rounded-lg px-3 py-2 bg-sky-50 border border-sky-200 text-sky-800';
+      }
+    }
+
+    function loadFile(file: File) {
+      if (!file.type.startsWith('image/')) return;
+      uploadText.textContent = `Loaded: ${file.name}`;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          loadedImage = img;
+          render();
+        };
+        img.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files?.[0]) loadFile(fileInput.files[0]);
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-navy-800', 'bg-slate-50');
+    });
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('border-navy-800', 'bg-slate-50');
+    });
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-navy-800', 'bg-slate-50');
+      const f = e.dataTransfer?.files?.[0];
+      if (f) loadFile(f);
+    });
+
+    fitCoverBtn.addEventListener('click', () => {
+      fitMode = 'cover';
+      syncFitButtons();
+      render();
+    });
+    fitContainBtn.addEventListener('click', () => {
+      fitMode = 'contain';
+      syncFitButtons();
+      render();
+    });
+
+    cleanBg.addEventListener('change', () => {
+      syncCleanControls();
+      render();
+    });
+    ndToggle.addEventListener('change', () => {
+      ndFields.classList.toggle('hidden', !ndToggle.checked);
+      render();
+    });
+
+    [widthInput, heightInput, minKbInput, maxKbInput, zoomInput, offsetYInput, thresholdInput, ndName, ndDate].forEach((el) => {
+      el.addEventListener('input', () => render());
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      if (!currentBlob) return;
+      const slug = root.dataset.examSlug || 'exam';
+      const mode = root.dataset.mode || 'photo';
+      const url = URL.createObjectURL(currentBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kagazready-${slug}-${mode}.jpg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    // Expose preset switcher for exam tabs
+    (root as any).__applyPreset = (preset: {
+      label: string;
+      widthPx: number;
+      heightPx: number;
+      minKB: number;
+      maxKB: number;
+      mode?: 'photo' | 'signature';
+      fit?: 'cover' | 'contain';
+      nameDate?: boolean;
+    }) => {
+      const labelEl = root.querySelector('[data-role="tool-label"]');
+      if (labelEl) labelEl.textContent = preset.label;
+      widthInput.value = String(preset.widthPx);
+      heightInput.value = String(preset.heightPx);
+      minKbInput.value = String(preset.minKB);
+      maxKbInput.value = String(preset.maxKB);
+      if (preset.mode) root.dataset.mode = preset.mode;
+      if (preset.fit) {
+        fitMode = preset.fit;
+        syncFitButtons();
+      }
+      if (typeof preset.nameDate === 'boolean') {
+        ndToggle.checked = preset.nameDate;
+        ndFields.classList.toggle('hidden', !preset.nameDate);
+      }
+      cleanBg.checked = preset.mode === 'signature';
+      syncCleanControls();
+      render();
+    };
+  }
+
+  document.querySelectorAll<HTMLElement>('.kr-img-tool').forEach(initImageTool);
+</script>

@@ -1,0 +1,182 @@
+---
+import '../styles/global.css';
+import { url } from '../utils/url';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, canonicalPath = '/', jsonLd } = Astro.props;
+const siteUrl = 'https://kagazready.in';
+const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+const fullTitle = title.includes('KagazReady') ? title : `${title} | KagazReady.in`;
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <meta name="theme-color" content="#0f2942" />
+
+    <!-- Open Graph (WhatsApp / Telegram / Facebook previews) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KagazReady.in" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Google Font: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    {jsonLd && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd)}
+      />
+    )}
+
+    <!--
+      AdSense Auto-Ads Script (Add after approval):
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    -->
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased">
+    <!-- Privacy Strip -->
+    <div class="bg-navy-900 text-slate-100 text-xs py-1.5 px-4 text-center">
+      <span class="inline-flex items-center gap-1.5 font-medium">
+        <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+        100% Private &amp; Free — All photos, signatures &amp; PDFs are processed locally in your browser. Nothing is uploaded.
+      </span>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href={url('/')} class="flex items-center gap-2.5 shrink-0 group">
+          <img src={url('/favicon.svg')} alt="KagazReady Logo" class="h-9 w-9" width="36" height="36" />
+          <div class="leading-tight">
+            <div class="font-extrabold text-lg tracking-tight text-navy-800 group-hover:text-accent-600 transition-colors">
+              Kagaz<span class="text-ready-600">Ready</span><span class="text-slate-400 font-semibold text-sm">.in</span>
+            </div>
+            <div class="text-[10px] font-medium text-slate-500 hidden sm:block">
+              Exam &amp; Govt Form Document Kit
+            </div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-700">
+          <a href={url('/photo-resizer')} class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">Photo Resizer</a>
+          <a href={url('/signature-resizer')} class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">Signature</a>
+          <a href={url('/pdf-compressor')} class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">PDF Tool</a>
+          <a href={url('/age-calculator')} class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">Age Checker</a>
+          <a href={url('/exams')} class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">All Exams</a>
+        </nav>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-700 hover:bg-slate-100 border border-slate-200"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <nav id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 text-sm font-medium text-slate-700">
+        <a href={url('/photo-resizer')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">Photo Resizer (+ Name &amp; Date)</a>
+        <a href={url('/signature-resizer')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">Signature Resizer &amp; Cleaner</a>
+        <a href={url('/pdf-compressor')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">PDF / Document Compressor</a>
+        <a href={url('/age-calculator')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">Exam Age Eligibility Checker</a>
+        <a href={url('/exams')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">All 10 Exam Presets</a>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-slate-300 mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <img src={url('/favicon.svg')} alt="KagazReady" class="h-7 w-7" width="28" height="28" />
+            <span class="font-extrabold text-white text-lg">Kagaz<span class="text-emerald-400">Ready</span>.in</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Free, privacy-first browser tools to make your passport photos, signatures, thumb impressions, and PDFs portal-ready for Indian competitive exams.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-white font-semibold text-sm mb-3">Free Tools</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href={url('/photo-resizer')} class="hover:text-white transition-colors">Photo Resizer &amp; Name/Date</a></li>
+            <li><a href={url('/signature-resizer')} class="hover:text-white transition-colors">Signature Cleaner &amp; Resizer</a></li>
+            <li><a href={url('/pdf-compressor')} class="hover:text-white transition-colors">PDF &amp; Certificate Compressor</a></li>
+            <li><a href={url('/age-calculator')} class="hover:text-white transition-colors">Exam Age Eligibility Checker</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-white font-semibold text-sm mb-3">Popular Exams</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href={url('/exams/ssc-cgl-chsl')} class="hover:text-white transition-colors">SSC CGL / CHSL</a></li>
+            <li><a href={url('/exams/upsc-cse')} class="hover:text-white transition-colors">UPSC CSE</a></li>
+            <li><a href={url('/exams/ibps-po-clerk')} class="hover:text-white transition-colors">IBPS PO / Clerk</a></li>
+            <li><a href={url('/exams/rrb-ntpc')} class="hover:text-white transition-colors">RRB NTPC / Group D</a></li>
+            <li><a href={url('/exams/neet-ug')} class="hover:text-white transition-colors">NEET UG</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-white font-semibold text-sm mb-3">Trust &amp; Legal</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href={url('/about')} class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href={url('/contact')} class="hover:text-white transition-colors">Contact Us</a></li>
+            <li><a href={url('/privacy-policy')} class="hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href={url('/disclaimer')} class="hover:text-white transition-colors">Disclaimer</a></li>
+            <li><a href={url('/terms')} class="hover:text-white transition-colors">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 py-5 px-4 text-center text-xs text-slate-400">
+        © {new Date().getFullYear()} KagazReady.in · Independent utility website. Not affiliated with SSC, UPSC, IBPS, NTA, RRB, CBSE, or any State PSC. Always verify specs with the official exam notification PDF.
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      btn?.addEventListener('click', () => {
+        const isHidden = menu?.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!isHidden));
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url } from '../utils/url';
+---
+
+<Layout
+  title="About Us"
+  description="Learn why we built KagazReady.in — a free, 100% private, browser-based document prep toolkit for Indian competitive exam aspirants."
+  canonicalPath="/about"
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mb-6">About KagazReady.in</h1>
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5 text-slate-700 leading-relaxed shadow-sm">
+      <p>
+        Every year, millions of Indian students and job seekers lose hours fighting strict online application portals — photos rejected for being 2 KB too big, signatures failing because of dim shadows, or PDF certificates stuck above 100 KB.
+      </p>
+      <p>
+        <strong>KagazReady.in</strong> was built to solve this simple problem cleanly, safely, and for free. Instead of forcing you to upload personal identity photos or certificates to an unknown remote server, every single tool on KagazReady runs <strong>100% inside your own browser</strong> using standard web technologies.
+      </p>
+      <h2 class="text-xl font-bold text-navy-800 pt-2">Our Core Principles</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Privacy first:</strong> Your photos, signatures, thumb impressions, and documents never leave your phone or computer.</li>
+        <li><strong>No login or paywall:</strong> Open a page, pick your exam, adjust your file, and download instantly.</li>
+        <li><strong>Clarity over clutter:</strong> Every exam preset lists the exact dimensions, KB range, common rejection mistakes, and practical do’s and don’ts.</li>
+        <li><strong>Built for mobile &amp; cyber cafes:</strong> Fast-loading pages that work smoothly even on modest mobile connections across India.</li>
+      </ul>
+      <p>
+        Notice an outdated specification for an exam notification? Please let us know via our <a href={url('/contact')} class="text-accent-600 font-semibold hover:underline">Contact page</a> and we will update it promptly.
+      </p>
+    </div>
+  </article>
+</Layout>

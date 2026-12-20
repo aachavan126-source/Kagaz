@@ -1,0 +1,87 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ImageTool from '../components/ImageTool.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { EXAMS } from '../data/exams';
+import { url } from '../utils/url';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Exam Photo Resizer (+ Name & Date) — KagazReady.in',
+  applicationCategory: 'UtilityApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+};
+---
+
+<Layout
+  title="Free Exam Photo Resizer Online (20–50 KB + Name & Date Strip)"
+  description="Resize passport photos to exact pixel dimensions and strict KB limits (20–50 KB, 10–200 KB) for SSC, UPSC, IBPS, RRB, NEET, JEE & State PSC forms. Add Name & Date strip free in your browser."
+  canonicalPath="/photo-resizer"
+  jsonLd={jsonLd}
+>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <div class="mb-6">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900">Passport Photo Resizer (+ Name &amp; Date)</h1>
+      <p class="text-slate-600 mt-2 max-w-2xl">
+        Pick a quick exam preset or enter custom width, height, and KB limits. Toggle the bottom white strip to print your Name and Date of Photo (DOP) cleanly.
+      </p>
+    </div>
+
+    <!-- Quick Preset Chips -->
+    <div class="flex flex-wrap gap-2 mb-5">
+      <span class="text-xs font-semibold text-slate-500 self-center mr-1">Quick Presets:</span>
+      {EXAMS.slice(0, 6).map((e) => (
+        <button
+          type="button"
+          class="preset-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:border-navy-800 hover:text-navy-900 cursor-pointer transition-colors"
+          data-label={`${e.shortName} — Passport Photo`}
+          data-w={e.photo.widthPx}
+          data-h={e.photo.heightPx}
+          data-min={e.photo.minKB}
+          data-max={e.photo.maxKB}
+          data-nd={e.photo.nameDateDefault ? '1' : '0'}
+        >
+          {e.shortName} ({e.photo.minKB}–{e.photo.maxKB} KB)
+        </button>
+      ))}
+    </div>
+
+    <ImageTool id="photo-page-tool" mode="photo" defaultWidth={276} defaultHeight={354} defaultMinKB={20} defaultMaxKB={50} examSlug="photo" />
+
+    <AdSlot slotName="Photo Tool Bottom" format="horizontal" />
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 space-y-4 text-slate-700 leading-relaxed">
+      <h2 class="text-xl font-bold text-navy-900">How to Make Your Exam Photo Portal-Ready</h2>
+      <ol class="list-decimal pl-5 space-y-2 text-sm">
+        <li>Take a clear, front-facing photo in good lighting against a plain white or light wall.</li>
+        <li>Select your target exam preset above (or manually type Width, Height, Min KB, and Max KB).</li>
+        <li>Use the <strong>Zoom</strong> and <strong>Vertical Shift</strong> sliders so your face and both ears are centered cleanly.</li>
+        <li>If your exam (like UPSC or NEET) requires printing your <strong>Name and Date of Photo</strong>, turn on the Name &amp; Date strip checkbox.</li>
+        <li>Check the green <strong>Ready for upload</strong> status badge and tap <strong>Download Ready JPG</strong>.</li>
+      </ol>
+      <p class="text-xs text-slate-500 pt-2">
+        Need to clean and resize your signature next? Open the <a href={url('/signature-resizer')} class="text-accent-600 font-semibold hover:underline">Signature Resizer &amp; Cleaner</a>.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const tool = document.querySelector<HTMLElement>('.kr-img-tool');
+    document.querySelectorAll<HTMLButtonElement>('.preset-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        (tool as any)?.__applyPreset?.({
+          label: btn.dataset.label,
+          widthPx: Number(btn.dataset.w),
+          heightPx: Number(btn.dataset.h),
+          minKB: Number(btn.dataset.min),
+          maxKB: Number(btn.dataset.max),
+          mode: 'photo',
+          fit: 'cover',
+          nameDate: btn.dataset.nd === '1',
+        });
+      });
+    });
+  </script>
+</Layout>
