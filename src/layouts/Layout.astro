@@ -36,7 +36,7 @@ const isActive = (path: string) => canonicalPath === path || canonicalPath.start
     <meta name="description" content={description} />
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/png" href={url('/icon.png')} />
+    <link rel="icon" type="image/png" sizes="64x64" href={url('/favicon.png')} />
     <link rel="apple-touch-icon" href={url('/icon.png')} />
     <link rel="manifest" href={url('/manifest.webmanifest')} />
     <meta name="theme-color" content="#0f2942" />
