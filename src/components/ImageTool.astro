@@ -93,6 +93,20 @@ const {
         </div>
       </div>
 
+      <!-- DPI & Physical Size Helper -->
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs">
+        <div class="flex items-center gap-2">
+          <label class="font-semibold text-slate-700">JPG DPI:</label>
+          <select data-role="dpi" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-800">
+            <option value="100">100 DPI</option>
+            <option value="200" selected>200 DPI (Exam Standard)</option>
+            <option value="300">300 DPI (PAN / Print)</option>
+            <option value="600">600 DPI (UTIITSL Sign)</option>
+          </select>
+        </div>
+        <span class="font-semibold text-slate-600" data-role="cm-helper">—</span>
+      </div>
+
       <!-- Fit Mode & Framing -->
       <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -119,12 +133,18 @@ const {
         </div>
       </div>
 
-      <!-- Signature / Document White BG Cleanup -->
+      <!-- Signature / Document White BG Cleanup + Auto-Trim -->
       <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
         <label class="flex items-center gap-2.5 cursor-pointer select-none">
           <input type="checkbox" checked={mode === 'signature'} data-role="clean-bg" class="h-4 w-4 rounded border-slate-300 accent-navy-800" />
           <span class="text-xs font-semibold text-slate-800">
             Clean White Background &amp; Boost Ink Contrast
+          </span>
+        </label>
+        <label class="flex items-center gap-2.5 cursor-pointer select-none">
+          <input type="checkbox" checked={mode === 'signature'} data-role="auto-trim" class="h-4 w-4 rounded border-slate-300 accent-navy-800" />
+          <span class="text-xs font-semibold text-slate-800">
+            Auto-Trim Empty White Paper Around Signature
           </span>
         </label>
         <div class="text-xs" data-role="clean-controls">
@@ -198,6 +218,68 @@ const {
 </div>
 
 <script>
+  function setJpegDpi(blob: Blob, dpi: number): Promise<Blob> {
+    return blob.arrayBuffer().then((buf) => {
+      const bytes = new Uint8Array(buf);
+      // Verify SOI (0xFF 0xD8) and JFIF APP0 marker (0xFF 0xE0)
+      if (bytes.length > 20 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff && bytes[3] === 0xe0) {
+        // JFIF identifier check ("JFIF\0")
+        if (bytes[6] === 0x4a && bytes[7] === 0x46 && bytes[8] === 0x49 && bytes[9] === 0x46 && bytes[10] === 0x00) {
+          bytes[13] = 1; // units = pixels per inch
+          bytes[14] = (dpi >> 8) & 0xff;
+          bytes[15] = dpi & 0xff;
+          bytes[16] = (dpi >> 8) & 0xff;
+          bytes[17] = dpi & 0xff;
+          return new Blob([bytes], { type: 'image/jpeg' });
+        }
+      }
+      return blob;
+    });
+  }
+
+  function trimWhiteBounds(img: HTMLImageElement, thresh: number): { sx: number; sy: number; sw: number; sh: number } {
+    const maxSample = 420;
+    const scale = Math.min(1, maxSample / Math.max(img.naturalWidth, img.naturalHeight));
+    const tw = Math.max(1, Math.round(img.naturalWidth * scale));
+    const th = Math.max(1, Math.round(img.naturalHeight * scale));
+    const c = document.createElement('canvas');
+    c.width = tw;
+    c.height = th;
+    const ctx = c.getContext('2d');
+    if (!ctx) return { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight };
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, tw, th);
+    ctx.drawImage(img, 0, 0, tw, th);
+    const data = ctx.getImageData(0, 0, tw, th).data;
+
+    let minX = tw, minY = th, maxX = -1, maxY = -1;
+    const cutoff = Math.min(220, thresh + 10);
+    for (let y = 0; y < th; y++) {
+      for (let x = 0; x < tw; x++) {
+        const i = (y * tw + x) * 4;
+        const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+        if (lum < cutoff) {
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+
+    if (maxX <= minX || maxY <= minY) {
+      return { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight };
+    }
+
+    const padX = Math.max(4, Math.round((maxX - minX) * 0.08));
+    const padY = Math.max(4, Math.round((maxY - minY) * 0.14));
+    const sx = Math.max(0, Math.floor((minX - padX) / scale));
+    const sy = Math.max(0, Math.floor((minY - padY) / scale));
+    const ex = Math.min(img.naturalWidth, Math.ceil((maxX + padX) / scale));
+    const ey = Math.min(img.naturalHeight, Math.ceil((maxY + padY) / scale));
+    return { sx, sy, sw: Math.max(10, ex - sx), sh: Math.max(10, ey - sy) };
+  }
+
   function padJpegToMinBytes(blob: Blob, minBytes: number): Promise<Blob> {
     if (blob.size >= minBytes) return Promise.resolve(blob);
     return blob.arrayBuffer().then((buf) => {
@@ -244,6 +326,8 @@ const {
     const heightInput = root.querySelector('[data-role="height"]') as HTMLInputElement;
     const minKbInput = root.querySelector('[data-role="min-kb"]') as HTMLInputElement;
     const maxKbInput = root.querySelector('[data-role="max-kb"]') as HTMLInputElement;
+    const dpiSelect = root.querySelector('[data-role="dpi"]') as HTMLSelectElement;
+    const cmHelper = root.querySelector('[data-role="cm-helper"]') as HTMLElement;
     const fitCoverBtn = root.querySelector('[data-role="fit-cover"]') as HTMLButtonElement;
     const fitContainBtn = root.querySelector('[data-role="fit-contain"]') as HTMLButtonElement;
     const zoomInput = root.querySelector('[data-role="zoom"]') as HTMLInputElement;
@@ -251,6 +335,7 @@ const {
     const offsetYInput = root.querySelector('[data-role="offset-y"]') as HTMLInputElement;
     const yVal = root.querySelector('[data-role="y-val"]') as HTMLElement;
     const cleanBg = root.querySelector('[data-role="clean-bg"]') as HTMLInputElement;
+    const autoTrim = root.querySelector('[data-role="auto-trim"]') as HTMLInputElement;
     const cleanControls = root.querySelector('[data-role="clean-controls"]') as HTMLElement;
     const thresholdInput = root.querySelector('[data-role="threshold"]') as HTMLInputElement;
     const thresholdVal = root.querySelector('[data-role="threshold-val"]') as HTMLElement;
@@ -300,8 +385,13 @@ const {
       const targetH = Math.max(40, Math.min(2000, parseInt(heightInput.value, 10) || 354));
       const minKB = Math.max(1, parseFloat(minKbInput.value) || 1);
       const maxKB = Math.max(minKB, parseFloat(maxKbInput.value) || 50);
+      const dpi = parseInt(dpiSelect?.value, 10) || 200;
       const zoom = (parseInt(zoomInput.value, 10) || 100) / 100;
       const offsetYPct = (parseInt(offsetYInput.value, 10) || 0) / 100;
+
+      const cmW = ((targetW / dpi) * 2.54).toFixed(1);
+      const cmH = ((targetH / dpi) * 2.54).toFixed(1);
+      if (cmHelper) cmHelper.textContent = `≈ ${cmW} × ${cmH} cm @ ${dpi} DPI`;
 
       zoomVal.textContent = `${Math.round(zoom * 100)}%`;
       yVal.textContent = `${Math.round(offsetYPct * 100)}%`;
@@ -324,16 +414,19 @@ const {
       const stripH = ndToggle.checked ? Math.max(36, Math.round(targetH * 0.16)) : 0;
       const drawH = targetH - stripH;
 
-      const iw = loadedImage.naturalWidth;
-      const ih = loadedImage.naturalHeight;
+      const thresh = parseInt(thresholdInput.value, 10) || 175;
+      const crop = autoTrim?.checked
+        ? trimWhiteBounds(loadedImage, thresh)
+        : { sx: 0, sy: 0, sw: loadedImage.naturalWidth, sh: loadedImage.naturalHeight };
+
       const baseScale =
         fitMode === 'cover'
-          ? Math.max(targetW / iw, drawH / ih)
-          : Math.min(targetW / iw, drawH / ih);
+          ? Math.max(targetW / crop.sw, drawH / crop.sh)
+          : Math.min(targetW / crop.sw, drawH / crop.sh);
 
       const scale = baseScale * zoom;
-      const rw = iw * scale;
-      const rh = ih * scale;
+      const rw = crop.sw * scale;
+      const rh = crop.sh * scale;
       const dx = (targetW - rw) / 2;
       const dy = (drawH - rh) / 2 + offsetYPct * drawH * 0.6;
 
@@ -343,7 +436,7 @@ const {
       ctx.clip();
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(loadedImage, dx, dy, rw, rh);
+      ctx.drawImage(loadedImage, crop.sx, crop.sy, crop.sw, crop.sh, dx, dy, rw, rh);
       ctx.restore();
 
       // Optional signature / document white background cleanup
@@ -426,6 +519,9 @@ const {
         }
       }
 
+      // Stamp exact DPI into JFIF header
+      bestBlob = await setJpegDpi(bestBlob, dpi);
+
       // If still under minKB, safely pad with valid JPEG COM comment bytes
       if (bestBlob.size < minBytes) {
         bestBlob = await padJpegToMinBytes(bestBlob, Math.round(minBytes + 1024));
@@ -444,7 +540,7 @@ const {
       outKb.textContent = `${sizeKB.toFixed(1)} KB`;
 
       if (sizeKB >= minKB && sizeKB <= maxKB) {
-        statusBadge.textContent = `✅ ${sizeKB.toFixed(1)} KB (${targetW}×${targetH} px) — Ready for upload!`;
+        statusBadge.textContent = `Ready — ${sizeKB.toFixed(1)} KB (${targetW}×${targetH} px @ ${dpi} DPI)`;
         statusBadge.className = 'text-xs font-semibold text-center rounded-lg px-3 py-2 bg-emerald-50 border border-emerald-200 text-emerald-800';
       } else if (sizeKB > maxKB) {
         statusBadge.textContent = `⚠️ ${sizeKB.toFixed(1)} KB is slightly above ${maxKB} KB. Try slightly smaller px dimensions.`;
@@ -511,15 +607,17 @@ const {
     [widthInput, heightInput, minKbInput, maxKbInput, zoomInput, offsetYInput, thresholdInput, ndName, ndDate].forEach((el) => {
       el.addEventListener('input', () => render());
     });
+    dpiSelect?.addEventListener('change', () => render());
+    autoTrim?.addEventListener('change', () => render());
 
     downloadBtn.addEventListener('click', () => {
       if (!currentBlob) return;
-      const slug = root.dataset.examSlug || 'exam';
-      const mode = root.dataset.mode || 'photo';
+      const slug = (root.dataset.examSlug || 'exam').toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+      const mode = (root.dataset.mode || 'photo').toLowerCase().replace(/[^a-z0-9-]+/g, '-');
       const url = URL.createObjectURL(currentBlob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `kagazready-${slug}-${mode}.jpg`;
+      a.download = `${slug}-${mode}.jpg`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -553,6 +651,7 @@ const {
         ndFields.classList.toggle('hidden', !preset.nameDate);
       }
       cleanBg.checked = preset.mode === 'signature';
+      if (autoTrim) autoTrim.checked = preset.mode === 'signature';
       syncCleanControls();
       render();
     };
