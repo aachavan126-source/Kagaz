@@ -1,0 +1,175 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { url } from '../utils/url';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'PNG / WebP to JPG Converter for Exam Forms — KagazReady.in',
+  applicationCategory: 'UtilityApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+};
+---
+
+<Layout
+  title="PNG to JPG Converter Online Free (With KB Size Control)"
+  description="Convert PNG, WebP, or transparent screenshots into clean white-background JPG/JPEG files under 20 KB, 50 KB, or 100 KB for Indian exam and government portals. 100% private."
+  canonicalPath="/png-to-jpg-converter"
+  jsonLd={jsonLd}
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mb-2">PNG / WebP to JPG Converter</h1>
+    <p class="text-slate-600 mb-6 max-w-2xl">
+      Most Indian exam portals reject <strong>.png</strong> and <strong>.webp</strong> files. Convert them instantly into a clean white-background <strong>.jpg</strong> with optional KB limit — zero server uploads.
+    </p>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+      <label class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-navy-700 hover:bg-slate-50 transition-colors rounded-xl p-8 text-center cursor-pointer">
+        <input type="file" accept="image/png,image/webp,image/jpeg,image/gif" id="conv-file" class="sr-only" />
+        <span id="conv-label" class="text-sm font-semibold text-navy-900">Tap to choose PNG, WebP, or JPEG image</span>
+        <span class="text-xs text-slate-500 mt-1">Transparent backgrounds automatically fill with pure white</span>
+      </label>
+
+      <div class="grid sm:grid-cols-3 gap-4 items-end">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Max Output Size</label>
+          <select id="conv-max" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-navy-900">
+            <option value="0">Best Quality (No KB limit)</option>
+            <option value="15">Under 15 KB (OJAS / BPSC)</option>
+            <option value="20">Under 20 KB (Sign / DL)</option>
+            <option value="50" selected>Under 50 KB (SSC / IBPS)</option>
+            <option value="100">Under 100 KB</option>
+            <option value="200">Under 200 KB (NTA)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Background Fill</label>
+          <input id="conv-bg" type="text" value="#ffffff" readonly class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-600" />
+        </div>
+        <button id="conv-btn" type="button" disabled class="w-full rounded-xl bg-navy-800 disabled:bg-slate-300 text-white font-bold text-sm py-2.5 hover:bg-navy-700 cursor-pointer disabled:cursor-not-allowed transition-colors">
+          Convert to JPG
+        </button>
+      </div>
+
+      <div id="conv-out" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div id="conv-title" class="text-sm font-bold text-emerald-900">JPG Ready!</div>
+          <div id="conv-meta" class="text-xs text-emerald-800 mt-0.5">—</div>
+        </div>
+        <button id="conv-dl" type="button" class="rounded-xl bg-ready-600 hover:bg-ready-700 text-white font-bold text-sm px-5 py-2.5 cursor-pointer transition-colors">
+          Download .JPG
+        </button>
+      </div>
+    </div>
+
+    <AdSlot slotName="PNG to JPG Bottom" format="horizontal" />
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 text-sm text-slate-700 space-y-2 leading-relaxed">
+      <h2 class="text-xl font-bold text-navy-900">Why Renaming .png to .jpg Fails on Exam Portals</h2>
+      <p>
+        Simply changing a filename from <code>photo.png</code> to <code>photo.jpg</code> does not change its real image format — portals read the file header and still reject it. This converter properly re-encodes the image as a genuine JPEG with a clean white background.
+      </p>
+      <p class="text-xs text-slate-500 pt-1">
+        Need exact pixel cropping too? Use our <a href={url('/photo-resizer')} class="text-accent-600 font-semibold hover:underline">Passport Photo Resizer</a>.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const fileEl = document.getElementById('conv-file') as HTMLInputElement;
+    const labelEl = document.getElementById('conv-label') as HTMLElement;
+    const maxEl = document.getElementById('conv-max') as HTMLSelectElement;
+    const btnEl = document.getElementById('conv-btn') as HTMLButtonElement;
+    const outEl = document.getElementById('conv-out') as HTMLElement;
+    const titleEl = document.getElementById('conv-title') as HTMLElement;
+    const metaEl = document.getElementById('conv-meta') as HTMLElement;
+    const dlEl = document.getElementById('conv-dl') as HTMLButtonElement;
+
+    let srcFile: File | null = null;
+    let outBlob: Blob | null = null;
+
+    function toJpg(canvas: HTMLCanvasElement, q: number): Promise<Blob> {
+      return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej()), 'image/jpeg', q));
+    }
+
+    fileEl.addEventListener('change', () => {
+      srcFile = fileEl.files?.[0] || null;
+      if (!srcFile) return;
+      labelEl.textContent = `Loaded: ${srcFile.name} (${(srcFile.size / 1024).toFixed(1)} KB)`;
+      btnEl.disabled = false;
+      outEl.classList.add('hidden');
+    });
+
+    btnEl.addEventListener('click', async () => {
+      if (!srcFile) return;
+      btnEl.disabled = true;
+      btnEl.textContent = 'Converting…';
+
+      const img = await new Promise<HTMLImageElement>((res, rej) => {
+        const u = URL.createObjectURL(srcFile!);
+        const i = new Image();
+        i.onload = () => { URL.revokeObjectURL(u); res(i); };
+        i.onerror = rej;
+        i.src = u;
+      });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext('2d')!;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+
+      const maxKB = parseInt(maxEl.value, 10) || 0;
+      let blob = await toJpg(canvas, 0.92);
+
+      if (maxKB > 0 && blob.size > maxKB * 1024) {
+        const maxBytes = maxKB * 1024;
+        let lo = 0.08, hi = 0.92;
+        for (let i = 0; i < 8; i++) {
+          const mid = (lo + hi) / 2;
+          const b = await toJpg(canvas, mid);
+          if (b.size <= maxBytes) { blob = b; lo = mid; }
+          else hi = mid;
+        }
+        // If still larger (huge photo), downscale gracefully
+        let scale = 0.8;
+        while (blob.size > maxBytes && scale >= 0.25) {
+          const c2 = document.createElement('canvas');
+          c2.width = Math.round(img.naturalWidth * scale);
+          c2.height = Math.round(img.naturalHeight * scale);
+          const ctx2 = c2.getContext('2d')!;
+          ctx2.fillStyle = '#ffffff';
+          ctx2.fillRect(0, 0, c2.width, c2.height);
+          ctx2.drawImage(img, 0, 0, c2.width, c2.height);
+          blob = await toJpg(c2, 0.72);
+          scale -= 0.15;
+        }
+      }
+
+      outBlob = blob;
+      const kb = (blob.size / 1024).toFixed(1);
+      titleEl.textContent = `JPG Ready — ${kb} KB`;
+      metaEl.textContent = `Converted from ${srcFile.type || 'image'} to genuine JPEG`;
+      outEl.classList.remove('hidden');
+
+      btnEl.disabled = false;
+      btnEl.textContent = 'Convert to JPG';
+    });
+
+    dlEl.addEventListener('click', () => {
+      if (!outBlob) return;
+      const u = URL.createObjectURL(outBlob);
+      const a = document.createElement('a');
+      a.href = u;
+      a.download = 'kagazready-converted.jpg';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 1000);
+    });
+  </script>
+</Layout>

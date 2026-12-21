@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ImageTool from '../components/ImageTool.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { url } from '../utils/url';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Add Name and Date on Passport Photo — KagazReady.in',
+  applicationCategory: 'UtilityApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+};
+---
+
+<Layout
+  title="Add Name and Date on Photo Online Free (UPSC, NEET, TNPSC, MPPSC)"
+  description="Print your full Name and Date of Photo (DOP) cleanly on a white strip below your passport photo — sized strictly to 20–50 KB, 10–200 KB, or 20–300 KB JPG. 100% private in browser."
+  canonicalPath="/add-name-and-date-on-photo"
+  jsonLd={jsonLd}
+>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mb-2">Add Name &amp; Date on Photo Online</h1>
+    <p class="text-slate-600 mb-6 max-w-2xl">
+      Add a clean white bar showing your <strong>full Name and Date of Photo (DOP)</strong> beneath your passport photo without covering your face — required by UPSC, NEET UG, TNPSC, MPPSC, and several State PSC forms.
+    </p>
+
+    <div class="flex flex-wrap gap-2 mb-5">
+      <span class="text-xs font-semibold text-slate-500 self-center mr-1">Quick Presets:</span>
+      <button type="button" class="nd-preset px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:border-navy-800 cursor-pointer" data-label="UPSC — Name & Date Photo" data-w="450" data-h="550" data-min="20" data-max="300">UPSC (20–300 KB)</button>
+      <button type="button" class="nd-preset px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:border-navy-800 cursor-pointer" data-label="NEET UG — Name & Date Photo" data-w="413" data-h="531" data-min="10" data-max="200">NEET UG (10–200 KB)</button>
+      <button type="button" class="nd-preset px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:border-navy-800 cursor-pointer" data-label="TNPSC — Name & Date Photo" data-w="276" data-h="354" data-min="20" data-max="50">TNPSC (20–50 KB)</button>
+      <button type="button" class="nd-preset px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:border-navy-800 cursor-pointer" data-label="MPPSC — Name & Date Photo" data-w="276" data-h="354" data-min="25" data-max="200">MPPSC (25–200 KB)</button>
+    </div>
+
+    <ImageTool
+      id="name-date-tool"
+      mode="photo"
+      defaultLabel="Photo with Name & Date Strip"
+      defaultWidth={413}
+      defaultHeight={531}
+      defaultMinKB={20}
+      defaultMaxKB={200}
+      defaultNameDate={true}
+      defaultFit="cover"
+      examSlug="name-date"
+    />
+
+    <AdSlot slotName="Name Date Tool Bottom" format="horizontal" />
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 space-y-3 text-sm text-slate-700 leading-relaxed">
+      <h2 class="text-xl font-bold text-navy-900">Quick Guidelines for Name &amp; Date Photos</h2>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li>Type your full name <strong>exactly</strong> as printed on your Class 10 certificate and application form.</li>
+        <li>Use the recent date the photograph was actually taken (UPSC requires within 10 days before application start).</li>
+        <li>Always place the text on a <strong>solid white bottom strip</strong> — never overlap your chin or chest.</li>
+      </ul>
+      <p class="pt-2 text-xs text-slate-500">
+        Need to print copies too? Open the <a href={url('/passport-sheet')} class="text-accent-600 font-semibold hover:underline">Passport Photo Print Sheet Maker</a>.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const tool = document.querySelector<HTMLElement>('.kr-img-tool');
+    document.querySelectorAll<HTMLButtonElement>('.nd-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        (tool as any)?.__applyPreset?.({
+          label: btn.dataset.label,
+          widthPx: Number(btn.dataset.w),
+          heightPx: Number(btn.dataset.h),
+          minKB: Number(btn.dataset.min),
+          maxKB: Number(btn.dataset.max),
+          mode: 'photo',
+          fit: 'cover',
+          nameDate: true,
+        });
+      });
+    });
+  </script>
+</Layout>

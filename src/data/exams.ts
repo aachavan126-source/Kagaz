@@ -1284,6 +1284,429 @@ export const EXAMS: ExamPreset[] = [
       },
     ],
   },
+  {
+    slug: 'wbcs',
+    name: 'WBCS Photo & Signature Resizer (WBPSC)',
+    shortName: 'WBCS',
+    category: 'State PSC',
+    conductingBody: 'West Bengal Public Service Commission (WBPSC)',
+    summary:
+      'Resize your WBCS / WBPSC photograph and signature cleanly between 20 KB–100 KB (photo) and 10 KB–20 KB (signature) in JPG format.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 20,
+      maxKB: 100,
+      format: 'JPG',
+      notes: 'Clear colour passport photo with plain light/white background and both ears visible.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 354,
+      heightPx: 142,
+      cmSize: '6.0 cm × 3.0 cm',
+      minKB: 10,
+      maxKB: 20,
+      format: 'JPG',
+      notes: 'Sign on white unruled paper with black ink pen strictly between 10 KB and 20 KB.',
+    },
+    pdfNote: 'Keep educational/caste certificates ready as clear PDFs under 200 KB–300 KB.',
+    ageDefaults: {
+      minAge: 21,
+      maxAge: 36,
+      cutoffNote: 'General upper limit is typically 36 years for Group A/C (39 for Group B; relaxations apply for WB reserved categories).',
+    },
+    mistakes: [
+      'Signature exceeding 20 KB during WBPSC OTR upload.',
+      'Low-contrast greyish paper photo of the signature.',
+    ],
+    dos: [
+      'Use our white background cleaner so the signature is crisp black on white.',
+    ],
+    donts: [
+      'Do not sign in block/capital letters.',
+    ],
+    faqs: [
+      {
+        q: 'What is the WBPSC / WBCS photo and signature size?',
+        a: 'Photo: 20 KB–100 KB (3.5×4.5 cm, JPG). Signature: 10 KB–20 KB (JPG).',
+      },
+    ],
+  },
+  {
+    slug: 'opsc',
+    name: 'OPSC OCS / ASO Photo & Signature Resizer',
+    shortName: 'OPSC',
+    category: 'State PSC',
+    conductingBody: 'Odisha Public Service Commission (OPSC)',
+    summary:
+      'Format your OPSC Civil Services (OCS), ASO, and Odisha govt exam photo, signature, and left thumb impression cleanly.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 20,
+      maxKB: 100,
+      format: 'JPG',
+      notes: 'Recent passport-size colour photo with plain white/light background.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 300,
+      heightPx: 140,
+      cmSize: 'Horizontal signature',
+      minKB: 20,
+      maxKB: 100,
+      format: 'JPG',
+      notes: 'Full running signature with black/blue ink on plain white paper.',
+    },
+    extra: [
+      {
+        label: 'Left Thumb Impression',
+        widthPx: 240,
+        heightPx: 240,
+        cmSize: 'Square impression',
+        minKB: 20,
+        maxKB: 100,
+        format: 'JPG',
+        notes: 'Clear non-smudged thumb impression on white paper.',
+      },
+    ],
+    pdfNote: 'Supporting documents/certificates are generally uploaded as PDFs under 200 KB–500 KB.',
+    ageDefaults: {
+      minAge: 21,
+      maxAge: 38,
+      cutoffNote: 'General upper age limit is typically 38 years (relaxations for SEBC/SC/ST/Women/PwD).',
+    },
+    mistakes: [
+      'Uploading files smaller than 20 KB when OPSC enforces a 20 KB minimum.',
+    ],
+    dos: [
+      'Keep photo, signature, and thumb impression cleanly between 20 KB and 100 KB.',
+    ],
+    donts: [
+      'Do not upload dark or smudged thumb impressions.',
+    ],
+    faqs: [
+      {
+        q: 'What is the OPSC photo and signature KB range?',
+        a: 'OPSC typically accepts JPG files between 20 KB and 100 KB for photo, signature, and left thumb impression.',
+      },
+    ],
+  },
+  {
+    slug: 'tspsc',
+    name: 'TGPSC / TSPSC Photo & Signature Resizer',
+    shortName: 'TGPSC / TSPSC',
+    category: 'State PSC',
+    conductingBody: 'Telangana Public Service Commission (TGPSC)',
+    summary:
+      'Resize your Telangana PSC (Group 1, 2, 3, 4 & OTR) photo and signature accurately in seconds.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 10,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Clear front-facing passport photo against plain light background.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 300,
+      heightPx: 140,
+      cmSize: 'Horizontal signature',
+      minKB: 10,
+      maxKB: 30,
+      format: 'JPG',
+      notes: 'Clear black ink signature on plain white paper strictly under 30 KB.',
+    },
+    pdfNote: 'Educational, study, and caste certificates are typically uploaded as clear PDFs under 200 KB–300 KB.',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 46,
+      cutoffNote: 'General upper limit in Telangana notifications is often up to 44–46 years depending on the post.',
+    },
+    mistakes: [
+      'Uploading a photo over 50 KB or signature over 30 KB.',
+    ],
+    dos: [
+      'Keep photo 10–50 KB and signature 10–30 KB in JPG format.',
+    ],
+    donts: [
+      'Do not upload screenshots or cropped ID card scans as your photo.',
+    ],
+    faqs: [
+      {
+        q: 'What is the TGPSC / TSPSC photo size limit?',
+        a: 'Photo: 10–50 KB (3.5×4.5 cm, JPG). Signature: 10–30 KB (JPG).',
+      },
+    ],
+  },
+  {
+    slug: 'appsc',
+    name: 'APPSC Group 1 & 2 Photo & Signature Resizer',
+    shortName: 'APPSC',
+    category: 'State PSC',
+    conductingBody: 'Andhra Pradesh Public Service Commission (APPSC)',
+    summary:
+      'Format your APPSC OTPR, Group 1, Group 2, and Village Secretariat photo (under 50 KB) and signature (under 30 KB).',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 10,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Plain white background, recent colour passport photo.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 280,
+      heightPx: 120,
+      cmSize: '3.5 cm × 1.5 cm',
+      minKB: 5,
+      maxKB: 30,
+      format: 'JPG',
+      notes: 'Clear black ink signature on plain white paper under 30 KB.',
+    },
+    pdfNote: 'Certificates uploaded to APPSC OTPR are generally clear PDFs under 200 KB–300 KB.',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 42,
+      cutoffNote: 'General upper limit is typically 42 years (relaxations apply for BC/SC/ST/EWS/PwD).',
+    },
+    mistakes: [
+      'Oversized photo/signature files failing OTPR validation.',
+    ],
+    dos: [
+      'Use JPG format under 50 KB for photo and under 30 KB for signature.',
+    ],
+    donts: [
+      'Do not leave large blank white borders around the signature.',
+    ],
+    faqs: [
+      {
+        q: 'What is the APPSC OTPR photo and signature limit?',
+        a: 'Standard APPSC OTPR accepts JPG photos up to 50 KB and signatures up to 30 KB.',
+      },
+    ],
+  },
+  {
+    slug: 'gpsc',
+    name: 'GPSC / OJAS Photo & Signature Resizer',
+    shortName: 'GPSC / OJAS',
+    category: 'State PSC',
+    conductingBody: 'Gujarat Public Service Commission (GPSC / OJAS)',
+    summary:
+      'Strict 15 KB photo and signature resizer tailored for GPSC and Gujarat OJAS online recruitment portals.',
+    popular: false,
+    photo: {
+      label: 'OJAS Photograph',
+      widthPx: 200,
+      heightPx: 240,
+      cmSize: '5 cm × 3.6 cm (under 15 KB)',
+      minKB: 5,
+      maxKB: 15,
+      format: 'JPG',
+      notes: 'Gujarat OJAS portals enforce one of the strictest limits in India: strictly under 15 KB!',
+    },
+    signature: {
+      label: 'OJAS Signature',
+      widthPx: 280,
+      heightPx: 100,
+      cmSize: '2.5 cm × 7.5 cm (under 15 KB)',
+      minKB: 4,
+      maxKB: 15,
+      format: 'JPG',
+      notes: 'Clean black ink signature on white unruled paper strictly under 15 KB.',
+    },
+    pdfNote: 'Educational & category PDFs should generally stay crisp under 200 KB–300 KB.',
+    ageDefaults: {
+      minAge: 20,
+      maxAge: 35,
+      cutoffNote: 'General male upper limit is typically 35 years (relaxation for female & Gujarat reserved categories).',
+    },
+    mistakes: [
+      'Uploading a 20–50 KB photo — OJAS rejects anything above 15 KB instantly!',
+    ],
+    dos: [
+      'Use this preset to hit 5–15 KB cleanly while keeping the face sharp.',
+    ],
+    donts: [
+      'Do not use PNG files on OJAS.',
+    ],
+    faqs: [
+      {
+        q: 'Why does OJAS / GPSC reject my 30 KB photo?',
+        a: 'OJAS strictly requires both photograph and signature in JPG format below 15 KB.',
+      },
+    ],
+  },
+  {
+    slug: 'hpsc',
+    name: 'HPSC HCS / HSSC Photo & Signature Resizer',
+    shortName: 'HPSC / HSSC',
+    category: 'State PSC',
+    conductingBody: 'Haryana Public Service Commission (HPSC / HSSC)',
+    summary:
+      'Resize your Haryana HPSC/HSSC passport photo and signature cleanly for smooth online application upload.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 20,
+      maxKB: 100,
+      format: 'JPG',
+      notes: 'Plain white background, recent colour passport photograph.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 300,
+      heightPx: 140,
+      cmSize: 'Horizontal signature',
+      minKB: 10,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Clear black/blue ink signature on white paper.',
+    },
+    pdfNote: 'Supporting certificates (Parivar Pehchan Patra / marksheets / caste) should be clear PDFs under 200 KB–300 KB.',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 42,
+      cutoffNote: 'General limit for HCS/most Haryana govt exams is typically 18–42 years (relaxations for reserved categories).',
+    },
+    mistakes: [
+      'Uploading dark mobile scans of certificates above the portal KB cap.',
+    ],
+    dos: [
+      'Use bright daylight and a clean white wall background for the photo.',
+    ],
+    donts: [
+      'Do not wear dark glasses or caps.',
+    ],
+    faqs: [
+      {
+        q: 'What is the HPSC/HSSC photo size limit?',
+        a: 'Typically 20 KB–100 KB (3.5×4.5 cm, JPG) for photo and 10 KB–50 KB for signature.',
+      },
+    ],
+  },
+  {
+    slug: 'agniveer',
+    name: 'Agniveer (Army / Navy / Air Force) Photo & Sign',
+    shortName: 'Agniveer',
+    category: 'National',
+    conductingBody: 'Join Indian Army / Navy / IAF',
+    summary:
+      'Resize your Agniveer photo (5–20 KB / 10–50 KB) and signature cleanly for Join Indian Army, Navy, and Agniveer Vayu portals.',
+    popular: true,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 5,
+      maxKB: 20,
+      format: 'JPG',
+      notes: 'Join Indian Army often requires 5–20 KB; Agniveer Vayu (IAF) accepts 10–50 KB (with Name & Date slate). Adjust Max KB if applying for IAF.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 280,
+      heightPx: 120,
+      cmSize: 'Horizontal signature',
+      minKB: 5,
+      maxKB: 10,
+      format: 'JPG',
+      notes: 'Join Indian Army strictly enforces 5–10 KB signature in JPG format.',
+    },
+    pdfNote: 'Domicile/10th marksheet PDFs are generally verified at rally or uploaded under 200 KB–300 KB.',
+    ageDefaults: {
+      minAge: 17,
+      maxAge: 21,
+      cutoffNote: 'Standard Agniveer age window is 17.5 to 21 years (check exact DOB window in the latest rally notification).',
+    },
+    mistakes: [
+      'Uploading a photo over 20 KB or signature over 10 KB on Join Indian Army.',
+      'Forgetting the blackboard/slate Name & Date photo when required by Agniveer Vayu.',
+    ],
+    dos: [
+      'Check whether your wing is Army (strict 5–20 KB / 5–10 KB) or Air Force/Navy (10–50 KB).',
+    ],
+    donts: [
+      'Do not use selfies with fancy backgrounds or sunglasses.',
+    ],
+    faqs: [
+      {
+        q: 'What is the Join Indian Army Agniveer photo and signature size?',
+        a: 'Photo: 5 KB–20 KB (JPG). Signature: 5 KB–10 KB (JPG).',
+      },
+    ],
+  },
+  {
+    slug: 'ugc-net',
+    name: 'UGC NET Photo & Signature Resizer (NTA)',
+    shortName: 'UGC NET',
+    category: 'Entrance',
+    conductingBody: 'National Testing Agency (NTA)',
+    summary:
+      'Format your UGC NET passport photograph (10–200 KB) and signature (4–30 KB) cleanly for NTA online registration.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 413,
+      heightPx: 531,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 10,
+      maxKB: 200,
+      format: 'JPG',
+      notes: '80% face coverage (without mask), ears visible, plain white background.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 350,
+      heightPx: 150,
+      cmSize: 'Horizontal signature',
+      minKB: 4,
+      maxKB: 30,
+      format: 'JPG',
+      notes: 'Clear black/blue ink signature on white paper strictly between 4 KB and 30 KB.',
+    },
+    pdfNote: 'Category / PwD / JRF certificates are typically uploaded as PDFs between 50 KB and 300 KB.',
+    ageDefaults: {
+      minAge: 21,
+      maxAge: 30,
+      cutoffNote: 'JRF upper limit is typically 30 years (relaxation for OBC/SC/ST/Women/PwD). Assistant Professor / NET has no upper age limit.',
+    },
+    mistakes: [
+      'Signature exceeding the strict 30 KB NTA limit.',
+      'Uploading PNG screenshots instead of JPG.',
+    ],
+    dos: [
+      'Keep your face centered against a plain white background.',
+    ],
+    donts: [
+      'Do not use old blurry photos or tinted glasses.',
+    ],
+    faqs: [
+      {
+        q: 'What is the UGC NET photo and signature size?',
+        a: 'Photo: 10 KB–200 KB (JPG). Signature: 4 KB–30 KB (JPG).',
+      },
+    ],
+  },
 ];
 
 export function getExamBySlug(slug: string): ExamPreset | undefined {

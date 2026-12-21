@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PdfTool from '../components/PdfTool.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { url } from '../utils/url';
+---
+
+<Layout
+  title="Compress PDF Under 200 KB Online Free (Certificates & IDs)"
+  description="Convert and compress marksheets, Aadhaar, Caste & Domicile certificate images into a clean A4 PDF strictly under 200 KB — 100% private in browser."
+  canonicalPath="/compress-pdf-to-200kb"
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mb-2">Compress PDF Under 200 KB</h1>
+    <p class="text-slate-600 mb-6 max-w-2xl">
+      Build a crisp, portal-ready A4 PDF strictly under <strong>200 KB</strong> from 1 or more document photos. Ideal for TNPSC, UPPSC, TGPSC, APPSC, and scholarship forms.
+    </p>
+
+    <PdfTool defaultMaxKB={200} />
+
+    <AdSlot slotName="Compress PDF 200KB Bottom" format="horizontal" />
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 text-sm text-slate-700 leading-relaxed">
+      <p>Need a tighter limit? Open <a href={url('/compress-pdf-to-100kb')} class="text-accent-600 font-semibold hover:underline">Compress PDF Under 100 KB</a> or <a href={url('/compress-pdf-to-300kb')} class="text-accent-600 font-semibold hover:underline">Under 300 KB</a>.</p>
+    </div>
+  </section>
+</Layout>

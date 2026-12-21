@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ImageTool from '../components/ImageTool.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { url } from '../utils/url';
+---
+
+<Layout
+  title="Resize Image to 100 KB Online Free (JPG Photo & Document)"
+  description="Compress any photograph, declaration, or document image strictly under 100 KB (20–100 KB) for IBPS, SBI, CTET, WBCS, OPSC, HPSC & govt portals. 100% private."
+  canonicalPath="/resize-image-to-100kb"
+>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mb-2">Resize Image to 100 KB Online</h1>
+    <p class="text-slate-600 mb-6 max-w-2xl">
+      Compress any JPG, PNG, or WebP photograph, handwritten declaration, or scanned document cleanly between <strong>20 KB and 100 KB</strong> — processed locally in your browser.
+    </p>
+
+    <ImageTool id="kb100-tool" mode="photo" defaultLabel="Target: 20–100 KB JPG" defaultWidth={413} defaultHeight={531} defaultMinKB={20} defaultMaxKB={100} defaultFit="cover" examSlug="100kb" />
+
+    <AdSlot slotName="Resize 100KB Bottom" format="horizontal" />
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 text-sm text-slate-700 space-y-2 leading-relaxed">
+      <h2 class="text-xl font-bold text-navy-900">Portals Commonly Using 100 KB Limits</h2>
+      <p>CTET, WBCS, OPSC, HPSC, RPSC/SSO, and IBPS/SBI Handwritten Declarations (50–100 KB) all commonly accept crisp JPG images under 100 KB.</p>
+      <p class="text-xs text-slate-500 pt-1">
+        Need smaller? Try <a href={url('/resize-image-to-50kb')} class="text-accent-600 font-semibold hover:underline">50 KB</a> or <a href={url('/resize-image-to-20kb')} class="text-accent-600 font-semibold hover:underline">20 KB</a>.
+      </p>
+    </div>
+  </section>
+</Layout>

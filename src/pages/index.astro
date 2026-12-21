@@ -126,7 +126,7 @@ const tools = [
             Open Photo Resizer →
           </a>
           <a href={url('/exams')} class="rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-navy-900 font-bold px-6 py-3.5 text-sm transition-colors">
-            Browse 20 Exam Presets
+            Browse {EXAMS.length} Exam Presets
           </a>
         </div>
 
@@ -200,9 +200,14 @@ const tools = [
         <p class="text-sm text-slate-600 mt-1">Fast, accurate, ad-light utilities that run directly on your device.</p>
       </div>
       <div class="flex flex-wrap gap-2 text-xs">
-        <a href={url('/resize-image-to-20kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">20 KB Photo/Sign</a>
-        <a href={url('/resize-image-to-50kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">50 KB Photo</a>
+        <a href={url('/add-name-and-date-on-photo')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">Name &amp; Date Photo</a>
+        <a href={url('/png-to-jpg-converter')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">PNG → JPG</a>
+        <a href={url('/resize-image-to-20kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">20 KB</a>
+        <a href={url('/resize-image-to-50kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">50 KB</a>
+        <a href={url('/resize-image-to-100kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">100 KB</a>
         <a href={url('/compress-pdf-to-100kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">100 KB PDF</a>
+        <a href={url('/compress-pdf-to-200kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">200 KB PDF</a>
+        <a href={url('/compress-pdf-to-300kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">300 KB PDF</a>
       </div>
     </div>
 

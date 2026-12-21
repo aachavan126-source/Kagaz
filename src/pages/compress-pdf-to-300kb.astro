@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PdfTool from '../components/PdfTool.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { url } from '../utils/url';
+---
+
+<Layout
+  title="Compress PDF Under 300 KB Online Free (UPSC, NTA, PAN Card)"
+  description="Merge and compress Aadhaar, PAN proof, category certificates, or marksheets into a clear A4 PDF strictly under 300 KB for UPSC, NEET, JEE, GATE, and NSDL/UTIITSL."
+  canonicalPath="/compress-pdf-to-300kb"
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mb-2">Compress PDF Under 300 KB</h1>
+    <p class="text-slate-600 mb-6 max-w-2xl">
+      Create a readable A4 PDF strictly under <strong>300 KB</strong> — matching the standard limit for UPSC ID proof, PAN Card (NSDL/UTIITSL), NEET, JEE, GATE, and UGC NET certificates.
+    </p>
+
+    <PdfTool defaultMaxKB={300} />
+
+    <AdSlot slotName="Compress PDF 300KB Bottom" format="horizontal" />
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 text-sm text-slate-700 leading-relaxed">
+      <p>Need a smaller file? Switch to <a href={url('/compress-pdf-to-200kb')} class="text-accent-600 font-semibold hover:underline">Under 200 KB</a> or <a href={url('/compress-pdf-to-100kb')} class="text-accent-600 font-semibold hover:underline">Under 100 KB</a>.</p>
+    </div>
+  </section>
+</Layout>
