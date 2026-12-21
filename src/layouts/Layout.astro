@@ -76,11 +76,11 @@ const isActive = (path: string) => canonicalPath === path || canonicalPath.start
       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
     -->
   </head>
-  <body class="bg-slate-50 text-slate-900">
+  <body class="bg-slate-100 text-slate-900">
     <!-- Top Privacy Bar -->
-    <div class="bg-navy-950 text-slate-200 text-[11px] sm:text-xs py-1.5 px-4 text-center">
-      <span class="inline-flex items-center justify-center gap-1.5 font-medium tracking-wide">
-        <svg class="h-3.5 w-3.5 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+    <div class="bg-navy-950 border-b border-emerald-500/40 text-slate-100 text-xs sm:text-[13px] py-2 px-4 text-center">
+      <span class="inline-flex items-center justify-center gap-2 font-medium tracking-wide">
+        <svg class="h-4 w-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
         </svg>
         <span>Private &amp; Secure · Your photos, signatures &amp; documents stay safe</span>
@@ -88,28 +88,28 @@ const isActive = (path: string) => canonicalPath === path || canonicalPath.start
     </div>
 
     <!-- Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <a href={url('/')} class="flex items-center gap-2.5 shrink-0 group">
-          <img src={url('/favicon.svg')} alt="KagazReady Logo" class="h-9 w-9 shadow-sm rounded-lg" width="36" height="36" />
+    <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
+        <a href={url('/')} class="flex items-center gap-3 shrink-0 group">
+          <img src={url('/favicon.svg')} alt="KagazReady Logo" class="h-10 w-10 shadow-sm rounded-xl" width="40" height="40" />
           <div class="leading-tight">
-            <div class="font-extrabold text-[17px] tracking-tight text-navy-900">
-              Kagaz<span class="text-ready-600">Ready</span><span class="text-slate-400 font-semibold text-xs">.in</span>
+            <div class="font-extrabold text-xl tracking-tight text-navy-900">
+              Kagaz<span class="text-ready-600">Ready</span><span class="text-slate-400 font-semibold text-sm">.in</span>
             </div>
-            <div class="text-[10px] font-medium text-slate-500 hidden sm:block tracking-wide">
+            <div class="text-[11px] font-medium text-slate-500 hidden sm:block">
               Exam &amp; Govt Form Toolkit
             </div>
           </div>
         </a>
 
-        <nav class="hidden md:flex items-center gap-0.5 text-[13px] font-semibold">
+        <nav class="hidden md:flex items-center gap-1 text-[15px] font-semibold">
           {navLinks.map((link) => (
             <a
               href={url(link.href)}
-              class={`px-3 py-2 rounded-lg transition-colors ${
+              class={`px-3.5 py-2 rounded-lg transition-colors ${
                 isActive(link.href)
-                  ? 'bg-slate-100 text-navy-900'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-navy-900'
+                  ? 'bg-navy-800/10 text-navy-900'
+                  : 'text-slate-700 hover:bg-slate-100 hover:text-navy-900'
               }`}
             >
               {link.label}
@@ -117,9 +117,9 @@ const isActive = (path: string) => canonicalPath === path || canonicalPath.start
           ))}
           <a
             href={url('/exams')}
-            class={`ml-2 px-3.5 py-2 rounded-lg text-[13px] font-bold transition-colors ${
+            class={`ml-2 px-4 py-2.5 rounded-xl text-[14px] font-bold shadow-xs transition-colors ${
               isActive('/exams')
-                ? 'bg-navy-900 text-white'
+                ? 'bg-navy-950 text-white'
                 : 'bg-navy-800 text-white hover:bg-navy-700'
             }`}
           >
@@ -157,7 +157,7 @@ const isActive = (path: string) => canonicalPath === path || canonicalPath.start
     </main>
 
     <!-- Footer -->
-    <footer class="bg-navy-950 text-slate-300 mt-20 border-t border-slate-800">
+    <footer class="bg-navy-950 text-slate-300 mt-0 border-t border-slate-800">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <div class="space-y-4">
           <div class="flex items-center gap-2.5">

@@ -5,14 +5,14 @@ interface Props {
 const { defaultMaxKB = 200 } = Astro.props;
 ---
 
-<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" id="kr-pdf-tool">
-  <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-    <div class="flex items-center gap-2">
-      <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-navy-800 text-white text-xs font-bold">PDF</span>
-      <h3 class="font-bold text-navy-900 text-sm sm:text-base">Document / Marksheet to Exact-Size PDF</h3>
+<div class="bg-white rounded-2xl border border-slate-300 shadow-md overflow-hidden" id="kr-pdf-tool">
+  <div class="bg-navy-800 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500 text-white text-xs font-extrabold">PDF</span>
+      <h3 class="font-extrabold text-white text-base sm:text-lg">Document / Marksheet to Exact-Size PDF</h3>
     </div>
-    <span class="inline-flex items-center gap-1.5 text-xs font-medium text-ready-600 bg-ready-50 border border-emerald-200 rounded-full px-2.5 py-1">
-      <span class="h-1.5 w-1.5 rounded-full bg-ready-600"></span>
+    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-200 bg-emerald-500/20 border border-emerald-400/40 rounded-full px-3 py-1">
+      <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
       Private &amp; secure
     </span>
   </div>

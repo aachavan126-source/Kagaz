@@ -38,7 +38,7 @@ const jsonLd = [
         name: 'Which exams and ID portals are supported?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'KagazReady includes presets for SSC, UPSC, IBPS, SBI, RRB, NEET, JEE, GATE, CUET, CTET, BPSC, UPPSC, MPSC, TNPSC, RPSC, MPPSC, KPSC, PAN Card, Indian Passport, and Driving Licence.',
+          text: 'KagazReady includes presets for SSC, UPSC, IBPS, SBI, RRB, NEET, JEE, GATE, CUET, CTET, BPSC, UPPSC, MPSC, TNPSC, RPSC, MPPSC, KPSC, WBCS, OPSC, TGPSC, APPSC, GPSC, HPSC, Agniveer, UGC NET, PAN Card, Indian Passport, and Driving Licence.',
         },
       },
     ],
@@ -50,7 +50,8 @@ const tools = [
     href: '/photo-resizer',
     title: 'Photo Resizer',
     desc: 'Exact px & KB targeting (20–50 KB, 10–200 KB) with optional Name & Date strip.',
-    iconBg: 'bg-sky-50 text-sky-700 border-sky-100',
+    iconBg: 'bg-sky-600 text-white',
+    badgeBg: 'bg-sky-50 text-sky-800 border-sky-200',
     tag: 'Most Used',
     icon: 'M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm4 3a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zm10 7l-3.5-4.5-3 3.5-2-2L6 16h12z',
   },
@@ -58,7 +59,8 @@ const tools = [
     href: '/signature-resizer',
     title: 'Signature Cleaner',
     desc: 'Removes grey paper shadows, sharpens ink contrast, and hits 10–20 KB cleanly.',
-    iconBg: 'bg-emerald-50 text-emerald-700 border-emerald-100',
+    iconBg: 'bg-emerald-600 text-white',
+    badgeBg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     tag: 'Auto Clean',
     icon: 'M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z',
   },
@@ -66,7 +68,8 @@ const tools = [
     href: '/pdf-compressor',
     title: 'PDF Compressor',
     desc: 'Combine marksheets & ID scans into a crisp A4 PDF under 100, 200, or 300 KB.',
-    iconBg: 'bg-orange-50 text-orange-700 border-orange-100',
+    iconBg: 'bg-orange-600 text-white',
+    badgeBg: 'bg-orange-50 text-orange-800 border-orange-200',
     tag: 'Multi-Page',
     icon: 'M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z',
   },
@@ -74,7 +77,8 @@ const tools = [
     href: '/passport-sheet',
     title: 'Passport Print Sheet',
     desc: 'Arrange 4 to 24 copies on a 4×6 or A4 sheet at 300 DPI with cutting borders.',
-    iconBg: 'bg-amber-50 text-amber-700 border-amber-100',
+    iconBg: 'bg-amber-500 text-white',
+    badgeBg: 'bg-amber-50 text-amber-800 border-amber-200',
     tag: '300 DPI',
     icon: 'M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z',
   },
@@ -82,7 +86,8 @@ const tools = [
     href: '/cgpa-calculator',
     title: 'CGPA to Percentage',
     desc: 'CBSE (×9.5), VTU, Mumbai Univ, AKTU & Marks-to-Percentage converter.',
-    iconBg: 'bg-indigo-50 text-indigo-700 border-indigo-100',
+    iconBg: 'bg-indigo-600 text-white',
+    badgeBg: 'bg-indigo-50 text-indigo-800 border-indigo-200',
     tag: 'Formula Ready',
     icon: 'M9 7h6m-6 4h6m-6 4h4M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z',
   },
@@ -90,7 +95,8 @@ const tools = [
     href: '/age-calculator',
     title: 'Age Eligibility Checker',
     desc: 'Exact age on exam cutoff date with OBC, SC/ST & PwBD relaxation rules.',
-    iconBg: 'bg-violet-50 text-violet-700 border-violet-100',
+    iconBg: 'bg-violet-600 text-white',
+    badgeBg: 'bg-violet-50 text-violet-800 border-violet-200',
     tag: 'Cutoff Calc',
     icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
   },
@@ -99,92 +105,92 @@ const tools = [
 
 <Layout
   title="KagazReady.in — Free Exam Photo, Signature & PDF Resizer for India"
-  description="Make your SSC, UPSC, IBPS, SBI, RRB, NEET, JEE, GATE, State PSC, PAN Card & Passport documents portal-ready in seconds. Exact KB sizing, Name & Date strip, 100% private in your browser."
+  description="Make your SSC, UPSC, IBPS, SBI, RRB, NEET, JEE, GATE, State PSC, PAN Card & Passport documents portal-ready in seconds. Exact KB sizing, Name & Date strip, fast, free, and private."
   canonicalPath="/"
   jsonLd={jsonLd}
 >
-  <!-- Hero (2-column split on desktop) -->
-  <section class="hero-surface border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-18 grid lg:grid-cols-12 gap-10 items-center">
+  <!-- Bold Navy Gradient Hero -->
+  <section class="hero-navy text-white border-b border-navy-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-22 grid lg:grid-cols-12 gap-12 items-center">
       <!-- Left Copy -->
       <div class="lg:col-span-7 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 rounded-full bg-ready-50 border border-emerald-200/90 px-3.5 py-1 text-xs font-semibold text-ready-700 mb-5">
-          <span class="h-1.5 w-1.5 rounded-full bg-ready-600"></span>
-          Built for Indian Exam &amp; Govt Portals · Free Forever
+        <div class="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-400/35 px-4 py-1.5 text-sm font-semibold text-emerald-300 mb-6">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          Built for Indian Exam &amp; Govt Portals
         </div>
 
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-navy-950 leading-[1.12]">
-          Format every application file to <span class="text-ready-600">exact KB specs</span> — privately.
+        <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-white leading-[1.12]">
+          Format every form file to <span class="text-emerald-400">exact KB specs</span> in seconds.
         </h1>
 
-        <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+        <p class="mt-5 text-lg sm:text-xl text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
           Resize passport photos, add Name &amp; Date strips, clean dim signatures, compress marksheet PDFs, and print 300 DPI photo sheets — fast, free, and private.
         </p>
 
-        <div class="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-          <a href={url('/photo-resizer')} class="rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-bold px-6 py-3.5 text-sm shadow-sm transition-colors">
+        <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+          <a href={url('/photo-resizer')} class="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold px-7 py-4 text-base shadow-lg shadow-emerald-950/30 transition-colors">
             Open Photo Resizer →
           </a>
-          <a href={url('/exams')} class="rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-navy-900 font-bold px-6 py-3.5 text-sm transition-colors">
-            Browse {EXAMS.length} Exam Presets
+          <a href={url('/exams')} class="rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-7 py-4 text-base transition-colors">
+            Browse {EXAMS.length} Presets
           </a>
         </div>
 
         <!-- Trust Stats -->
-        <div class="mt-8 pt-6 border-t border-slate-200/80 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 text-center lg:text-left">
+        <div class="mt-10 pt-7 border-t border-white/15 grid grid-cols-3 gap-6 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
           <div>
-            <div class="text-xl sm:text-2xl font-extrabold text-navy-900">{EXAMS.length}</div>
-            <div class="text-[11px] font-medium text-slate-500">Exam &amp; ID Presets</div>
+            <div class="text-3xl font-extrabold text-white">{EXAMS.length}</div>
+            <div class="text-sm font-medium text-slate-300 mt-0.5">Exam &amp; ID Presets</div>
           </div>
           <div>
-            <div class="text-xl sm:text-2xl font-extrabold text-navy-900">6</div>
-            <div class="text-[11px] font-medium text-slate-500">Online Tools</div>
+            <div class="text-3xl font-extrabold text-white">6</div>
+            <div class="text-sm font-medium text-slate-300 mt-0.5">Free Online Tools</div>
           </div>
           <div>
-            <div class="text-xl sm:text-2xl font-extrabold text-ready-600">Free</div>
-            <div class="text-[11px] font-medium text-slate-500">No Sign-Up Needed</div>
+            <div class="text-3xl font-extrabold text-emerald-400">100%</div>
+            <div class="text-sm font-medium text-slate-300 mt-0.5">No Sign-Up Needed</div>
           </div>
         </div>
       </div>
 
-      <!-- Right Visual Summary Card -->
-      <div class="lg:col-span-5 hidden sm:block">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-[0_18px_45px_-20px_rgba(15,41,66,0.22)] p-5 space-y-3.5">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <!-- Right Visual Spec Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-white text-slate-900 rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-4">
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Live Spec Check</div>
-              <div class="font-bold text-navy-900 text-sm">SSC / IBPS / UPSC Ready Kit</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Live Spec Check</div>
+              <div class="font-extrabold text-navy-900 text-lg mt-0.5">SSC / IBPS / UPSC Kit</div>
             </div>
-            <span class="rounded-full bg-ready-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-ready-700">
-              All Valid
+            <span class="rounded-full bg-emerald-100 border border-emerald-300 px-3 py-1 text-xs font-extrabold text-emerald-800">
+              All Ready
             </span>
           </div>
 
-          <div class="flex items-center justify-between rounded-xl bg-slate-50 border border-slate-200/80 px-4 py-3">
+          <div class="flex items-center justify-between rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3.5">
             <div>
-              <div class="text-sm font-bold text-navy-900">Passport Photograph</div>
-              <div class="text-xs text-slate-500">276 × 354 px · JPG · 20–50 KB</div>
+              <div class="text-base font-bold text-navy-900">Passport Photograph</div>
+              <div class="text-sm text-slate-600">276 × 354 px · JPG · 20–50 KB</div>
             </div>
-            <span class="text-xs font-bold text-ready-700 bg-ready-50 border border-emerald-200 rounded-lg px-2.5 py-1">38.4 KB</span>
+            <span class="text-sm font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-300 rounded-xl px-3 py-1.5 whitespace-nowrap">38.4 KB</span>
           </div>
 
-          <div class="flex items-center justify-between rounded-xl bg-slate-50 border border-slate-200/80 px-4 py-3">
+          <div class="flex items-center justify-between rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3.5">
             <div>
-              <div class="text-sm font-bold text-navy-900">Signature (Cleaned)</div>
-              <div class="text-xs text-slate-500">315 × 158 px · JPG · 10–20 KB</div>
+              <div class="text-base font-bold text-navy-900">Signature (Cleaned)</div>
+              <div class="text-sm text-slate-600">315 × 158 px · JPG · 10–20 KB</div>
             </div>
-            <span class="text-xs font-bold text-ready-700 bg-ready-50 border border-emerald-200 rounded-lg px-2.5 py-1">14.2 KB</span>
+            <span class="text-sm font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-300 rounded-xl px-3 py-1.5 whitespace-nowrap">14.2 KB</span>
           </div>
 
-          <div class="flex items-center justify-between rounded-xl bg-slate-50 border border-slate-200/80 px-4 py-3">
+          <div class="flex items-center justify-between rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3.5">
             <div>
-              <div class="text-sm font-bold text-navy-900">Certificate PDF (A4)</div>
-              <div class="text-xs text-slate-500">Scan Grayscale · Under 100 KB</div>
+              <div class="text-base font-bold text-navy-900">Certificate PDF (A4)</div>
+              <div class="text-sm text-slate-600">Scan Grayscale · Under 100 KB</div>
             </div>
-            <span class="text-xs font-bold text-ready-700 bg-ready-50 border border-emerald-200 rounded-lg px-2.5 py-1">86.5 KB</span>
+            <span class="text-sm font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-300 rounded-xl px-3 py-1.5 whitespace-nowrap">86.5 KB</span>
           </div>
 
-          <div class="pt-1 text-center text-[11px] font-medium text-slate-500">
+          <div class="pt-1 text-center text-sm font-semibold text-slate-500">
             No login required · Instant download
           </div>
         </div>
@@ -192,197 +198,204 @@ const tools = [
     </div>
   </section>
 
-  <!-- Core 6 Tools -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-      <div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-navy-950">Document Prep Tools</h2>
-        <p class="text-sm text-slate-600 mt-1">Fast, accurate, ad-light utilities that run directly on your device.</p>
+  <!-- Core 6 Tools (Slate Band) -->
+  <section class="bg-slate-100 py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-950">Document Prep Tools</h2>
+          <p class="text-base text-slate-600 mt-2">Fast, clean, accurate utilities built for Indian application portals.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-sm">
+          <a href={url('/add-name-and-date-on-photo')} class="px-3.5 py-1.5 rounded-full bg-white border border-slate-300 text-slate-800 font-semibold hover:border-navy-800 hover:bg-navy-800 hover:text-white transition-colors">Name &amp; Date Photo</a>
+          <a href={url('/png-to-jpg-converter')} class="px-3.5 py-1.5 rounded-full bg-white border border-slate-300 text-slate-800 font-semibold hover:border-navy-800 hover:bg-navy-800 hover:text-white transition-colors">PNG → JPG</a>
+          <a href={url('/resize-image-to-20kb')} class="px-3.5 py-1.5 rounded-full bg-white border border-slate-300 text-slate-800 font-semibold hover:border-navy-800 hover:bg-navy-800 hover:text-white transition-colors">20 KB</a>
+          <a href={url('/resize-image-to-50kb')} class="px-3.5 py-1.5 rounded-full bg-white border border-slate-300 text-slate-800 font-semibold hover:border-navy-800 hover:bg-navy-800 hover:text-white transition-colors">50 KB</a>
+          <a href={url('/resize-image-to-100kb')} class="px-3.5 py-1.5 rounded-full bg-white border border-slate-300 text-slate-800 font-semibold hover:border-navy-800 hover:bg-navy-800 hover:text-white transition-colors">100 KB</a>
+          <a href={url('/compress-pdf-to-100kb')} class="px-3.5 py-1.5 rounded-full bg-white border border-slate-300 text-slate-800 font-semibold hover:border-navy-800 hover:bg-navy-800 hover:text-white transition-colors">100 KB PDF</a>
+          <a href={url('/compress-pdf-to-200kb')} class="px-3.5 py-1.5 rounded-full bg-white border border-slate-300 text-slate-800 font-semibold hover:border-navy-800 hover:bg-navy-800 hover:text-white transition-colors">200 KB PDF</a>
+          <a href={url('/compress-pdf-to-300kb')} class="px-3.5 py-1.5 rounded-full bg-white border border-slate-300 text-slate-800 font-semibold hover:border-navy-800 hover:bg-navy-800 hover:text-white transition-colors">300 KB PDF</a>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-2 text-xs">
-        <a href={url('/add-name-and-date-on-photo')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">Name &amp; Date Photo</a>
-        <a href={url('/png-to-jpg-converter')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">PNG → JPG</a>
-        <a href={url('/resize-image-to-20kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">20 KB</a>
-        <a href={url('/resize-image-to-50kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">50 KB</a>
-        <a href={url('/resize-image-to-100kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">100 KB</a>
-        <a href={url('/compress-pdf-to-100kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">100 KB PDF</a>
-        <a href={url('/compress-pdf-to-200kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">200 KB PDF</a>
-        <a href={url('/compress-pdf-to-300kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold hover:border-navy-700 transition-colors">300 KB PDF</a>
-      </div>
-    </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {tools.map((t) => (
-        <a href={url(t.href)} class="card-elevated rounded-2xl p-5 flex flex-col justify-between gap-4 group">
-          <div>
-            <div class="flex items-start justify-between gap-2 mb-4">
-              <div class={`h-11 w-11 rounded-xl border flex items-center justify-center ${t.iconBg}`}>
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d={t.icon} />
-                </svg>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {tools.map((t) => (
+          <a href={url(t.href)} class="card-pro rounded-2xl p-6 flex flex-col justify-between gap-5 group">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-5">
+                <div class={`h-13 w-13 rounded-2xl shadow-sm flex items-center justify-center ${t.iconBg}`}>
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d={t.icon} />
+                  </svg>
+                </div>
+                <span class={`text-xs font-bold border px-3 py-1 rounded-full ${t.badgeBg}`}>
+                  {t.tag}
+                </span>
               </div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
-                {t.tag}
-              </span>
+              <h3 class="font-extrabold text-xl text-navy-900 group-hover:text-accent-600 transition-colors">{t.title}</h3>
+              <p class="text-[15px] text-slate-600 mt-2 leading-relaxed">{t.desc}</p>
             </div>
-            <h3 class="font-bold text-base text-navy-900 group-hover:text-accent-600 transition-colors">{t.title}</h3>
-            <p class="text-xs sm:text-[13px] text-slate-600 mt-1.5 leading-relaxed">{t.desc}</p>
-          </div>
-          <span class="text-xs font-bold text-navy-800 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-            Open Tool →
-          </span>
-        </a>
-      ))}
-    </div>
+            <span class="text-sm font-extrabold text-navy-800 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              Open Tool →
+            </span>
+          </a>
+        ))}
+      </div>
 
-    <AdSlot slotName="Home Middle Horizontal" format="horizontal" />
+      <AdSlot slotName="Home Middle Horizontal" format="horizontal" />
+    </div>
   </section>
 
-  <!-- 3-Step Workflow -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14">
-    <div class="bg-navy-950 text-white rounded-3xl p-7 sm:p-10">
-      <div class="text-center max-w-xl mx-auto mb-8">
-        <h2 class="text-2xl font-extrabold tracking-tight">Ready to Upload in 3 Simple Steps</h2>
-        <p class="text-sm text-slate-400 mt-1.5">No Photoshop, no app install, no confusing upload queues.</p>
+  <!-- 3-Step Workflow (Crisp White Band) -->
+  <section class="bg-white border-y border-slate-200 py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-950">Ready to Upload in 3 Simple Steps</h2>
+        <p class="text-base text-slate-600 mt-2">No Photoshop, no app install, no confusing upload queues.</p>
       </div>
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
-          <div class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300 font-extrabold text-sm mb-3">1</div>
-          <h3 class="font-bold text-white mb-1">Choose Your Exam or Tool</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">Pick SSC, UPSC, IBPS, PAN, Passport, or any State PSC to load exact pixel and KB limits automatically.</p>
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-7">
+          <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-navy-800 text-white font-extrabold text-lg mb-4 shadow-sm">1</div>
+          <h3 class="font-extrabold text-lg text-navy-900 mb-2">Choose Your Exam or Tool</h3>
+          <p class="text-[15px] text-slate-600 leading-relaxed">Pick SSC, UPSC, IBPS, PAN, Passport, or any State PSC to load exact pixel and KB limits automatically.</p>
         </div>
-        <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
-          <div class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300 font-extrabold text-sm mb-3">2</div>
-          <h3 class="font-bold text-white mb-1">Adjust &amp; Verify Locally</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">Frame your face, toggle Name &amp; Date strip, or clean dim signature paper with live size preview.</p>
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-7">
+          <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white font-extrabold text-lg mb-4 shadow-sm">2</div>
+          <h3 class="font-extrabold text-lg text-navy-900 mb-2">Adjust &amp; Verify</h3>
+          <p class="text-[15px] text-slate-600 leading-relaxed">Frame your face, toggle Name &amp; Date strip, or clean dim signature paper with instant size preview.</p>
         </div>
-        <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
-          <div class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300 font-extrabold text-sm mb-3">3</div>
-          <h3 class="font-bold text-white mb-1">Download Portal-Ready File</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">Confirm the green KB status badge and download your crisp JPG or A4 PDF ready for submission.</p>
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-7">
+          <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-orange-600 text-white font-extrabold text-lg mb-4 shadow-sm">3</div>
+          <h3 class="font-extrabold text-lg text-navy-900 mb-2">Download Ready File</h3>
+          <p class="text-[15px] text-slate-600 leading-relaxed">Confirm the green KB status badge and download your crisp JPG or A4 PDF ready for portal submission.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Exam & Govt ID Presets Directory -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16" id="exams-section">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
-      <div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-navy-950">Exam &amp; Govt ID Presets</h2>
-        <p class="text-sm text-slate-600 mt-1">Pre-configured dimensions, KB limits, rejection checklists &amp; FAQs.</p>
+  <!-- Exam & Govt ID Presets Directory (Slate Band) -->
+  <section class="bg-slate-100 py-16" id="exams-section">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-950">Exam &amp; Govt ID Presets</h2>
+          <p class="text-base text-slate-600 mt-2">Pre-configured dimensions, KB limits, rejection checklists &amp; FAQs.</p>
+        </div>
+        <div class="w-full sm:w-80">
+          <input
+            id="exam-search"
+            type="search"
+            placeholder="Search SSC, PAN, Passport, BPSC…"
+            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-navy-800 shadow-xs"
+          />
+        </div>
       </div>
-      <div class="w-full sm:w-72">
-        <input
-          id="exam-search"
-          type="search"
-          placeholder="Search SSC, PAN, Passport, BPSC…"
-          class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800 shadow-xs"
-        />
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-2.5 mb-7" id="cat-pills">
+        {CATEGORIES.map((cat, idx) => (
+          <button
+            type="button"
+            data-cat={cat}
+            class={`px-4 py-2 rounded-full text-sm font-bold border transition-colors cursor-pointer ${
+              idx === 0
+                ? 'bg-navy-800 text-white border-navy-800'
+                : 'bg-white text-slate-700 border-slate-300 hover:border-navy-800'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
       </div>
-    </div>
 
-    <!-- Category Filter Pills -->
-    <div class="flex flex-wrap gap-2 mb-6" id="cat-pills">
-      {CATEGORIES.map((cat, idx) => (
-        <button
-          type="button"
-          data-cat={cat}
-          class={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-            idx === 0
-              ? 'bg-navy-800 text-white border-navy-800'
-              : 'bg-white text-slate-700 border-slate-200 hover:border-navy-700'
-          }`}
-        >
-          {cat}
-        </button>
-      ))}
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="exam-grid">
-      {EXAMS.map((exam) => (
-        <a
-          href={url(`/exams/${exam.slug}`)}
-          data-exam-card
-          data-cat={exam.category}
-          data-search={`${exam.name} ${exam.shortName} ${exam.conductingBody} ${exam.category}`.toLowerCase()}
-          class="card-elevated rounded-2xl p-5 flex flex-col justify-between gap-3 group"
-        >
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-accent-600 bg-accent-50 border border-orange-100 px-2.5 py-0.5 rounded-full">
-                {exam.category}
-              </span>
-              <span class="text-[11px] font-semibold text-ready-700">
-                {exam.photo.minKB}–{exam.photo.maxKB} KB
-              </span>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="exam-grid">
+        {EXAMS.map((exam) => (
+          <a
+            href={url(`/exams/${exam.slug}`)}
+            data-exam-card
+            data-cat={exam.category}
+            data-search={`${exam.name} ${exam.shortName} ${exam.conductingBody} ${exam.category}`.toLowerCase()}
+            class="card-pro rounded-2xl p-6 flex flex-col justify-between gap-4 group"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wide text-accent-600 bg-accent-50 border border-orange-200 px-3 py-1 rounded-full">
+                  {exam.category}
+                </span>
+                <span class="text-sm font-bold text-ready-700">
+                  {exam.photo.minKB}–{exam.photo.maxKB} KB
+                </span>
+              </div>
+              <h3 class="font-extrabold text-xl text-navy-900 group-hover:text-accent-600 transition-colors">
+                {exam.shortName}
+              </h3>
+              <p class="text-sm text-slate-600 mt-1">{exam.conductingBody}</p>
             </div>
-            <h3 class="font-bold text-base text-navy-900 group-hover:text-accent-600 transition-colors">
-              {exam.shortName}
-            </h3>
-            <p class="text-xs text-slate-500 mt-0.5">{exam.conductingBody}</p>
-          </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
-            <span>Sign: {exam.signature.minKB}–{exam.signature.maxKB} KB</span>
-            <span class="font-bold text-navy-800 group-hover:translate-x-0.5 transition-transform">Open Kit →</span>
-          </div>
-        </a>
-      ))}
+            <div class="pt-3.5 border-t border-slate-200 flex items-center justify-between text-sm text-slate-700">
+              <span class="font-medium">Sign: {exam.signature.minKB}–{exam.signature.maxKB} KB</span>
+              <span class="font-extrabold text-navy-800 group-hover:translate-x-1 transition-transform">Open Kit →</span>
+            </div>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
-  <!-- Quick Reference Table -->
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-16">
-    <h2 class="text-2xl font-extrabold tracking-tight text-navy-950 mb-4">Quick Spec Reference</h2>
-    <div class="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-xs">
-      <table class="w-full text-sm text-left">
-        <thead class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-600">
-          <tr>
-            <th class="px-5 py-3.5 font-bold">Exam / ID</th>
-            <th class="px-5 py-3.5 font-bold">Photo Spec</th>
-            <th class="px-5 py-3.5 font-bold">Signature Spec</th>
-            <th class="px-5 py-3.5 font-bold">Action</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-100">
-          {EXAMS.slice(0, 8).map((e) => (
-            <tr class="hover:bg-slate-50/70">
-              <td class="px-5 py-3.5 font-semibold text-navy-900">{e.shortName}</td>
-              <td class="px-5 py-3.5 text-slate-700">{e.photo.minKB}–{e.photo.maxKB} KB · {e.photo.widthPx}×{e.photo.heightPx} px</td>
-              <td class="px-5 py-3.5 text-slate-700">{e.signature.minKB}–{e.signature.maxKB} KB · {e.signature.widthPx}×{e.signature.heightPx} px</td>
-              <td class="px-5 py-3.5"><a href={url(`/exams/${e.slug}`)} class="text-accent-600 font-bold hover:underline">Resize →</a></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
+  <!-- Quick Reference Table & FAQs (White Band) -->
+  <section class="bg-white border-t border-slate-200 py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-16">
+      <div>
+        <h2 class="text-3xl font-extrabold tracking-tight text-navy-950 mb-5">Quick Spec Reference</h2>
+        <div class="overflow-x-auto bg-white rounded-2xl border border-slate-300 shadow-sm">
+          <table class="w-full text-[15px] text-left">
+            <thead class="bg-navy-800 text-white text-xs uppercase tracking-wider">
+              <tr>
+                <th class="px-5 py-4 font-bold">Exam / ID</th>
+                <th class="px-5 py-4 font-bold">Photo Spec</th>
+                <th class="px-5 py-4 font-bold">Signature Spec</th>
+                <th class="px-5 py-4 font-bold">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              {EXAMS.slice(0, 8).map((e) => (
+                <tr class="hover:bg-slate-50">
+                  <td class="px-5 py-4 font-bold text-navy-900">{e.shortName}</td>
+                  <td class="px-5 py-4 text-slate-700">{e.photo.minKB}–{e.photo.maxKB} KB · {e.photo.widthPx}×{e.photo.heightPx} px</td>
+                  <td class="px-5 py-4 text-slate-700">{e.signature.minKB}–{e.signature.maxKB} KB · {e.signature.widthPx}×{e.signature.heightPx} px</td>
+                  <td class="px-5 py-4"><a href={url(`/exams/${e.slug}`)} class="text-accent-600 font-extrabold hover:underline">Resize →</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-  <!-- Homepage FAQs -->
-  <section class="max-w-4xl mx-auto px-4 sm:px-6 pt-16">
-    <h2 class="text-2xl font-extrabold tracking-tight text-navy-950 text-center mb-6">Frequently Asked Questions</h2>
-    <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-200 px-6">
-      <details class="py-4 group">
-        <summary class="font-semibold text-navy-900 text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
-          <span>Are my photos, signatures, or PDFs uploaded to your server?</span>
-          <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
-        </summary>
-        <p class="text-sm text-slate-600 mt-2 leading-relaxed">No. Your personal photos, signatures, and documents are never stored on our servers — they remain completely private.</p>
-      </details>
-      <details class="py-4 group">
-        <summary class="font-semibold text-navy-900 text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
-          <span>Can I use these tools on my mobile phone?</span>
-          <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
-        </summary>
-        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Yes. KagazReady.in is built mobile-first so you can snap a photo or signature on your phone, adjust framing, and download a ready JPG or PDF immediately.</p>
-      </details>
-      <details class="py-4 group">
-        <summary class="font-semibold text-navy-900 text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
-          <span>Should I double-check the official notification PDF?</span>
-          <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
-        </summary>
-        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Yes. Commissions occasionally tweak dimensions between cycles. Always confirm your final download against the latest official notification before submitting.</p>
-      </details>
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-extrabold tracking-tight text-navy-950 text-center mb-7">Frequently Asked Questions</h2>
+        <div class="bg-slate-50 rounded-2xl border border-slate-300 divide-y divide-slate-300 px-6 sm:px-8">
+          <details class="py-5 group">
+            <summary class="font-bold text-navy-900 text-base sm:text-lg cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Are my photos, signatures, or PDFs uploaded to your server?</span>
+              <span class="text-slate-500 text-xl group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <p class="text-[15px] text-slate-700 mt-3 leading-relaxed">No. Your personal photos, signatures, and documents are never stored on our servers — they remain completely private.</p>
+          </details>
+          <details class="py-5 group">
+            <summary class="font-bold text-navy-900 text-base sm:text-lg cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Can I use these tools on my mobile phone?</span>
+              <span class="text-slate-500 text-xl group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <p class="text-[15px] text-slate-700 mt-3 leading-relaxed">Yes. KagazReady.in is built mobile-first so you can snap a photo or signature on your phone, adjust framing, and download a ready JPG or PDF immediately.</p>
+          </details>
+          <details class="py-5 group">
+            <summary class="font-bold text-navy-900 text-base sm:text-lg cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Should I double-check the official notification PDF?</span>
+              <span class="text-slate-500 text-xl group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <p class="text-[15px] text-slate-700 mt-3 leading-relaxed">Yes. Commissions occasionally tweak dimensions between cycles. Always confirm your final download against the latest official notification before submitting.</p>
+          </details>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -408,8 +421,8 @@ const tools = [
         pills.forEach((p) => {
           const isActive = p === btn;
           p.className = isActive
-            ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer bg-navy-800 text-white border-navy-800'
-            : 'px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer bg-white text-slate-700 border-slate-200 hover:border-navy-700';
+            ? 'px-4 py-2 rounded-full text-sm font-bold border transition-colors cursor-pointer bg-navy-800 text-white border-navy-800'
+            : 'px-4 py-2 rounded-full text-sm font-bold border transition-colors cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-navy-800';
         });
         filterCards();
       });
