@@ -35,9 +35,17 @@ const {
 >
   <!-- Top Bar -->
   <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-    <div class="flex items-center gap-2">
-      <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-navy-800 text-white text-xs font-bold">
-        {mode === 'signature' ? '✍' : '📷'}
+    <div class="flex items-center gap-2.5">
+      <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-navy-800 text-white text-xs font-bold">
+        {mode === 'signature' ? (
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z" />
+          </svg>
+        ) : (
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm4 3a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zm10 7l-3.5-4.5-3 3.5-2-2L6 16h12z" />
+          </svg>
+        )}
       </span>
       <h3 class="font-bold text-navy-900 text-sm sm:text-base" data-role="tool-label">{defaultLabel}</h3>
     </div>

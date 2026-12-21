@@ -6,19 +6,22 @@ interface Props {
 
 const { slotName = 'Responsive Ad Unit', format = 'horizontal' } = Astro.props;
 const minHeight = format === 'horizontal' ? 'min-h-[90px]' : 'min-h-[250px]';
+const showPreview = process.env.SHOW_AD_SLOTS === 'true';
 ---
 
 <!--
-  AdSense Placeholder:
-  Once Google AdSense approves KagazReady.in, replace the inner div below with your
-  <ins class="adsbygoogle" ...></ins> unit code. The fixed min-height prevents CLS (layout shift).
+  Google AdSense Slot: {slotName}
+  After AdSense approval, replace the block below with your responsive <ins class="adsbygoogle"> unit.
+  Placeholder boxes stay hidden on the live site so visitors always see a clean, finished UI.
 -->
-<div
-  class={`w-full ${minHeight} rounded-xl border border-dashed border-slate-200 bg-slate-50/70 flex items-center justify-center px-4 py-3 text-center my-6`}
-  data-ad-slot={slotName}
-  aria-label="Advertisement space"
->
-  <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">
-    Ad Space · {slotName}
-  </span>
-</div>
+{showPreview && (
+  <div
+    class={`w-full ${minHeight} rounded-xl border border-dashed border-slate-200 bg-slate-50/70 flex items-center justify-center px-4 py-3 text-center my-6`}
+    data-ad-slot={slotName}
+    aria-label="Advertisement space"
+  >
+    <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+      Ad Space · {slotName}
+    </span>
+  </div>
+)}

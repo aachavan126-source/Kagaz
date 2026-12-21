@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 @theme {
+  --color-navy-950: #071523;
   --color-navy-900: #0b1f33;
   --color-navy-800: #0f2942;
   --color-navy-700: #1a3d5c;
   --color-accent-600: #ea580c;
   --color-accent-500: #f97316;
   --color-accent-50: #fff7ed;
+  --color-ready-700: #047857;
   --color-ready-600: #059669;
   --color-ready-50: #ecfdf5;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -17,6 +19,8 @@ html {
   font-family: var(--font-sans);
   background-color: #f8fafc;
   color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -29,17 +33,43 @@ main {
   flex: 1;
 }
 
+.hero-surface {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(15, 41, 66, 0.06), transparent 70%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+
+.card-elevated {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.card-elevated:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 25px -10px rgba(15, 41, 66, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04);
+  transform: translateY(-2px);
+}
+
 .checker-bg {
   background-image:
-    linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
-    linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
-    linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+    linear-gradient(45deg, #eef2f6 25%, transparent 25%),
+    linear-gradient(-45deg, #eef2f6 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #eef2f6 75%),
+    linear-gradient(-45deg, transparent 75%, #eef2f6 75%);
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }
 
-/* Range input clean styling */
 input[type="range"] {
   accent-color: #0f2942;
+}
+
+/* Smooth FAQ accordion arrow */
+details > summary::-webkit-details-marker {
+  display: none;
 }

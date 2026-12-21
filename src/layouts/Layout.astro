@@ -14,6 +14,17 @@ const siteUrl = 'https://kagazready.in';
 const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
 const fullTitle = title.includes('KagazReady') ? title : `${title} | KagazReady.in`;
 const noIndex = process.env.SITE_NOINDEX === 'true';
+
+const navLinks = [
+  { href: '/photo-resizer', label: 'Photo' },
+  { href: '/signature-resizer', label: 'Signature' },
+  { href: '/pdf-compressor', label: 'PDF' },
+  { href: '/passport-sheet', label: 'Print Sheet' },
+  { href: '/cgpa-calculator', label: 'CGPA' },
+  { href: '/age-calculator', label: 'Age' },
+];
+
+const isActive = (path: string) => canonicalPath === path || canonicalPath.startsWith(`${path}/`);
 ---
 
 <!doctype html>
@@ -49,12 +60,8 @@ const noIndex = process.env.SITE_NOINDEX === 'true';
       rel="stylesheet"
     />
 
-    <!-- Structured Data (JSON-LD) -->
     {jsonLd && (
-      <script
-        type="application/ld+json"
-        set:html={JSON.stringify(jsonLd)}
-      />
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}
 
     <!--
@@ -62,38 +69,55 @@ const noIndex = process.env.SITE_NOINDEX === 'true';
       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
     -->
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased">
-    <!-- Privacy Strip -->
-    <div class="bg-navy-900 text-slate-100 text-xs py-1.5 px-4 text-center">
-      <span class="inline-flex items-center gap-1.5 font-medium">
-        <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
-        100% Private &amp; Free — All photos, signatures &amp; PDFs are processed locally in your browser. Nothing is uploaded.
+  <body class="bg-slate-50 text-slate-900">
+    <!-- Top Privacy Bar -->
+    <div class="bg-navy-950 text-slate-200 text-[11px] sm:text-xs py-1.5 px-4 text-center">
+      <span class="inline-flex items-center justify-center gap-1.5 font-medium tracking-wide">
+        <svg class="h-3.5 w-3.5 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+        </svg>
+        <span>100% Client-Side Privacy · Files are processed locally in your browser and never uploaded</span>
       </span>
     </div>
 
     <!-- Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <a href={url('/')} class="flex items-center gap-2.5 shrink-0 group">
-          <img src={url('/favicon.svg')} alt="KagazReady Logo" class="h-9 w-9" width="36" height="36" />
+          <img src={url('/favicon.svg')} alt="KagazReady Logo" class="h-9 w-9 shadow-sm rounded-lg" width="36" height="36" />
           <div class="leading-tight">
-            <div class="font-extrabold text-lg tracking-tight text-navy-800 group-hover:text-accent-600 transition-colors">
-              Kagaz<span class="text-ready-600">Ready</span><span class="text-slate-400 font-semibold text-sm">.in</span>
+            <div class="font-extrabold text-[17px] tracking-tight text-navy-900">
+              Kagaz<span class="text-ready-600">Ready</span><span class="text-slate-400 font-semibold text-xs">.in</span>
             </div>
-            <div class="text-[10px] font-medium text-slate-500 hidden sm:block">
-              Exam &amp; Govt Form Document Kit
+            <div class="text-[10px] font-medium text-slate-500 hidden sm:block tracking-wide">
+              Exam &amp; Govt Form Toolkit
             </div>
           </div>
         </a>
 
-        <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-700">
-          <a href={url('/photo-resizer')} class="px-2.5 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">Photo</a>
-          <a href={url('/signature-resizer')} class="px-2.5 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">Signature</a>
-          <a href={url('/pdf-compressor')} class="px-2.5 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">PDF</a>
-          <a href={url('/passport-sheet')} class="px-2.5 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">Print Sheet</a>
-          <a href={url('/cgpa-calculator')} class="px-2.5 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">CGPA</a>
-          <a href={url('/age-calculator')} class="px-2.5 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">Age</a>
-          <a href={url('/exams')} class="px-2.5 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">All Exams</a>
+        <nav class="hidden md:flex items-center gap-0.5 text-[13px] font-semibold">
+          {navLinks.map((link) => (
+            <a
+              href={url(link.href)}
+              class={`px-3 py-2 rounded-lg transition-colors ${
+                isActive(link.href)
+                  ? 'bg-slate-100 text-navy-900'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-navy-900'
+              }`}
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            href={url('/exams')}
+            class={`ml-2 px-3.5 py-2 rounded-lg text-[13px] font-bold transition-colors ${
+              isActive('/exams')
+                ? 'bg-navy-900 text-white'
+                : 'bg-navy-800 text-white hover:bg-navy-700'
+            }`}
+          >
+            All Exams
+          </a>
         </nav>
 
         <button
@@ -110,14 +134,14 @@ const noIndex = process.env.SITE_NOINDEX === 'true';
       </div>
 
       <!-- Mobile Menu -->
-      <nav id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 text-sm font-medium text-slate-700">
-        <a href={url('/photo-resizer')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">Photo Resizer (+ Name &amp; Date)</a>
-        <a href={url('/signature-resizer')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">Signature Resizer &amp; Cleaner</a>
-        <a href={url('/pdf-compressor')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">PDF / Document Compressor</a>
-        <a href={url('/passport-sheet')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">Passport Photo Print Sheet (4×6 / A4)</a>
-        <a href={url('/cgpa-calculator')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">CGPA &amp; Marks to Percentage</a>
-        <a href={url('/age-calculator')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">Exam Age Eligibility Checker</a>
-        <a href={url('/exams')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">All 20 Exam &amp; ID Presets</a>
+      <nav id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 text-sm font-medium text-slate-700 shadow-lg">
+        <a href={url('/photo-resizer')} class="block px-3 py-2.5 rounded-lg hover:bg-slate-100">Photo Resizer (+ Name &amp; Date)</a>
+        <a href={url('/signature-resizer')} class="block px-3 py-2.5 rounded-lg hover:bg-slate-100">Signature Resizer &amp; Cleaner</a>
+        <a href={url('/pdf-compressor')} class="block px-3 py-2.5 rounded-lg hover:bg-slate-100">PDF / Document Compressor</a>
+        <a href={url('/passport-sheet')} class="block px-3 py-2.5 rounded-lg hover:bg-slate-100">Passport Photo Print Sheet (4×6 / A4)</a>
+        <a href={url('/cgpa-calculator')} class="block px-3 py-2.5 rounded-lg hover:bg-slate-100">CGPA &amp; Marks to Percentage</a>
+        <a href={url('/age-calculator')} class="block px-3 py-2.5 rounded-lg hover:bg-slate-100">Exam Age Eligibility Checker</a>
+        <a href={url('/exams')} class="block px-3 py-2.5 rounded-lg bg-navy-800 text-white font-semibold text-center mt-2">Browse All 20 Exam &amp; ID Presets</a>
       </nav>
     </header>
 
@@ -126,44 +150,49 @@ const noIndex = process.env.SITE_NOINDEX === 'true';
     </main>
 
     <!-- Footer -->
-    <footer class="bg-navy-900 text-slate-300 mt-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div>
-          <div class="flex items-center gap-2 mb-3">
-            <img src={url('/favicon.svg')} alt="KagazReady" class="h-7 w-7" width="28" height="28" />
-            <span class="font-extrabold text-white text-lg">Kagaz<span class="text-emerald-400">Ready</span>.in</span>
+    <footer class="bg-navy-950 text-slate-300 mt-20 border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <img src={url('/favicon.svg')} alt="KagazReady" class="h-8 w-8 rounded-lg" width="32" height="32" />
+            <span class="font-extrabold text-white text-lg tracking-tight">Kagaz<span class="text-emerald-400">Ready</span>.in</span>
           </div>
           <p class="text-sm text-slate-400 leading-relaxed">
-            Free, privacy-first browser tools to make your passport photos, signatures, thumb impressions, and PDFs portal-ready for Indian competitive exams.
+            Free, privacy-first browser utilities built to make photos, signatures, declarations, and PDFs portal-ready for Indian competitive exams and government IDs.
           </p>
+          <div class="inline-flex items-center gap-2 rounded-lg bg-slate-900 border border-slate-800 px-3 py-1.5 text-xs text-emerald-400 font-medium">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            Zero server uploads · 100% private
+          </div>
         </div>
 
         <div>
-          <h3 class="text-white font-semibold text-sm mb-3">Free Tools</h3>
-          <ul class="space-y-2 text-sm">
+          <h3 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Core Tools</h3>
+          <ul class="space-y-2.5 text-sm text-slate-400">
             <li><a href={url('/photo-resizer')} class="hover:text-white transition-colors">Photo Resizer &amp; Name/Date</a></li>
             <li><a href={url('/signature-resizer')} class="hover:text-white transition-colors">Signature Cleaner &amp; Resizer</a></li>
             <li><a href={url('/pdf-compressor')} class="hover:text-white transition-colors">PDF &amp; Certificate Compressor</a></li>
             <li><a href={url('/passport-sheet')} class="hover:text-white transition-colors">Passport Photo Print Sheet</a></li>
             <li><a href={url('/cgpa-calculator')} class="hover:text-white transition-colors">CGPA to Percentage</a></li>
-            <li><a href={url('/age-calculator')} class="hover:text-white transition-colors">Exam Age Eligibility Checker</a></li>
+            <li><a href={url('/age-calculator')} class="hover:text-white transition-colors">Age Eligibility Checker</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-white font-semibold text-sm mb-3">Popular Exams</h3>
-          <ul class="space-y-2 text-sm">
+          <h3 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Popular Presets</h3>
+          <ul class="space-y-2.5 text-sm text-slate-400">
             <li><a href={url('/exams/ssc-cgl-chsl')} class="hover:text-white transition-colors">SSC CGL / CHSL</a></li>
             <li><a href={url('/exams/upsc-cse')} class="hover:text-white transition-colors">UPSC CSE</a></li>
             <li><a href={url('/exams/ibps-po-clerk')} class="hover:text-white transition-colors">IBPS PO / Clerk</a></li>
-            <li><a href={url('/exams/rrb-ntpc')} class="hover:text-white transition-colors">RRB NTPC / Group D</a></li>
+            <li><a href={url('/exams/pan-card')} class="hover:text-white transition-colors">PAN Card (NSDL / UTIITSL)</a></li>
+            <li><a href={url('/exams/indian-passport')} class="hover:text-white transition-colors">Indian Passport (2×2 in)</a></li>
             <li><a href={url('/exams/neet-ug')} class="hover:text-white transition-colors">NEET UG</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-white font-semibold text-sm mb-3">Trust &amp; Legal</h3>
-          <ul class="space-y-2 text-sm">
+          <h3 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Company &amp; Legal</h3>
+          <ul class="space-y-2.5 text-sm text-slate-400">
             <li><a href={url('/about')} class="hover:text-white transition-colors">About Us</a></li>
             <li><a href={url('/contact')} class="hover:text-white transition-colors">Contact Us</a></li>
             <li><a href={url('/privacy-policy')} class="hover:text-white transition-colors">Privacy Policy</a></li>
@@ -173,8 +202,8 @@ const noIndex = process.env.SITE_NOINDEX === 'true';
         </div>
       </div>
 
-      <div class="border-t border-slate-800 py-5 px-4 text-center text-xs text-slate-400">
-        © {new Date().getFullYear()} KagazReady.in · Independent utility website. Not affiliated with SSC, UPSC, IBPS, NTA, RRB, CBSE, or any State PSC. Always verify specs with the official exam notification PDF.
+      <div class="border-t border-slate-800/80 py-5 px-4 text-center text-xs text-slate-500">
+        © {new Date().getFullYear()} KagazReady.in · Independent document utility platform. Not affiliated with SSC, UPSC, IBPS, SBI, NTA, RRB, CBSE, MEA, or any State PSC. Always verify requirements with the latest official notification PDF.
       </div>
     </footer>
 
