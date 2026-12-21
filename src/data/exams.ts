@@ -107,7 +107,7 @@ export const EXAMS: ExamPreset[] = [
       },
       {
         q: 'Are my photos uploaded to KagazReady servers?',
-        a: 'No. All cropping, contrast cleanup, and KB compression run 100% inside your browser on your own device.',
+        a: 'No. Your photos and signatures are never stored on our servers and stay completely private.',
       },
     ],
   },
@@ -639,7 +639,7 @@ export const EXAMS: ExamPreset[] = [
       },
       {
         q: 'Can I compress my Maharashtra domicile PDF here?',
-        a: 'Yes! Use the PDF Compressor tool on KagazReady to reduce document size right inside your browser.',
+        a: 'Yes! Use the PDF Compressor tool on KagazReady to reduce your document size quickly and privately.',
       },
     ],
   },
