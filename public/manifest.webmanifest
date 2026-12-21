@@ -1,0 +1,17 @@
+{
+  "name": "KagazReady.in — Exam & Govt Form Toolkit",
+  "short_name": "KagazReady",
+  "description": "Free, privacy-first browser tools to resize passport photos, signatures, declarations, and PDFs for Indian competitive exams and government IDs.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f2942",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

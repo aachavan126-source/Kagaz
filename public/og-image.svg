@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071523"/>
+      <stop offset="100%" stop-color="#0f2942"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1060" cy="120" r="240" fill="#059669" opacity="0.14"/>
+  <circle cx="140" cy="540" r="220" fill="#f97316" opacity="0.10"/>
+
+  <!-- Brand Icon -->
+  <rect x="92" y="128" width="84" height="84" rx="18" fill="#ffffff"/>
+  <path d="M116 148h26l14 14v32a5 5 0 0 1-5 5h-35a5 5 0 0 1-5-5v-41a5 5 0 0 1 5-5z" fill="#e2e8f0"/>
+  <circle cx="148" cy="184" r="15" fill="#059669"/>
+  <path d="M141 184.5l4.5 4.5 9-9" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Wordmark -->
+  <text x="200" y="185" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="46" font-weight="800" fill="#ffffff">
+    Kagaz<tspan fill="#34d399">Ready</tspan><tspan fill="#94a3b8" font-size="34">.in</tspan>
+  </text>
+
+  <!-- Main Headline -->
+  <text x="92" y="300" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="56" font-weight="800" fill="#ffffff">
+    Every Exam &amp; Govt Form File,
+  </text>
+  <text x="92" y="370" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="56" font-weight="800" fill="#34d399">
+    Portal-Ready in Seconds.
+  </text>
+
+  <!-- Subtitle -->
+  <text x="92" y="438" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="26" font-weight="500" fill="#cbd5e1">
+    Photo Resizer · Name &amp; Date Strip · Signature Cleaner · PDF Compressor · 300 DPI Print Sheet
+  </text>
+
+  <!-- Trust Pills -->
+  <rect x="92" y="492" width="320" height="52" rx="26" fill="#059669" fill-opacity="0.22" stroke="#34d399" stroke-width="1.5"/>
+  <text x="252" y="526" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="21" font-weight="700" fill="#ecfdf5">
+    100% Private · Zero Uploads
+  </text>
+
+  <rect x="434" y="492" width="290" height="52" rx="26" fill="#ffffff" fill-opacity="0.1" stroke="#64748b" stroke-width="1.5"/>
+  <text x="579" y="526" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="21" font-weight="700" fill="#f1f5f9">
+    28+ Exam &amp; ID Presets
+  </text>
+
+  <rect x="746" y="492" width="210" height="52" rx="26" fill="#ffffff" fill-opacity="0.1" stroke="#64748b" stroke-width="1.5"/>
+  <text x="851" y="526" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="21" font-weight="700" fill="#f1f5f9">
+    Always Free
+  </text>
+</svg>
