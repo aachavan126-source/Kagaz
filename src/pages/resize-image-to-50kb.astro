@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ImageTool from '../components/ImageTool.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { url } from '../utils/url';
+---
+
+<Layout
+  title="Resize Image to 50 KB Online Free (20–50 KB Passport Photo)"
+  description="Compress and resize any passport photo to exact 20 KB–50 KB JPG dimensions for SSC, IBPS, SBI, UPPSC, MPSC, TNPSC, KPSC & PAN Card forms. 100% private in browser."
+  canonicalPath="/resize-image-to-50kb"
+>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mb-2">Resize Image to 50 KB Online</h1>
+    <p class="text-slate-600 mb-6 max-w-2xl">
+      Resize any passport photograph cleanly between <strong>20 KB and 50 KB</strong> with optional Name &amp; Date strip — 100% free and processed locally on your device.
+    </p>
+
+    <ImageTool id="kb50-tool" mode="photo" defaultLabel="Target: 20–50 KB JPG" defaultWidth={276} defaultHeight={354} defaultMinKB={20} defaultMaxKB={50} defaultFit="cover" examSlug="50kb" />
+
+    <AdSlot slotName="Resize 50KB Bottom" format="horizontal" />
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 space-y-3 text-sm text-slate-700 leading-relaxed">
+      <h2 class="text-xl font-bold text-navy-900">Indian Forms Requiring 20–50 KB Photos</h2>
+      <p>
+        Most central and state portals use the <strong>20 KB–50 KB</strong> standard — including SSC CGL/CHSL, IBPS PO/Clerk, SBI PO/Clerk, UPPSC, MPSC, TNPSC, KPSC, and NSDL PAN Card applications.
+      </p>
+      <p class="text-xs text-slate-500">
+        Need a 10–20 KB signature? Use <a href={url('/resize-image-to-20kb')} class="text-accent-600 font-semibold hover:underline">Resize Image to 20 KB</a>.
+      </p>
+    </div>
+  </section>
+</Layout>

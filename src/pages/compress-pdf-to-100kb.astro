@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PdfTool from '../components/PdfTool.astro';
+import AdSlot from '../components/AdSlot.astro';
+---
+
+<Layout
+  title="Compress PDF Under 100 KB Online Free (Marksheets & Certificates)"
+  description="Convert and compress marksheets, Aadhaar, Caste, Income & Domicile certificate photos into a crisp A4 PDF strictly under 100 KB — ideal for BPSC and strict Indian govt portals."
+  canonicalPath="/compress-pdf-to-100kb"
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mb-2">Compress PDF Under 100 KB</h1>
+    <p class="text-slate-600 mb-6 max-w-2xl">
+      Turn 1 or more document photos into a clean, readable A4 PDF strictly under <strong>100 KB</strong> — ideal for BPSC, scholarship, and strict govt portals.
+    </p>
+
+    <PdfTool defaultMaxKB={100} />
+
+    <AdSlot slotName="Compress PDF 100KB Bottom" format="horizontal" />
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 text-sm text-slate-700 space-y-2 leading-relaxed">
+      <h2 class="text-xl font-bold text-navy-900">Best Quality Tip for Under-100 KB PDFs</h2>
+      <p>
+        Switch <strong>Color Mode</strong> to <strong>Scan Grayscale</strong> — text becomes noticeably sharper while cutting file size in half compared to colour scans.
+      </p>
+    </div>
+  </section>
+</Layout>

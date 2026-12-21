@@ -19,7 +19,7 @@ export interface ExamPreset {
   slug: string;
   name: string;
   shortName: string;
-  category: 'National' | 'Banking' | 'Railways' | 'Entrance' | 'State PSC' | 'Teaching';
+  category: 'National' | 'Banking' | 'Railways' | 'Entrance' | 'State PSC' | 'Teaching' | 'Govt ID';
   conductingBody: string;
   summary: string;
   popular: boolean;
@@ -701,10 +701,593 @@ export const EXAMS: ExamPreset[] = [
       },
     ],
   },
+  {
+    slug: 'pan-card',
+    name: 'PAN Card (NSDL / UTIITSL) Photo & Signature',
+    shortName: 'PAN Card',
+    category: 'Govt ID',
+    conductingBody: 'Protean (NSDL) / UTIITSL',
+    summary:
+      'Resize your PAN Card photograph and signature to exact NSDL & UTIITSL portal specifications (under 30 KB / 50 KB) for smooth online submission.',
+    popular: true,
+    photo: {
+      label: 'PAN Card Photo (NSDL)',
+      widthPx: 213,
+      heightPx: 213,
+      cmSize: '2.5 cm × 3.5 cm / 213×213 px',
+      minKB: 5,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'NSDL uses 3.5×2.5 cm (under 50 KB); UTIITSL uses 213×213 px square (under 30 KB). Check your portal below and switch tabs if needed.',
+    },
+    signature: {
+      label: 'PAN Signature (NSDL)',
+      widthPx: 400,
+      heightPx: 200,
+      cmSize: '2 cm × 4.5 cm (200 DPI)',
+      minKB: 5,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Sign on plain white paper with black or dark blue pen. Clean white background recommended.',
+    },
+    extra: [
+      {
+        label: 'UTIITSL Photo (Square)',
+        widthPx: 213,
+        heightPx: 213,
+        cmSize: '213 × 213 px (300 DPI)',
+        minKB: 5,
+        maxKB: 30,
+        format: 'JPG',
+        notes: 'UTIITSL strictly requires a square 213×213 px JPG image below 30 KB.',
+      },
+      {
+        label: 'UTIITSL Signature',
+        widthPx: 400,
+        heightPx: 200,
+        cmSize: '400 × 200 px (600 DPI)',
+        minKB: 5,
+        maxKB: 60,
+        format: 'JPG',
+        notes: 'Clean black/dark blue ink signature on white unruled paper strictly under 60 KB.',
+      },
+    ],
+    pdfNote: 'Supporting proof (Aadhaar, DOB, Address) on NSDL/UTIITSL must be a clear PDF strictly under 300 KB.',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 99,
+      cutoffNote: 'Minors can apply through a parent/guardian; adults apply directly with no upper age limit.',
+    },
+    mistakes: [
+      'Uploading a photo larger than 30 KB on the UTIITSL portal.',
+      'Leaving grey shadows around the signature so it fails verification.',
+      'Uploading PNG/HEIC instead of standard JPG/JPEG format.',
+    ],
+    dos: [
+      'Use a plain white background and clear front-facing photo.',
+      'Keep supporting Aadhaar/ID PDFs cleanly below 300 KB.',
+    ],
+    donts: [
+      'Do not wear sunglasses, hats, or use mobile beauty filters.',
+      'Do not upload password-protected PDF documents.',
+    ],
+    faqs: [
+      {
+        q: 'What is the PAN card photo size for UTIITSL vs NSDL?',
+        a: 'UTIITSL expects 213 × 213 px (JPG under 30 KB). Protean/NSDL accepts JPG up to 50 KB.',
+      },
+      {
+        q: 'What size should my PAN Aadhaar proof PDF be?',
+        a: 'Both NSDL and UTIITSL typically enforce a 300 KB PDF limit for identity/address proof.',
+      },
+    ],
+  },
+  {
+    slug: 'indian-passport',
+    name: 'Indian Passport Photo Size Resizer',
+    shortName: 'Passport Photo',
+    category: 'Govt ID',
+    conductingBody: 'Passport Seva (MEA)',
+    summary:
+      'Resize your Indian passport photograph to exact 2×2 inch (51×51 mm) square proportions with a clean white background.',
+    popular: true,
+    photo: {
+      label: 'Passport Photo (2×2 inch)',
+      widthPx: 600,
+      heightPx: 600,
+      cmSize: '51 mm × 51 mm (2" × 2")',
+      minKB: 20,
+      maxKB: 200,
+      format: 'JPG',
+      notes: 'Plain white background, neutral expression, eyes open, both ears visible, face occupying 70–80% of the frame.',
+    },
+    signature: {
+      label: 'Applicant Signature',
+      widthPx: 400,
+      heightPx: 150,
+      cmSize: 'Horizontal signature',
+      minKB: 10,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Black or blue ink on clean white paper for digital forms/affidavits.',
+    },
+    pdfNote: 'Supporting annexures/documents uploaded on Passport Seva portals should generally be clear PDFs under 1 MB (or 200–300 KB for fast upload).',
+    ageDefaults: {
+      minAge: 0,
+      maxAge: 99,
+      cutoffNote: 'There is no minimum or maximum age to apply for an Indian passport.',
+    },
+    mistakes: [
+      'Uploading a rectangular 3.5×4.5 cm photo instead of square 2×2 inch proportions.',
+      'Heavy shadow behind the head or glasses glare.',
+      'Excessive smiling or tilted head posture.',
+    ],
+    dos: [
+      'Use bright even daylight facing a plain white wall.',
+      'Keep head centered and eyes looking straight into the camera.',
+    ],
+    donts: [
+      'Do not use AI-retouched or filtered selfies.',
+      'Do not crop out the top of your hair or chin.',
+    ],
+    faqs: [
+      {
+        q: 'What is the exact Indian passport photo size?',
+        a: 'Standard Indian passport photos are square 2 × 2 inches (51 × 51 mm, e.g., 600 × 600 px at 300 DPI) on a plain white background.',
+      },
+      {
+        q: 'Can I print multiple copies on a 4×6 or A4 sheet?',
+        a: 'Yes! Use our free Passport Photo Print Sheet Maker to arrange 4, 6, or 8 copies ready for printing.',
+      },
+    ],
+  },
+  {
+    slug: 'driving-licence',
+    name: 'Driving Licence (Parivahan / Sarathi) Photo & Signature',
+    shortName: 'Driving Licence',
+    category: 'Govt ID',
+    conductingBody: 'Parivahan Sewa (MoRTH)',
+    summary:
+      'Format your Learner / Driving Licence photo and signature strictly under 20 KB for the Sarathi Parivahan online portal.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 5,
+      maxKB: 20,
+      format: 'JPG',
+      notes: 'Sarathi Parivahan strictly enforces a 20 KB maximum for both photo and signature.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 256,
+      heightPx: 128,
+      cmSize: '256 × 128 px',
+      minKB: 5,
+      maxKB: 20,
+      format: 'JPG',
+      notes: 'Clear black ink signature on white unruled paper strictly under 20 KB.',
+    },
+    pdfNote: 'Age proof, address proof, and Form 1A uploaded to Parivahan must typically be clear PDFs under 200 KB–500 KB.',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 99,
+      cutoffNote: 'Minimum 16 yrs (gearless ≤50cc), 18 yrs (LMV/MCWG), and 20 yrs (commercial transport licence).',
+    },
+    mistakes: [
+      'Photo or signature file size over 20 KB — Sarathi Parivahan blocks upload immediately.',
+      'Dark or blurry phone photo of signature failing RTO approval.',
+    ],
+    dos: [
+      'Keep both photo and signature strictly between 5 KB and 20 KB in JPG format.',
+      'Use our white background cleaner for crisp signature approval.',
+    ],
+    donts: [
+      'Do not upload PNG or PDF files into the photo/signature boxes.',
+    ],
+    faqs: [
+      {
+        q: 'What is the maximum photo and signature size for Parivahan?',
+        a: 'Both the photograph and signature must be in JPG/JPEG format and strictly under 20 KB.',
+      },
+    ],
+  },
+  {
+    slug: 'sbi-po-clerk',
+    name: 'SBI PO / Clerk Photo, Signature & Declaration',
+    shortName: 'SBI PO/Clerk',
+    category: 'Banking',
+    conductingBody: 'State Bank of India (SBI)',
+    summary:
+      'Complete SBI PO, Junior Associate (Clerk), and CBO upload kit: Photo, Signature, Left Thumb Impression, and Handwritten Declaration.',
+    popular: true,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 200,
+      heightPx: 230,
+      cmSize: '200 × 230 px (4.5×3.5 cm)',
+      minKB: 20,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Recent passport-style colour photo on a light/white background.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 140,
+      heightPx: 60,
+      cmSize: '140 × 60 px',
+      minKB: 10,
+      maxKB: 20,
+      format: 'JPG',
+      notes: 'Running handwriting signature with black ink on white paper. Avoid ALL CAPS.',
+    },
+    extra: [
+      {
+        label: 'Left Thumb Impression',
+        widthPx: 240,
+        heightPx: 240,
+        cmSize: '240 × 240 px (3×3 cm)',
+        minKB: 20,
+        maxKB: 50,
+        format: 'JPG',
+        notes: 'Clear black or blue ink impression on white paper.',
+      },
+      {
+        label: 'Handwritten Declaration',
+        widthPx: 800,
+        heightPx: 400,
+        cmSize: '800 × 400 px (10×5 cm)',
+        minKB: 50,
+        maxKB: 100,
+        format: 'JPG',
+        notes: 'Write in English with black ink on white paper (not block letters).',
+      },
+    ],
+    pdfNote: 'Keep graduation marksheets and category certificates as clear PDFs under 500 KB when needed.',
+    ageDefaults: {
+      minAge: 20,
+      maxAge: 30,
+      cutoffNote: 'SBI PO is typically 21–30 years; SBI Clerk is 20–28 years (relaxation for OBC/SC/ST/PwBD).',
+    },
+    mistakes: [
+      'Uploading signature in capital letters.',
+      'Wrong dimensions on the 800×400 px handwritten declaration.',
+      'Swapping Left Thumb and Signature files.',
+    ],
+    dos: [
+      'Check each file size carefully: Photo 20–50 KB, Sign 10–20 KB, Thumb 20–50 KB, Declaration 50–100 KB.',
+    ],
+    donts: [
+      'Do not use blue ink for the SBI handwritten declaration (black ink is specified).',
+    ],
+    faqs: [
+      {
+        q: 'What is the SBI handwritten declaration size?',
+        a: '800 × 400 px in JPG format, strictly between 50 KB and 100 KB.',
+      },
+    ],
+  },
+  {
+    slug: 'tnpsc',
+    name: 'TNPSC Group 1, 2 & 4 Photo & Signature',
+    shortName: 'TNPSC',
+    category: 'State PSC',
+    conductingBody: 'Tamil Nadu Public Service Commission (TNPSC)',
+    summary:
+      'Resize your TNPSC OTR, Group 1, Group 2, and Group 4 photograph (with optional Name & Date) and signature accurately.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 20,
+      maxKB: 50,
+      format: 'JPG',
+      nameDateDefault: true,
+      notes: 'TNPSC requires recent passport photos with plain white background and Name & Date printed cleanly at the bottom.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 360,
+      heightPx: 120,
+      cmSize: '6 cm × 2 cm',
+      minKB: 10,
+      maxKB: 20,
+      format: 'JPG',
+      notes: 'Sign on white unruled paper using black or blue ink strictly between 10 KB and 20 KB.',
+    },
+    pdfNote: 'Educational, community, and PSTM certificates are uploaded as PDFs under 200 KB.',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 32,
+      cutoffNote: 'General limit varies by post (often 32 yrs for OC; higher or no upper limit for reserved categories in TN).',
+    },
+    mistakes: [
+      'Forgetting the Name & Date of photo bar at the bottom.',
+      'Signature exceeding 20 KB.',
+    ],
+    dos: [
+      'Add Name & Date strip on the white bar below your face.',
+      'Keep certificates compressed cleanly under 200 KB PDF.',
+    ],
+    donts: [
+      'Do not upload photos older than 3 months.',
+    ],
+    faqs: [
+      {
+        q: 'Is Name and Date required on the TNPSC photo?',
+        a: 'Yes, TNPSC commonly mandates candidate Name and Date of Photo printed clearly at the bottom.',
+      },
+    ],
+  },
+  {
+    slug: 'rpsc',
+    name: 'RPSC RAS / SI / Teacher Photo & Signature',
+    shortName: 'RPSC',
+    category: 'State PSC',
+    conductingBody: 'Rajasthan Public Service Commission (RPSC / SSO)',
+    summary:
+      'Format your RPSC and Rajasthan SSO portal photo (50–100 KB) and signature (20–50 KB) quickly.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 50,
+      maxKB: 100,
+      format: 'JPG',
+      notes: 'Rajasthan SSO portals typically require photos between 50 KB and 100 KB.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 350,
+      heightPx: 140,
+      cmSize: 'Horizontal signature',
+      minKB: 20,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Clean dark ink signature on white paper strictly between 20 KB and 50 KB.',
+    },
+    pdfNote: 'OTR/counselling certificates are typically uploaded as clear PDFs under 200 KB–300 KB.',
+    ageDefaults: {
+      minAge: 21,
+      maxAge: 40,
+      cutoffNote: 'General male limit is typically 21–40 years (additional relaxation for Rajasthan reserved/female categories).',
+    },
+    mistakes: [
+      'Uploading a photo smaller than 50 KB (SSO portals reject files below 50 KB).',
+      'Signature smaller than 20 KB.',
+    ],
+    dos: [
+      'Use our tool to hit 50–100 KB for photos and 20–50 KB for signatures.',
+    ],
+    donts: [
+      'Do not wear sunglasses or tinted lenses.',
+    ],
+    faqs: [
+      {
+        q: 'Why does Rajasthan SSO reject my 30 KB photo?',
+        a: 'RPSC/SSO forms typically enforce a minimum of 50 KB for photos and 20 KB for signatures.',
+      },
+    ],
+  },
+  {
+    slug: 'mppsc',
+    name: 'MPPSC State Service Photo & Signature',
+    shortName: 'MPPSC',
+    category: 'State PSC',
+    conductingBody: 'Madhya Pradesh Public Service Commission (MPPSC)',
+    summary:
+      'Resize your MPPSC Prelims/Mains passport photo and signature cleanly to exact 25–200 KB portal limits.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 25,
+      maxKB: 200,
+      format: 'JPG',
+      nameDateDefault: true,
+      notes: 'Clear colour photo with Name & Date of photo recommended on a white background.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 300,
+      heightPx: 140,
+      cmSize: 'Horizontal signature',
+      minKB: 10,
+      maxKB: 100,
+      format: 'JPG',
+      notes: 'Clear black/blue ink signature on plain white paper.',
+    },
+    pdfNote: 'Domicile/category certificates are generally uploaded as clear PDFs under 200 KB–300 KB.',
+    ageDefaults: {
+      minAge: 21,
+      maxAge: 40,
+      cutoffNote: 'General category upper limit is typically 40 years (33 for uniformed posts; relaxations for MP reserved categories).',
+    },
+    mistakes: [
+      'Low-light or blurred signatures with dark paper shadows.',
+      'Missing Name & Date on the photo when requested by the cycle.',
+    ],
+    dos: [
+      'Use clean white background and even front lighting.',
+    ],
+    donts: [
+      'Do not submit PNG or WebP files.',
+    ],
+    faqs: [
+      {
+        q: 'What is the MPPSC photo size requirement?',
+        a: 'MPPSC typically accepts JPG photographs between 25 KB and 200 KB and signatures between 10 KB and 100 KB.',
+      },
+    ],
+  },
+  {
+    slug: 'kpsc',
+    name: 'KPSC KAS / FDA / SDA Photo & Signature',
+    shortName: 'KPSC',
+    category: 'State PSC',
+    conductingBody: 'Karnataka Public Service Commission (KPSC)',
+    summary:
+      'Resize your KPSC photo and signature cleanly under 50 KB for smooth Seva Sindhu / KPSC portal submission.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 10,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Recent passport-size colour photo with plain white background.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 300,
+      heightPx: 120,
+      cmSize: 'Horizontal signature',
+      minKB: 5,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Clear black ink signature on plain white paper.',
+    },
+    pdfNote: 'Rural/Kannada medium/caste certificates are generally uploaded as PDFs under 200 KB–500 KB.',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 35,
+      cutoffNote: 'General Merit upper limit is typically 35 years (38 for 2A/2B/3A/3B, 40 for SC/ST/Cat-1).',
+    },
+    mistakes: [
+      'Uploading scanned certificates over the PDF size limit.',
+      'Blurred or oversized photo files.',
+    ],
+    dos: [
+      'Keep photo and signature crisp under 50 KB in JPG format.',
+    ],
+    donts: [
+      'Do not use heavily filtered mobile photos.',
+    ],
+    faqs: [
+      {
+        q: 'What is the KPSC photo size limit?',
+        a: 'Standard KPSC forms accept JPG photos under 50 KB (3.5 × 4.5 cm).',
+      },
+    ],
+  },
+  {
+    slug: 'gate',
+    name: 'GATE Photo & Signature Resizer (GOAPS)',
+    shortName: 'GATE',
+    category: 'Entrance',
+    conductingBody: 'IITs / IISc (GOAPS Portal)',
+    summary:
+      'Format your GATE photograph and signature to exact GOAPS portal pixel and KB requirements.',
+    popular: true,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 480,
+      heightPx: 640,
+      cmSize: '3.5 cm × 4.5 cm (3:4 ratio)',
+      minKB: 5,
+      maxKB: 600,
+      format: 'JPG',
+      notes: 'GOAPS strictly checks that your face occupies 60–70% of the frame against a plain white background.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 560,
+      heightPx: 160,
+      cmSize: 'Ratio 1:2.75 to 1:3.75',
+      minKB: 3,
+      maxKB: 300,
+      format: 'JPG',
+      notes: 'Black or dark blue ink on plain white paper. GOAPS enforces a wide horizontal aspect ratio.',
+    },
+    pdfNote: 'Category, PwD, and eligibility PDFs are generally required between 10 KB and 300 KB.',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 99,
+      cutoffNote: 'There is no age limit to appear for GATE.',
+    },
+    mistakes: [
+      'Signature aspect ratio too tall/square — GOAPS specifically requires a wide horizontal strip.',
+      'Face occupying less than 60% of the photo height.',
+    ],
+    dos: [
+      'Use a clean white background and keep your signature wide and crisp.',
+    ],
+    donts: [
+      'Do not wear sunglasses, caps, or headphones in the photograph.',
+    ],
+    faqs: [
+      {
+        q: 'What is the GATE signature aspect ratio?',
+        a: 'GOAPS generally requires a wide horizontal signature (such as 560 × 160 px) in JPG format between 3 KB and 300 KB.',
+      },
+    ],
+  },
+  {
+    slug: 'cuet-ug',
+    name: 'CUET UG Photo & Signature Resizer',
+    shortName: 'CUET UG',
+    category: 'Entrance',
+    conductingBody: 'National Testing Agency (NTA)',
+    summary:
+      'Resize your CUET UG photograph (10–200 KB) and signature (4–30 KB) cleanly for NTA online registration.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 413,
+      heightPx: 531,
+      cmSize: '3.5 cm × 4.5 cm',
+      minKB: 10,
+      maxKB: 200,
+      format: 'JPG',
+      notes: '80% face coverage (without mask), ears visible, plain white background.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 350,
+      heightPx: 150,
+      cmSize: 'Horizontal signature',
+      minKB: 4,
+      maxKB: 30,
+      format: 'JPG',
+      notes: 'Clear signature on white paper with black/blue ink strictly between 4 KB and 30 KB.',
+    },
+    pdfNote: 'Category / PwBD certificates must be uploaded as clear PDFs between 50 KB and 300 KB.',
+    ageDefaults: {
+      minAge: 15,
+      maxAge: 99,
+      cutoffNote: 'There is no age limit for appearing in CUET UG; check individual university rules.',
+    },
+    mistakes: [
+      'Signature exceeding the 30 KB NTA limit.',
+      'Uploading a PNG screenshot instead of JPG.',
+    ],
+    dos: [
+      'Keep your face centered with plain white background.',
+    ],
+    donts: [
+      'Do not use dark shadows or heavy mobile filters.',
+    ],
+    faqs: [
+      {
+        q: 'What is the CUET UG photo and signature size?',
+        a: 'Photo: 10 KB–200 KB (JPG). Signature: 4 KB–30 KB (JPG).',
+      },
+    ],
+  },
 ];
 
 export function getExamBySlug(slug: string): ExamPreset | undefined {
   return EXAMS.find((e) => e.slug === slug);
 }
 
-export const CATEGORIES = ['All', 'National', 'Banking', 'Railways', 'Entrance', 'State PSC', 'Teaching'] as const;
+export const CATEGORIES = ['All', 'Govt ID', 'National', 'Banking', 'Railways', 'Entrance', 'State PSC', 'Teaching'] as const;

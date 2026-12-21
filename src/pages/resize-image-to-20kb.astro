@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ImageTool from '../components/ImageTool.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { url } from '../utils/url';
+---
+
+<Layout
+  title="Resize Image to 20 KB Online Free (JPG / Signature / Photo)"
+  description="Compress and resize any photo or signature to strictly under 20 KB (10–20 KB) in seconds. Used for SSC, IBPS, SBI, Driving Licence (Parivahan), and BPSC forms. 100% private."
+  canonicalPath="/resize-image-to-20kb"
+>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mb-2">Resize Image to 20 KB Online</h1>
+    <p class="text-slate-600 mb-6 max-w-2xl">
+      Instantly compress any JPG, PNG, or WebP photo or signature between <strong>10 KB and 20 KB</strong> — no upload to any server.
+    </p>
+
+    <ImageTool id="kb20-tool" mode="signature" defaultLabel="Target: 10–20 KB JPG" defaultWidth={315} defaultHeight={158} defaultMinKB={10} defaultMaxKB={20} defaultFit="contain" examSlug="20kb" />
+
+    <AdSlot slotName="Resize 20KB Bottom" format="horizontal" />
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 space-y-3 text-sm text-slate-700 leading-relaxed">
+      <h2 class="text-xl font-bold text-navy-900">Where Is a 20 KB Image Required?</h2>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li><strong>Driving Licence (Sarathi Parivahan):</strong> Both photo and signature under 20 KB.</li>
+        <li><strong>SSC / IBPS / SBI / TNPSC Signatures:</strong> Strictly 10 KB to 20 KB JPG.</li>
+      </ul>
+      <p class="pt-2 text-xs text-slate-500">
+        Need a larger photo instead? Try <a href={url('/resize-image-to-50kb')} class="text-accent-600 font-semibold hover:underline">Resize Image to 50 KB</a> or <a href={url('/compress-pdf-to-100kb')} class="text-accent-600 font-semibold hover:underline">Compress PDF to 100 KB</a>.
+      </p>
+    </div>
+  </section>
+</Layout>

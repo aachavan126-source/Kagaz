@@ -87,11 +87,13 @@ const noIndex = process.env.SITE_NOINDEX === 'true';
         </a>
 
         <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-700">
-          <a href={url('/photo-resizer')} class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">Photo Resizer</a>
-          <a href={url('/signature-resizer')} class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">Signature</a>
-          <a href={url('/pdf-compressor')} class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">PDF Tool</a>
-          <a href={url('/age-calculator')} class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">Age Checker</a>
-          <a href={url('/exams')} class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">All Exams</a>
+          <a href={url('/photo-resizer')} class="px-2.5 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">Photo</a>
+          <a href={url('/signature-resizer')} class="px-2.5 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">Signature</a>
+          <a href={url('/pdf-compressor')} class="px-2.5 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">PDF</a>
+          <a href={url('/passport-sheet')} class="px-2.5 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">Print Sheet</a>
+          <a href={url('/cgpa-calculator')} class="px-2.5 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">CGPA</a>
+          <a href={url('/age-calculator')} class="px-2.5 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">Age</a>
+          <a href={url('/exams')} class="px-2.5 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-800 transition-colors">All Exams</a>
         </nav>
 
         <button
@@ -112,8 +114,10 @@ const noIndex = process.env.SITE_NOINDEX === 'true';
         <a href={url('/photo-resizer')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">Photo Resizer (+ Name &amp; Date)</a>
         <a href={url('/signature-resizer')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">Signature Resizer &amp; Cleaner</a>
         <a href={url('/pdf-compressor')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">PDF / Document Compressor</a>
+        <a href={url('/passport-sheet')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">Passport Photo Print Sheet (4×6 / A4)</a>
+        <a href={url('/cgpa-calculator')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">CGPA &amp; Marks to Percentage</a>
         <a href={url('/age-calculator')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">Exam Age Eligibility Checker</a>
-        <a href={url('/exams')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">All 10 Exam Presets</a>
+        <a href={url('/exams')} class="block px-3 py-2 rounded-lg hover:bg-slate-100">All 20 Exam &amp; ID Presets</a>
       </nav>
     </header>
 
@@ -140,6 +144,8 @@ const noIndex = process.env.SITE_NOINDEX === 'true';
             <li><a href={url('/photo-resizer')} class="hover:text-white transition-colors">Photo Resizer &amp; Name/Date</a></li>
             <li><a href={url('/signature-resizer')} class="hover:text-white transition-colors">Signature Cleaner &amp; Resizer</a></li>
             <li><a href={url('/pdf-compressor')} class="hover:text-white transition-colors">PDF &amp; Certificate Compressor</a></li>
+            <li><a href={url('/passport-sheet')} class="hover:text-white transition-colors">Passport Photo Print Sheet</a></li>
+            <li><a href={url('/cgpa-calculator')} class="hover:text-white transition-colors">CGPA to Percentage</a></li>
             <li><a href={url('/age-calculator')} class="hover:text-white transition-colors">Exam Age Eligibility Checker</a></li>
           </ul>
         </div>

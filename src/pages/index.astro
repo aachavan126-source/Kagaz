@@ -57,7 +57,7 @@ const jsonLd = {
       </div>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
       <a href={url('/photo-resizer')} class="group bg-white rounded-2xl border border-slate-200 p-5 hover:border-navy-700 hover:shadow-md transition-all">
         <div class="h-11 w-11 rounded-xl bg-sky-50 text-navy-800 flex items-center justify-center text-xl mb-4 font-bold">📷</div>
         <h3 class="font-bold text-navy-900 group-hover:text-accent-600 transition-colors">Photo Resizer</h3>
@@ -76,11 +76,31 @@ const jsonLd = {
         <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Merge marksheets/ID photos into a clean A4 PDF under 100 KB, 200 KB, or 300 KB.</p>
       </a>
 
+      <a href={url('/passport-sheet')} class="group bg-white rounded-2xl border border-slate-200 p-5 hover:border-navy-700 hover:shadow-md transition-all">
+        <div class="h-11 w-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl mb-4 font-bold">🖨️</div>
+        <h3 class="font-bold text-navy-900 group-hover:text-accent-600 transition-colors">Passport Print Sheet</h3>
+        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Arrange 4–24 passport photos on a <strong>4×6 or A4 sheet</strong> at 300 DPI for printing.</p>
+      </a>
+
+      <a href={url('/cgpa-calculator')} class="group bg-white rounded-2xl border border-slate-200 p-5 hover:border-navy-700 hover:shadow-md transition-all">
+        <div class="h-11 w-11 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-sm mb-4 font-extrabold">%</div>
+        <h3 class="font-bold text-navy-900 group-hover:text-accent-600 transition-colors">CGPA to Percentage</h3>
+        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">CBSE (×9.5), VTU, Mumbai Univ, AKTU &amp; Marks-to-Percentage converter.</p>
+      </a>
+
       <a href={url('/age-calculator')} class="group bg-white rounded-2xl border border-slate-200 p-5 hover:border-navy-700 hover:shadow-md transition-all">
         <div class="h-11 w-11 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center text-xl mb-4 font-bold">📅</div>
         <h3 class="font-bold text-navy-900 group-hover:text-accent-600 transition-colors">Age Eligibility Checker</h3>
         <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Check exact age on exam cutoff date with OBC / SC / ST / PwBD relaxation.</p>
       </a>
+    </div>
+
+    <!-- Quick Exact-KB Links -->
+    <div class="mt-5 flex flex-wrap items-center gap-2 text-xs">
+      <span class="font-semibold text-slate-500">Quick KB Tools:</span>
+      <a href={url('/resize-image-to-20kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-300 text-slate-700 font-semibold hover:border-navy-800 hover:text-navy-900 transition-colors">Resize Image to 20 KB</a>
+      <a href={url('/resize-image-to-50kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-300 text-slate-700 font-semibold hover:border-navy-800 hover:text-navy-900 transition-colors">Resize Image to 50 KB</a>
+      <a href={url('/compress-pdf-to-100kb')} class="px-3 py-1.5 rounded-full bg-white border border-slate-300 text-slate-700 font-semibold hover:border-navy-800 hover:text-navy-900 transition-colors">Compress PDF to 100 KB</a>
     </div>
 
     <AdSlot slotName="Home Top Horizontal" format="horizontal" />

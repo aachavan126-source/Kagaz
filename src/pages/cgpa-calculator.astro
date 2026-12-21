@@ -1,0 +1,145 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'CGPA & Marks to Percentage Converter — KagazReady.in',
+  applicationCategory: 'UtilityApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+};
+---
+
+<Layout
+  title="CGPA to Percentage Converter (CBSE, VTU, AKTU, Mumbai, Anna Univ)"
+  description="Convert CGPA to Percentage instantly using CBSE (×9.5), standard ×10, or custom university formulas — plus Marks Obtained to Percentage calculator for Indian exam forms."
+  canonicalPath="/cgpa-calculator"
+  jsonLd={jsonLd}
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <div class="mb-6">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900">CGPA &amp; Marks to Percentage Converter</h1>
+      <p class="text-slate-600 mt-2 max-w-2xl">
+        Convert your Class 10/12 CGPA or university GPA into the exact percentage required while filling SSC, UPSC, IBPS, GATE, or State PSC application forms.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <!-- CGPA Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <h2 class="text-lg font-extrabold text-navy-900">1. CGPA to Percentage</h2>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Board / University Formula</label>
+          <select id="cgpa-formula" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-navy-900">
+            <option value="9.5">CBSE / Standard 10-Point (CGPA × 9.5)</option>
+            <option value="10">AKTU / Anna / General (CGPA × 10)</option>
+            <option value="vtu">VTU ((CGPA − 0.75) × 10)</option>
+            <option value="mu">Mumbai Univ (7.1 × CGPA + 11)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Enter Your CGPA (out of 10)</label>
+          <input id="cgpa-input" type="number" step="0.01" min="0" max="10" placeholder="e.g. 8.4" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+        </div>
+        <div id="cgpa-out" class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-center">
+          <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Converted Percentage</div>
+          <div id="cgpa-result" class="text-3xl font-extrabold text-ready-600 mt-1">—</div>
+          <div id="cgpa-note" class="text-xs text-slate-500 mt-1">Enter a CGPA above</div>
+        </div>
+      </div>
+
+      <!-- Marks Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <h2 class="text-lg font-extrabold text-navy-900">2. Marks to Percentage</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Marks Obtained</label>
+            <input id="marks-obt" type="number" min="0" step="0.5" placeholder="e.g. 438" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Total Marks</label>
+            <input id="marks-tot" type="number" min="1" step="1" placeholder="e.g. 500" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+          </div>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-center mt-4">
+          <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Percentage</div>
+          <div id="marks-result" class="text-3xl font-extrabold text-navy-800 mt-1">—</div>
+          <div id="marks-note" class="text-xs text-slate-500 mt-1">Enter marks obtained &amp; total marks</div>
+        </div>
+      </div>
+    </div>
+
+    <AdSlot slotName="CGPA Tool Bottom" format="horizontal" />
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 text-sm text-slate-700 space-y-3 leading-relaxed">
+      <h2 class="text-xl font-bold text-navy-900">Important Form-Filling Note</h2>
+      <p>
+        Always check the back of your official university/board marksheet first. If your university prints an official conversion formula, use that exact formula when entering percentage in SSC, UPSC, IBPS, or GATE forms.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const formulaEl = document.getElementById('cgpa-formula') as HTMLSelectElement;
+    const cgpaEl = document.getElementById('cgpa-input') as HTMLInputElement;
+    const cgpaRes = document.getElementById('cgpa-result') as HTMLElement;
+    const cgpaNote = document.getElementById('cgpa-note') as HTMLElement;
+
+    function calcCgpa() {
+      const val = parseFloat(cgpaEl.value);
+      if (isNaN(val) || val < 0 || val > 10) {
+        cgpaRes.textContent = '—';
+        cgpaNote.textContent = 'Enter a valid CGPA between 0 and 10';
+        return;
+      }
+      let pct = 0;
+      let label = '';
+      switch (formulaEl.value) {
+        case '9.5':
+          pct = val * 9.5;
+          label = `${val} × 9.5 = ${pct.toFixed(2)}%`;
+          break;
+        case '10':
+          pct = val * 10;
+          label = `${val} × 10 = ${pct.toFixed(2)}%`;
+          break;
+        case 'vtu':
+          pct = Math.max(0, (val - 0.75) * 10);
+          label = `(${val} − 0.75) × 10 = ${pct.toFixed(2)}%`;
+          break;
+        case 'mu':
+          pct = Math.min(100, 7.1 * val + 11);
+          label = `7.1 × ${val} + 11 = ${pct.toFixed(2)}%`;
+          break;
+      }
+      cgpaRes.textContent = `${Math.min(100, pct).toFixed(2)}%`;
+      cgpaNote.textContent = label;
+    }
+
+    formulaEl.addEventListener('change', calcCgpa);
+    cgpaEl.addEventListener('input', calcCgpa);
+
+    const obtEl = document.getElementById('marks-obt') as HTMLInputElement;
+    const totEl = document.getElementById('marks-tot') as HTMLInputElement;
+    const marksRes = document.getElementById('marks-result') as HTMLElement;
+    const marksNote = document.getElementById('marks-note') as HTMLElement;
+
+    function calcMarks() {
+      const o = parseFloat(obtEl.value);
+      const t = parseFloat(totEl.value);
+      if (isNaN(o) || isNaN(t) || t <= 0 || o < 0) {
+        marksRes.textContent = '—';
+        marksNote.textContent = 'Enter marks obtained & total marks';
+        return;
+      }
+      const p = (o / t) * 100;
+      marksRes.textContent = `${p.toFixed(2)}%`;
+      marksNote.textContent = `(${o} ÷ ${t}) × 100`;
+    }
+
+    obtEl.addEventListener('input', calcMarks);
+    totEl.addEventListener('input', calcMarks);
+  </script>
+</Layout>
