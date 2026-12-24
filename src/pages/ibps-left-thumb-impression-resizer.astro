@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ImageTool from '../components/ImageTool.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { url } from '../utils/url';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'IBPS Left Thumb Impression Resizer (240×240 px, 20–50 KB) — KagazReady.in',
+    applicationCategory: 'UtilityApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What is the left thumb impression size for IBPS PO, Clerk and SBI?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'IBPS and SBI specify a 240 × 240 pixel (3 × 3 cm at 200 DPI) left thumb impression in JPG format strictly between 20 KB and 50 KB on plain white paper.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Which ink should I use for the IBPS left thumb impression?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Use a clean black or blue ink stamp pad on plain white unruled paper. Press firmly without smudging so thumb ridges stay sharp.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<Layout
+  title="IBPS Left Thumb Impression Resizer (240×240 px, 20–50 KB JPG)"
+  description="Resize and clean your left thumb impression for IBPS PO, Clerk, RRB & SBI forms to exact 240×240 px and 20–50 KB JPG with auto white-background cleanup. Fast, free, and private."
+  canonicalPath="/ibps-left-thumb-impression-resizer"
+  jsonLd={jsonLd}
+>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mb-2">IBPS Left Thumb Impression Resizer</h1>
+    <p class="text-slate-600 mb-6 max-w-2xl">
+      Resize your left thumb impression cleanly to <strong>240 × 240 px (3 × 3 cm @ 200 DPI)</strong> and strictly between <strong>20 KB and 50 KB</strong> JPG for IBPS PO, Clerk, RRB, and SBI forms.
+    </p>
+
+    <ImageTool
+      id="ibps-thumb-tool"
+      mode="signature"
+      defaultLabel="IBPS — Left Thumb Impression (240×240 px)"
+      defaultWidth={240}
+      defaultHeight={240}
+      defaultMinKB={20}
+      defaultMaxKB={50}
+      defaultFit="contain"
+      examSlug="ibps-left-thumb"
+    />
+
+    <AdSlot slotName="IBPS Thumb Bottom" format="horizontal" />
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 space-y-4 text-sm text-slate-700 leading-relaxed">
+      <h2 class="text-xl font-bold text-navy-900">How to Avoid Left Thumb Rejection</h2>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li>Use a clean <strong>black or blue ink pad</strong> on plain white paper (no ruled notebook lines).</li>
+        <li>Avoid pressing too hard or sliding your thumb — smudged blobs get rejected.</li>
+        <li>Adjust the <strong>Paper Whiteness</strong> slider if ridges look too light or background looks grey.</li>
+        <li>Double-check you didn't accidentally swap your Signature and Left Thumb files during upload.</li>
+      </ul>
+      <p class="text-xs text-slate-500 pt-1">
+        Need Photo, Signature (10–20 KB), or Handwritten Declaration (800×400 px, 50–100 KB)? Open the full <a href={url('/exams/ibps-po-clerk')} class="text-accent-600 font-semibold hover:underline">IBPS PO / Clerk Kit →</a>
+      </p>
+    </div>
+  </section>
+</Layout>

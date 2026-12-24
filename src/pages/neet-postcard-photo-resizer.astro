@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ImageTool from '../components/ImageTool.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { url } from '../utils/url';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'NEET UG Postcard Size Photo Resizer (4×6 Inch) — KagazReady.in',
+    applicationCategory: 'UtilityApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What is the postcard size photograph dimension for NEET UG?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'NTA requires a 4 × 6 inch (10 × 15 cm, 2:3 portrait ratio) postcard-size photograph in JPG format between 10 KB and 200 KB with a plain white background and Name & Date printed cleanly below.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I use the same photo for NEET passport and postcard upload?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Both must be taken from the same recent photo session on a white background, just resized to different ratios: 3.5×4.5 cm (passport) and 4×6 inch (postcard).',
+        },
+      },
+    ],
+  },
+];
+---
+
+<Layout
+  title="NEET UG Postcard Size Photo Resizer (4×6 Inch, 10–200 KB + Name & Date)"
+  description="Resize your NEET UG postcard size photograph (4×6 inch / 10×15 cm) strictly between 10 KB and 200 KB JPG with Name and Date strip. Fast, free, and private."
+  canonicalPath="/neet-postcard-photo-resizer"
+  jsonLd={jsonLd}
+>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mb-2">NEET Postcard Size Photo Resizer (4×6 Inch)</h1>
+    <p class="text-slate-600 mb-6 max-w-2xl">
+      Format your <strong>4×6 inch (10×15 cm)</strong> NEET UG postcard-size photograph strictly between <strong>10 KB and 200 KB</strong> JPG with the optional white <strong>Name &amp; Date of Photo</strong> strip already turned on.
+    </p>
+
+    <ImageTool
+      id="neet-postcard-tool"
+      mode="photo"
+      defaultLabel="NEET UG — Postcard Photo (4×6 inch)"
+      defaultWidth={600}
+      defaultHeight={900}
+      defaultMinKB={10}
+      defaultMaxKB={200}
+      defaultNameDate={true}
+      defaultFit="cover"
+      examSlug="neet-postcard"
+    />
+
+    <AdSlot slotName="NEET Postcard Bottom" format="horizontal" />
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 space-y-4 text-sm text-slate-700 leading-relaxed">
+      <h2 class="text-xl font-bold text-navy-900">NEET UG Postcard Photo Official Guidelines</h2>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li><strong>Dimensions:</strong> 4 × 6 inches (2:3 vertical ratio, e.g. 600 × 900 px at 150 DPI or 1200 × 1800 px at 300 DPI).</li>
+        <li><strong>File Size &amp; Format:</strong> 10 KB to 200 KB strictly in <strong>JPG / JPEG</strong> format.</li>
+        <li><strong>Framing:</strong> 80% face coverage against a plain white background, both ears visible, no mask/cap/dark glasses.</li>
+        <li><strong>Name &amp; Date:</strong> Keep your full name and recent date of photo cleanly on the white bottom bar.</li>
+      </ul>
+      <p class="text-xs text-slate-500 pt-1">
+        Also need your NEET passport photo (3.5×4.5 cm), signature (4–30 KB), or finger impression? Open the full <a href={url('/exams/neet-ug')} class="text-accent-600 font-semibold hover:underline">NEET UG Form Kit →</a>
+      </p>
+    </div>
+  </section>
+</Layout>

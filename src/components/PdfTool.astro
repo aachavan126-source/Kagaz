@@ -36,6 +36,7 @@ const { defaultMaxKB = 200 } = Astro.props;
       <div>
         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Target Max PDF Size</label>
         <select id="pdf-target-kb" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-800">
+          <option value="20" selected={defaultMaxKB === 20}>Under 20 KB (Strict Single Page)</option>
           <option value="50" selected={defaultMaxKB === 50}>Under 50 KB</option>
           <option value="100" selected={defaultMaxKB === 100}>Under 100 KB (BPSC / Strict)</option>
           <option value="200" selected={defaultMaxKB === 200}>Under 200 KB (Standard)</option>
@@ -191,6 +192,8 @@ const { defaultMaxKB = 200 } = Astro.props;
       [700, 0.34],
       [600, 0.28],
       [500, 0.22],
+      [420, 0.18],
+      [340, 0.14],
     ];
 
     let best: Uint8Array | null = null;

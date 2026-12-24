@@ -471,12 +471,12 @@ export const EXAMS: ExamPreset[] = [
   },
   {
     slug: 'bpsc',
-    name: 'BPSC CCE Photo & Signature',
+    name: 'BPSC Photo & Signature Resizer (CCE / TRE)',
     shortName: 'BPSC',
     category: 'State PSC',
     conductingBody: 'Bihar Public Service Commission (BPSC)',
     summary:
-      'Prepare your BPSC Combined Competitive Exam (CCE), TRE, and Bihar govt form signature (English & Hindi) and documents under exact KB limits.',
+      'BPSC photo and signature resizer for CCE, TRE & Bihar govt forms. Resize English & Hindi signatures to 220×100 px (5–15 KB) and photos (10–25 KB) cleanly.',
     popular: false,
     photo: {
       label: 'Passport Photograph',
@@ -529,12 +529,12 @@ export const EXAMS: ExamPreset[] = [
   },
   {
     slug: 'uppsc',
-    name: 'UPPSC PCS / RO-ARO Photo & Signature',
+    name: 'UPPSC Photo Resizer & Signature Format (PCS / RO-ARO)',
     shortName: 'UPPSC',
     category: 'State PSC',
     conductingBody: 'Uttar Pradesh Public Service Commission (UPPSC)',
     summary:
-      'Format your UPPSC OTR, PCS, and RO/ARO photograph and signature to exact 3.5×4.5 cm dimensions and KB limits.',
+      'UPPSC photo resizer and signature format tool for OTR, PCS & RO/ARO. Resize to 3.5×4.5 cm (20–50 KB) and signature (3.5×1.5 cm, 10–30 KB) cleanly.',
     popular: false,
     photo: {
       label: 'Passport Photograph',
@@ -843,12 +843,12 @@ export const EXAMS: ExamPreset[] = [
   },
   {
     slug: 'driving-licence',
-    name: 'Driving Licence (Parivahan / Sarathi) Photo & Signature',
-    shortName: 'Driving Licence',
+    name: 'Sarathi Parivahan Photo & Signature Resizer (Driving Licence)',
+    shortName: 'Sarathi / DL',
     category: 'Govt ID',
     conductingBody: 'Parivahan Sewa (MoRTH)',
     summary:
-      'Format your Learner / Driving Licence photo and signature strictly under 20 KB for the Sarathi Parivahan online portal.',
+      'Resize your Sarathi Parivahan Driving Licence & Learner Licence photo and signature strictly under 20 KB JPG in seconds.',
     popular: false,
     photo: {
       label: 'Passport Photograph',
@@ -1286,12 +1286,12 @@ export const EXAMS: ExamPreset[] = [
   },
   {
     slug: 'wbcs',
-    name: 'WBCS Photo & Signature Resizer (WBPSC)',
-    shortName: 'WBCS',
+    name: 'WBPSC / WBCS Photo and Signature Size Resizer',
+    shortName: 'WBCS / WBPSC',
     category: 'State PSC',
     conductingBody: 'West Bengal Public Service Commission (WBPSC)',
     summary:
-      'Resize your WBCS / WBPSC photograph and signature cleanly between 20 KB–100 KB (photo) and 10 KB–20 KB (signature) in JPG format.',
+      'Exact WBPSC photo and signature size resizer for WBCS, Clerkship & Misc exams — photo 20–100 KB (3.5×4.5 cm) and signature 10–20 KB JPG.',
     popular: false,
     photo: {
       label: 'Passport Photograph',
@@ -1605,12 +1605,12 @@ export const EXAMS: ExamPreset[] = [
   },
   {
     slug: 'agniveer',
-    name: 'Agniveer (Army / Navy / Air Force) Photo & Sign',
-    shortName: 'Agniveer',
+    name: 'Agniveer Army / Navy / Air Force Photo & Signature',
+    shortName: 'Agniveer Army',
     category: 'National',
     conductingBody: 'Join Indian Army / Navy / IAF',
     summary:
-      'Resize your Agniveer photo (5–20 KB / 10–50 KB) and signature cleanly for Join Indian Army, Navy, and Agniveer Vayu portals.',
+      'Resize your Agniveer Army photo (5–20 KB) & signature (5–10 KB), plus Navy and Air Force Agniveer Vayu (10–50 KB) images cleanly.',
     popular: true,
     photo: {
       label: 'Passport Photograph',
