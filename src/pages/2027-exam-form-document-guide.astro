@@ -1,0 +1,233 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { EXAMS } from '../data/exams';
+import { url } from '../utils/url';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: '2027 Indian Exam Form Document Checklist & Photo/Signature Size Guide',
+    description:
+      'Complete 2027 reference table of photo, signature, Name & Date, thumb impression, and PDF KB requirements for UPSC, SSC, NEET, JEE, CUET, IBPS, SBI, RRB, Agniveer, and State PSC forms.',
+    author: { '@type': 'Organization', name: 'KagazReady.in' },
+    publisher: { '@type': 'Organization', name: 'KagazReady.in' },
+    mainEntityOfPage: 'https://kagazready.in/2027-exam-form-document-guide',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Which documents should I keep ready before 2027 Indian exam forms open?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Keep a recent white-background passport photo (JPG), a clean running-handwriting signature on plain white paper (JPG), left thumb impression (for banking/selected exams), Class 10/12 marksheets, ID proof (Aadhaar/PAN/Voter ID), and category/domicile certificates compressed as clear PDFs.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Which major 2027 exams require Name and Date on the photo?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'UPSC CSE, NEET UG (passport & postcard), TNPSC, MPPSC, and several State PSCs commonly ask for candidate Name and Date of Photo (DOP) printed cleanly on a white strip at the bottom. Always verify with the latest official 2027 notification PDF.',
+        },
+      },
+    ],
+  },
+];
+
+const q1Highlights = [
+  { period: 'Jan 2027', exam: 'State PSCs & Agniveer', note: 'BPSC, UPPSC, WBCS, Sarathi DL & Army Agniveer forms', slug: 'agniveer' },
+  { period: 'Late Jan – Feb 2027', exam: 'UPSC CSE 2027', note: 'Name & Date photo (20–300 KB) + ID proof PDF (under 300 KB)', slug: 'upsc-cse' },
+  { period: 'Feb 2027', exam: 'JEE Main Session 2', note: 'Photo 10–200 KB & Signature 4–30 KB JPG', slug: 'jee-main' },
+  { period: 'Feb – Mar 2027', exam: 'NEET UG 2027', note: 'Passport + 4×6 Postcard photo + Signature + Finger impression', slug: 'neet-ug' },
+  { period: 'Feb – Mar 2027', exam: 'CUET UG 2027', note: 'Photo 10–200 KB & Signature 4–30 KB JPG', slug: 'cuet-ug' },
+  { period: 'Year-Round', exam: 'PAN, Passport & DL', note: 'UTIITSL 213×213 @ 300 DPI, Passport 2×2 in, Sarathi under 20 KB', slug: 'pan-card' },
+];
+
+const checklist = [
+  { id: 'c-photo', label: 'Recent colour passport photo on plain white background (front-facing, both ears visible)' },
+  { id: 'c-dop', label: 'Version with Name & Date of Photo (DOP) white bottom strip for UPSC / NEET / State PSC' },
+  { id: 'c-sig', label: 'Running-handwriting signature in black ink on plain unruled white paper (no ALL CAPS)' },
+  { id: 'c-thumb', label: 'Clean left thumb impression (240×240 px, 20–50 KB) for IBPS / SBI / OPSC' },
+  { id: 'c-id', label: 'Government ID proof (Aadhaar / PAN / Voter ID / Passport) as clear PDF under 300 KB' },
+  { id: 'c-cert', label: 'Class 10 / 12 / Graduation marksheets & Category/Domicile certificates as clear PDFs' },
+];
+---
+
+<Layout
+  title="2027 Indian Exam Form Document Checklist & Photo Size Guide"
+  description="Bookmarkable 2027 guide with photo, signature, Name & Date, thumb impression, and PDF KB specs for UPSC, SSC, NEET, JEE, CUET, IBPS, SBI, RRB, Agniveer & State PSC forms."
+  canonicalPath="/2027-exam-form-document-guide"
+  jsonLd={jsonLd}
+>
+  <!-- Hero Band -->
+  <section class="hero-navy text-white border-b border-navy-900">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-400/35 px-3.5 py-1 text-xs font-semibold text-emerald-300 mb-4">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        Updated for 2027 Exam Cycle
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl">
+        2027 Indian Exam Form <span class="text-emerald-400">Document Checklist</span> &amp; Size Guide
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+        Keep one clean folder of portal-ready photos, signatures, thumb impressions, and compressed PDFs before 2027 notifications open — so you never miss a last date over an upload error.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={`https://wa.me/?text=${encodeURIComponent('Bookmark this 2027 Indian Exam Form Document Checklist & Photo/Signature Size Guide (UPSC, SSC, NEET, JEE, IBPS, State PSCs): https://kagazready.in/2027-exam-form-document-guide')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-sm px-5 py-3 transition-colors"
+        >
+          Share on WhatsApp
+        </a>
+        <a href={url('/photo-resizer')} class="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm px-5 py-3 transition-colors">
+          Open Photo Resizer →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-12">
+    <!-- Upcoming Q1 2027 Highlights -->
+    <div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950 mb-2">Key Upcoming Form Windows (Q1 2027)</h2>
+      <p class="text-sm text-slate-600 mb-6">Typical annual schedule — always verify exact dates on the official commission portal.</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {q1Highlights.map((item) => (
+          <a href={url(`/exams/${item.slug}`)} class="card-pro rounded-2xl p-5 flex flex-col justify-between gap-3 group">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wide text-accent-600 bg-accent-50 border border-orange-200 px-2.5 py-0.5 rounded-full">
+                {item.period}
+              </span>
+              <h3 class="font-extrabold text-lg text-navy-900 mt-2.5 group-hover:text-accent-600 transition-colors">{item.exam}</h3>
+              <p class="text-sm text-slate-600 mt-1">{item.note}</p>
+            </div>
+            <span class="text-xs font-bold text-navy-800">Open Ready Kit →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Interactive Saveable Checklist -->
+    <div class="bg-white rounded-2xl border border-slate-300 shadow-sm p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-navy-950">Interactive 2027 Prep Checklist</h2>
+          <p class="text-sm text-slate-600 mt-0.5">Tick each item as you prepare your folder (saved automatically on your device).</p>
+        </div>
+        <span id="checklist-progress" class="rounded-full bg-slate-100 border border-slate-300 px-3 py-1 text-xs font-bold text-navy-900">0 / {checklist.length} Ready</span>
+      </div>
+      <div class="space-y-2.5" id="guide-checklist">
+        {checklist.map((item) => (
+          <label class="flex items-start gap-3 rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 cursor-pointer hover:border-navy-700 transition-colors">
+            <input type="checkbox" data-check-id={item.id} class="mt-1 h-4 w-4 accent-emerald-600 shrink-0" />
+            <span class="text-sm font-medium text-slate-800">{item.label}</span>
+          </label>
+        ))}
+      </div>
+      <div class="mt-5 flex flex-wrap gap-2 text-xs">
+        <a href={url('/add-name-and-date-on-photo')} class="px-3 py-1.5 rounded-full bg-slate-100 border border-slate-300 font-semibold text-navy-900 hover:bg-navy-800 hover:text-white transition-colors">Name &amp; Date Photo</a>
+        <a href={url('/signature-resizer')} class="px-3 py-1.5 rounded-full bg-slate-100 border border-slate-300 font-semibold text-navy-900 hover:bg-navy-800 hover:text-white transition-colors">Signature Cleaner</a>
+        <a href={url('/ibps-left-thumb-impression-resizer')} class="px-3 py-1.5 rounded-full bg-slate-100 border border-slate-300 font-semibold text-navy-900 hover:bg-navy-800 hover:text-white transition-colors">Left Thumb Tool</a>
+        <a href={url('/neet-postcard-photo-resizer')} class="px-3 py-1.5 rounded-full bg-slate-100 border border-slate-300 font-semibold text-navy-900 hover:bg-navy-800 hover:text-white transition-colors">NEET Postcard 4×6</a>
+        <a href={url('/compress-pdf-to-100kb')} class="px-3 py-1.5 rounded-full bg-slate-100 border border-slate-300 font-semibold text-navy-900 hover:bg-navy-800 hover:text-white transition-colors">PDF Under 100 KB</a>
+        <a href={url('/compress-pdf-to-300kb')} class="px-3 py-1.5 rounded-full bg-slate-100 border border-slate-300 font-semibold text-navy-900 hover:bg-navy-800 hover:text-white transition-colors">PDF Under 300 KB</a>
+        <a href={url('/passport-sheet')} class="px-3 py-1.5 rounded-full bg-slate-100 border border-slate-300 font-semibold text-navy-900 hover:bg-navy-800 hover:text-white transition-colors">Print Sheet (4×6/A4)</a>
+      </div>
+    </div>
+
+    <AdSlot slotName="2027 Guide Middle" format="horizontal" />
+
+    <!-- Complete 28-Preset Reference Table -->
+    <div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950 mb-4">All {EXAMS.length} Exam &amp; Govt ID Size Specs</h2>
+
+      <!-- Mobile Card List -->
+      <div class="md:hidden space-y-3">
+        {EXAMS.map((e) => (
+          <div class="rounded-2xl border border-slate-300 bg-white p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-extrabold text-navy-900 text-base">{e.shortName}</div>
+              <div class="text-xs text-slate-700 mt-0.5">Photo: {e.photo.minKB}–{e.photo.maxKB} KB ({e.photo.widthPx}×{e.photo.heightPx})</div>
+              <div class="text-xs text-slate-600">Sign: {e.signature.minKB}–{e.signature.maxKB} KB ({e.signature.widthPx}×{e.signature.heightPx})</div>
+            </div>
+            <a href={url(`/exams/${e.slug}`)} class="shrink-0 rounded-xl bg-navy-800 text-white font-bold text-xs px-3.5 py-2.5">
+              Open →
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <!-- Desktop Table -->
+      <div class="hidden md:block overflow-x-auto bg-white rounded-2xl border border-slate-300 shadow-sm">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-navy-800 text-white text-xs uppercase tracking-wider">
+            <tr>
+              <th class="px-5 py-3.5 font-bold">Exam / Portal</th>
+              <th class="px-5 py-3.5 font-bold">Category</th>
+              <th class="px-5 py-3.5 font-bold">Photo Spec</th>
+              <th class="px-5 py-3.5 font-bold">Signature Spec</th>
+              <th class="px-5 py-3.5 font-bold">Tool</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            {EXAMS.map((e) => (
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-navy-900">{e.shortName}</td>
+                <td class="px-5 py-3 text-xs font-semibold text-slate-600">{e.category}</td>
+                <td class="px-5 py-3 text-slate-700">{e.photo.minKB}–{e.photo.maxKB} KB · {e.photo.widthPx}×{e.photo.heightPx} px</td>
+                <td class="px-5 py-3 text-slate-700">{e.signature.minKB}–{e.signature.maxKB} KB · {e.signature.widthPx}×{e.signature.heightPx} px</td>
+                <td class="px-5 py-3"><a href={url(`/exams/${e.slug}`)} class="text-accent-600 font-bold hover:underline">Resize →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-500 mt-3">
+        Always double-check final dimensions and file limits in the official 2027 notification PDF before paying your exam fee.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const key = 'kagazready-2027-checklist';
+    const boxes = document.querySelectorAll<HTMLInputElement>('#guide-checklist input[type="checkbox"]');
+    const badge = document.getElementById('checklist-progress');
+
+    let saved: Record<string, boolean> = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(key) || '{}');
+    } catch {
+      saved = {};
+    }
+
+    function updateProgress() {
+      let done = 0;
+      boxes.forEach((b) => { if (b.checked) done++; });
+      if (badge) {
+        badge.textContent = `${done} / ${boxes.length} Ready`;
+        badge.className = done === boxes.length
+          ? 'rounded-full bg-emerald-100 border border-emerald-300 px-3 py-1 text-xs font-bold text-emerald-800'
+          : 'rounded-full bg-slate-100 border border-slate-300 px-3 py-1 text-xs font-bold text-navy-900';
+      }
+    }
+
+    boxes.forEach((b) => {
+      const id = b.dataset.checkId || '';
+      if (saved[id]) b.checked = true;
+      b.addEventListener('change', () => {
+        saved[id] = b.checked;
+        try { localStorage.setItem(key, JSON.stringify(saved)); } catch {}
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  </script>
+</Layout>
