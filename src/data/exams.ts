@@ -510,11 +510,13 @@ export const EXAMS: ExamPreset[] = [
       'Uploading blurry marksheet PDFs over the strict 100 KB ceiling.',
     ],
     dos: [
-      'Resize both English and Hindi signatures to 220 × 100 px and under 15 KB.',
-      'Use our PDF Compressor to keep certificates crisp yet under 100 KB.',
+      'Resize both English and Hindi signatures to 220 × 100 px and strictly under 15 KB.',
+      'Use our Auto-Trim and white-background cleaner so thin Hindi/Devanagari strokes stay dark.',
+      'Use our 100 KB PDF Compressor to keep certificates crisp and readable.',
     ],
     donts: [
       'Do not leave wide empty white space around the signature — it makes the text tiny at 220×100 px.',
+      'Do not upload PNG screenshots or password-protected PDF certificates.',
     ],
     faqs: [
       {
@@ -523,7 +525,11 @@ export const EXAMS: ExamPreset[] = [
       },
       {
         q: 'What is the PDF certificate size limit for BPSC?',
-        a: 'Most uploaded certificates must be in PDF format under 100 KB.',
+        a: 'Most uploaded certificates (Matric, Graduation, Caste, NCL, Domicile) must be in PDF format strictly under 100 KB.',
+      },
+      {
+        q: 'How do I keep my Hindi signature clear under 15 KB for BPSC?',
+        a: 'Sign with a dark black ballpoint pen on plain white paper, enable Auto-Trim Empty White Paper and Clean White Background, and set Max KB to 15.',
       },
     ],
   },
@@ -563,25 +569,31 @@ export const EXAMS: ExamPreset[] = [
       cutoffNote: 'General limit is typically 21–40 years as of 1 July of the recruitment year (relaxations apply for UP reserved categories).',
     },
     mistakes: [
-      'Uploading a photo and signature combined improperly when the portal expects a single composite or separate file.',
+      'Uploading a photo and signature combined improperly when the portal expects separate files (or vice versa).',
       'Photo older than 6 months or wearing glasses with flash reflection.',
       'File size exceeding 50 KB during OTR submission.',
     ],
     dos: [
-      'Double-check your OTR profile preview carefully before locking.',
-      'Ensure the signature is crisp and dark against plain white paper.',
+      'Double-check your UPPSC OTR profile preview carefully before locking.',
+      'Ensure the signature is crisp and dark against plain unruled white paper.',
+      'Export strictly as JPG/JPEG at 200 DPI (3.5×4.5 cm photo, 3.5×1.5 cm signature).',
     ],
     donts: [
       'Do not use low-resolution WhatsApp-forwarded photos.',
+      'Do not leave wide blank margins around your signature.',
     ],
     faqs: [
       {
         q: 'What is the UPPSC OTR photo size?',
-        a: 'UPPSC requires a 3.5 cm × 4.5 cm JPEG photograph, usually under 50 KB.',
+        a: 'UPPSC requires a 3.5 cm × 4.5 cm (about 276 × 354 px at 200 DPI) JPEG photograph, usually between 20 KB and 50 KB.',
       },
       {
-        q: 'What is the UPPSC signature dimension?',
-        a: 'The standard width × height ratio is 3.5 cm × 1.5 cm in JPEG format between 10 KB and 30 KB.',
+        q: 'What is the UPPSC signature dimension and format?',
+        a: 'The standard ratio is 3.5 cm × 1.5 cm in JPEG format between 10 KB and 30 KB, signed cleanly on plain white paper.',
+      },
+      {
+        q: 'What PDF size limit does UPPSC use for certificates?',
+        a: 'During Mains or OTR verification, UPPSC generally expects unencrypted PDFs under 200 KB–300 KB.',
       },
     ],
   },
@@ -878,19 +890,30 @@ export const EXAMS: ExamPreset[] = [
     },
     mistakes: [
       'Photo or signature file size over 20 KB — Sarathi Parivahan blocks upload immediately.',
-      'Dark or blurry phone photo of signature failing RTO approval.',
+      'Dark or blurry phone photo of signature failing RTO officer approval.',
+      'Uploading a PNG screenshot or PDF into the JPG photo/signature slot.',
     ],
     dos: [
       'Keep both photo and signature strictly between 5 KB and 20 KB in JPG format.',
-      'Use our white background cleaner for crisp signature approval.',
+      'Use our white background cleaner and Auto-Trim for crisp RTO signature approval.',
+      'Compress Form 1A, age proof, and address proof PDFs cleanly under 200 KB–500 KB.',
     ],
     donts: [
-      'Do not upload PNG or PDF files into the photo/signature boxes.',
+      'Do not upload PNG, WebP, or PDF files into the photo/signature boxes.',
+      'Do not wear sunglasses, caps, or tilted angles in your Driving Licence photo.',
     ],
     faqs: [
       {
-        q: 'What is the maximum photo and signature size for Parivahan?',
-        a: 'Both the photograph and signature must be in JPG/JPEG format and strictly under 20 KB.',
+        q: 'What is the maximum photo and signature size for Sarathi Parivahan?',
+        a: 'Both the photograph and signature must be in JPG/JPEG format and strictly under 20 KB (generally 5–20 KB).',
+      },
+      {
+        q: 'Why does Parivahan reject my Driving Licence photo even below 20 KB?',
+        a: 'Most rejections happen because the file is actually a PNG renamed to .jpg, or the background is too dark/cropped awkwardly. Our tool outputs a genuine JPEG with proper dimensions.',
+      },
+      {
+        q: 'What PDF size limit does Sarathi Parivahan allow for supporting documents?',
+        a: 'Address proof, age proof, and medical Form 1A are generally uploaded as clear, unencrypted PDFs under 200 KB–500 KB.',
       },
     ],
   },
@@ -1006,20 +1029,31 @@ export const EXAMS: ExamPreset[] = [
       cutoffNote: 'General limit varies by post (often 32 yrs for OC; higher or no upper limit for reserved categories in TN).',
     },
     mistakes: [
-      'Forgetting the Name & Date of photo bar at the bottom.',
-      'Signature exceeding 20 KB.',
+      'Forgetting the Name & Date of photo bar at the bottom of the photograph.',
+      'Signature exceeding the strict 20 KB ceiling on the TNPSC OTR portal.',
+      'Uploading PSTM or community certificates over the 200 KB PDF limit.',
     ],
     dos: [
-      'Add Name & Date strip on the white bar below your face.',
-      'Keep certificates compressed cleanly under 200 KB PDF.',
+      'Add a crisp Name & Date strip on the white bar below your face without covering your chin.',
+      'Keep your signature cleanly cropped between 10 KB and 20 KB in JPG format.',
+      'Compress educational, community, and PSTM certificates cleanly under 200 KB PDF.',
     ],
     donts: [
       'Do not upload photos older than 3 months.',
+      'Do not sign on ruled notebook paper or with faint ink.',
     ],
     faqs: [
       {
         q: 'Is Name and Date required on the TNPSC photo?',
-        a: 'Yes, TNPSC commonly mandates candidate Name and Date of Photo printed clearly at the bottom.',
+        a: 'Yes, TNPSC commonly mandates candidate Name and Date of Photo printed clearly on a white strip at the bottom.',
+      },
+      {
+        q: 'What is the exact photo and signature size for TNPSC Group 1, 2 & 4?',
+        a: 'Photo: 3.5 × 4.5 cm JPG (20 KB–50 KB). Signature: 6 × 2 cm JPG (10 KB–20 KB).',
+      },
+      {
+        q: 'What PDF size does TNPSC allow for uploaded certificates?',
+        a: 'Educational, community, and PSTM certificates are typically required as clear PDFs under 200 KB.',
       },
     ],
   },
@@ -1321,18 +1355,30 @@ export const EXAMS: ExamPreset[] = [
     },
     mistakes: [
       'Signature exceeding 20 KB during WBPSC OTR upload.',
-      'Low-contrast greyish paper photo of the signature.',
+      'Low-contrast greyish paper photo of the signature causing verification failure.',
+      'Uploading a photo under 20 KB or over 100 KB on the WBPSC portal.',
     ],
     dos: [
-      'Use our white background cleaner so the signature is crisp black on white.',
+      'Use our white background cleaner and Auto-Trim so the signature is crisp black on white.',
+      'Keep the passport photo between 20 KB and 100 KB at 3.5 × 4.5 cm ratio.',
+      'Double-check your final JPG preview before submitting your WBCS/Clerkship form.',
     ],
     donts: [
       'Do not sign in block/capital letters.',
+      'Do not use heavily filtered selfies or dark studio shadows.',
     ],
     faqs: [
       {
         q: 'What is the WBPSC / WBCS photo and signature size?',
-        a: 'Photo: 20 KB–100 KB (3.5×4.5 cm, JPG). Signature: 10 KB–20 KB (JPG).',
+        a: 'Photo: 20 KB–100 KB (3.5×4.5 cm, JPG). Signature: 10 KB–20 KB (6×3 cm ratio, JPG).',
+      },
+      {
+        q: 'Can I use this same preset for WBPSC Clerkship and Miscellaneous exams?',
+        a: 'Yes — WBPSC generally applies the same photo (20–100 KB) and signature (10–20 KB) standards across WBCS, Clerkship, and Miscellaneous forms.',
+      },
+      {
+        q: 'Why is my WBPSC signature getting rejected as unclear?',
+        a: 'Trim extra empty paper around your signature using Auto-Trim and boost Paper Whiteness so the black ink strokes stay sharp even below 20 KB.',
       },
     ],
   },
@@ -1640,18 +1686,30 @@ export const EXAMS: ExamPreset[] = [
     },
     mistakes: [
       'Uploading a photo over 20 KB or signature over 10 KB on Join Indian Army.',
-      'Forgetting the blackboard/slate Name & Date photo when required by Agniveer Vayu.',
+      'Forgetting the blackboard/slate Name & Date photo when required by Agniveer Vayu (IAF).',
+      'Using a coloured or noisy outdoor background instead of a plain white wall.',
     ],
     dos: [
       'Check whether your wing is Army (strict 5–20 KB / 5–10 KB) or Air Force/Navy (10–50 KB).',
+      'Ensure both ears are visible and face is clearly lit with no cap or glasses.',
+      'Use Auto-Trim on your signature so it remains sharp even inside the tiny 5–10 KB cap.',
     ],
     donts: [
-      'Do not use selfies with fancy backgrounds or sunglasses.',
+      'Do not use selfies with fancy backgrounds, hoodies, or sunglasses.',
+      'Do not upload PNG files to the Join Indian Army registration portal.',
     ],
     faqs: [
       {
         q: 'What is the Join Indian Army Agniveer photo and signature size?',
         a: 'Photo: 5 KB–20 KB (JPG). Signature: 5 KB–10 KB (JPG).',
+      },
+      {
+        q: 'Is the Agniveer Vayu (Air Force) photo size different from Army?',
+        a: 'Yes — Air Force Agniveer Vayu commonly allows 10 KB–50 KB JPG and requires a recent photo holding a slate with your Name and Date of Photo.',
+      },
+      {
+        q: 'What background colour is best for Agniveer Army photos?',
+        a: 'Use a plain white or light-coloured background with even front lighting and clean formal appearance.',
       },
     ],
   },
@@ -1704,6 +1762,71 @@ export const EXAMS: ExamPreset[] = [
       {
         q: 'What is the UGC NET photo and signature size?',
         a: 'Photo: 10 KB–200 KB (JPG). Signature: 4 KB–30 KB (JPG).',
+      },
+    ],
+  },
+  {
+    slug: 'voter-id',
+    name: 'Voter ID (NVSP / Voters’ Service Portal) Photo Resizer',
+    shortName: 'Voter ID (NVSP)',
+    category: 'Govt ID',
+    conductingBody: 'Election Commission of India (voters.eci.gov.in)',
+    summary:
+      'Resize your passport photo cleanly for Form 6 (New Voter ID) and Form 8 (EPIC correction/update) on the ECI Voters’ Service Portal / NVSP — JPG format, clean light background, crisp under 2 MB / 200 KB.',
+    popular: true,
+    photo: {
+      label: 'Voter ID Photo (Form 6 / Form 8)',
+      widthPx: 413,
+      heightPx: 531,
+      cmSize: '3.5 cm × 4.5 cm (300 DPI)',
+      minKB: 20,
+      maxKB: 200,
+      format: 'JPG',
+      notes: 'Recent unsigned front-facing colour passport photo with a plain white/light background. Crisp under 200 KB passes effortlessly on voters.eci.gov.in (which allows up to 2 MB).',
+    },
+    signature: {
+      label: 'Optional Applicant Signature',
+      widthPx: 315,
+      heightPx: 140,
+      cmSize: 'Horizontal signature',
+      minKB: 10,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Not required for standard online Form 6/8 photo uploads, but handy for offline annexures or state verification forms.',
+    },
+    pdfNote: 'Age proof and address proof (Aadhaar, Passport, DL, Birth Certificate, Utility Bill) on voters.eci.gov.in must be clear JPG/PNG/PDF files under 2 MB (compressing under 300 KB uploads faster on mobile networks).',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 99,
+      cutoffNote: 'Must be 18 years or older on the qualifying date (1 Jan, 1 Apr, 1 Jul, or 1 Oct) under Form 6.',
+    },
+    mistakes: [
+      'Uploading a tilted selfie or dark-background photo — BLO field verification often flags unclear Voter ID photos.',
+      'Leaving extra blank walls/shoulders so your printed EPIC card face looks tiny.',
+      'Uploading an uncropped multi-MB file that stalls or times out on mobile data during Form 6/8 submission.',
+    ],
+    dos: [
+      'Use a plain white or very light background with natural front lighting so your face prints sharply on the PVC EPIC card.',
+      'Crop cleanly to 3.5 × 4.5 cm portrait ratio (both ears visible, neutral expression).',
+      'Compress supporting Aadhaar/address proof PDFs cleanly under 300 KB for fast upload.',
+    ],
+    donts: [
+      'Do not wear sunglasses, caps, or heavy mobile beauty filters.',
+      'Do not upload a photo with Name & Date text printed on it — Voter ID cards need a clean plain photograph.',
+      'Do not submit password-protected PDF documents for address or age proof.',
+    ],
+    faqs: [
+      {
+        q: 'What is the photo size for a new Voter ID (Form 6) or correction (Form 8)?',
+        a: 'The ECI Voters’ Service Portal (voters.eci.gov.in) accepts JPG/JPEG colour passport photographs up to 2 MB. Sizing to 3.5 × 4.5 cm (413 × 531 px at 300 DPI) between 20 KB and 200 KB ensures crisp printing and instant upload.',
+      },
+      {
+        q: 'Should I add Name and Date on my Voter ID photo?',
+        a: 'No. Leave the Name & Date toggle OFF for Voter ID (EPIC) uploads — the Election Commission expects a clean, plain front-facing colour photograph.',
+      },
+      {
+        q: 'Which proof file formats work best on voters.eci.gov.in?',
+        a: 'Age and address proofs are accepted as clear JPG, PNG, or unencrypted PDF files (under 2 MB). Keeping them under 300 KB with our PDF Compressor avoids upload timeouts on slower connections.',
       },
     ],
   },

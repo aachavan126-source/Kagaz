@@ -15,16 +15,16 @@ This roadmap lists **90 distinct, genuinely useful, non-duplicate pages** tailor
 
 ## Step 0: Strengthen Existing Thin Pages First (Optional Warm-Up)
 Before starting Day 1 of new pages, thicken these existing `exams.ts` presets (from 1 FAQ to 3 FAQs + 3 mistakes/do's/don'ts):
-- [ ] **Polish:** `driving-licence` (Sarathi / Parivahan — *already getting GSC impressions!*)
-- [ ] **Polish:** `wbcs` (WBPSC — *already getting GSC impressions!*)
-- [ ] **Polish:** `tnpsc` (*already getting GSC impressions!*)
-- [ ] **Polish:** `agniveer` (*already getting GSC impressions!*)
-- [ ] **Polish:** `bpsc` & `uppsc` (*already getting GSC impressions!*)
+- [x] **Polish:** `driving-licence` (Sarathi / Parivahan — *already getting GSC impressions!*)
+- [x] **Polish:** `wbcs` (WBPSC — *already getting GSC impressions!*)
+- [x] **Polish:** `tnpsc` (*already getting GSC impressions!*)
+- [x] **Polish:** `agniveer` (*already getting GSC impressions!*)
+- [x] **Polish:** `bpsc` & `uppsc` (*already getting GSC impressions!*)
 
 ---
 
 ## Batch 1 — High-Demand Govt IDs, Scholarships & Central Portals (Days 1–15)
-- [ ] **Day 1:** `/exams/voter-id` — Voter ID (NVSP / Voters' Service Portal) Photo Resizer
+- [x] **Day 1:** `/exams/voter-id` — Voter ID (NVSP / Voters' Service Portal) Photo Resizer
 - [ ] **Day 2:** `/exams/nsp-scholarship` — National Scholarship Portal (NSP) Document & Photo Size
 - [ ] **Day 3:** `/exams/epfo-kyc` — EPFO / UAN Portal Photo & Document PDF Compressor
 - [ ] **Day 4:** `/exams/ssc-gd` — SSC GD Constable Photo & Signature Resizer
