@@ -3,32 +3,84 @@ import Layout from '../layouts/Layout.astro';
 import ImageTool from '../components/ImageTool.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { url } from '../utils/url';
+
+const faqs = [
+  {
+    q: 'Which Indian portals require images between 10 KB and 20 KB?',
+    a: 'SSC CGL/CHSL/MTS signatures (10–20 KB), IBPS/SBI signatures (10–20 KB), TNPSC signatures (10–20 KB), WBPSC/WBCS signatures (10–20 KB), Agniveer Army photos (5–20 KB), and Sarathi Parivahan Driving Licence photos & signatures (under 20 KB).',
+  },
+  {
+    q: 'Why does my signature look blurry when resized to 20 KB?',
+    a: 'Usually because there is too much blank white paper around the ink. Enable Auto-Trim Empty White Paper and Clean White Background above so the signature fills the exact box sharply even at 10–20 KB.',
+  },
+  {
+    q: 'What if the portal rejects a file for being smaller than 10 KB?',
+    a: 'Set Min KB to 10 (already pre-filled above). The tool automatically keeps the downloaded JPG safely inside the 10–20 KB window.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
 <Layout
-  title="Resize Image to 20 KB Online Free (JPG / Signature / Photo)"
-  description="Compress and resize any photo or signature to strictly under 20 KB (10–20 KB) in seconds. Used for SSC, IBPS, SBI, Driving Licence (Parivahan), and BPSC forms. 100% private."
+  title="Resize Image to 20 KB Online Free (JPG Photo & Signature)"
+  description="Compress and resize any photo or signature to strictly 10–20 KB JPG with auto-trim white background cleanup and DPI control. Ideal for SSC, IBPS, SBI, Sarathi DL, WBPSC & Agniveer."
   canonicalPath="/resize-image-to-20kb"
+  jsonLd={jsonLd}
 >
   <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mb-2">Resize Image to 20 KB Online</h1>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mb-2">Resize Image to 20 KB Online</h1>
     <p class="text-slate-600 mb-6 max-w-2xl">
-      Instantly compress any JPG, PNG, or WebP photo or signature between <strong>10 KB and 20 KB</strong> — no upload to any server.
+      Instantly compress any JPG, PNG, or WebP photo or signature between <strong>10 KB and 20 KB</strong> with real JPG DPI metadata and clean white-background enhancement.
     </p>
 
     <ImageTool id="kb20-tool" mode="signature" defaultLabel="Target: 10–20 KB JPG" defaultWidth={315} defaultHeight={158} defaultMinKB={10} defaultMaxKB={20} defaultFit="contain" examSlug="20kb" />
 
     <AdSlot slotName="Resize 20KB Bottom" format="horizontal" />
 
-    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 space-y-3 text-sm text-slate-700 leading-relaxed">
-      <h2 class="text-xl font-bold text-navy-900">Where Is a 20 KB Image Required?</h2>
-      <ul class="list-disc pl-5 space-y-1.5">
-        <li><strong>Driving Licence (Sarathi Parivahan):</strong> Both photo and signature under 20 KB.</li>
-        <li><strong>SSC / IBPS / SBI / TNPSC Signatures:</strong> Strictly 10 KB to 20 KB JPG.</li>
-      </ul>
-      <p class="pt-2 text-xs text-slate-500">
-        Need a larger photo instead? Try <a href={url('/resize-image-to-50kb')} class="text-accent-600 font-semibold hover:underline">Resize Image to 50 KB</a> or <a href={url('/compress-pdf-to-100kb')} class="text-accent-600 font-semibold hover:underline">Compress PDF to 100 KB</a>.
-      </p>
+    <div class="space-y-6 mt-8">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 text-sm text-slate-700 space-y-4 leading-relaxed">
+        <h2 class="text-xl font-bold text-navy-900">Indian Forms Requiring 20 KB Images</h2>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Sarathi Parivahan (Driving Licence):</strong> Both photo and signature strictly under 20 KB JPG.</li>
+          <li><strong>SSC / IBPS / SBI / TNPSC / WBPSC Signatures:</strong> Strictly 10 KB to 20 KB JPG (no ALL CAPS).</li>
+          <li><strong>Agniveer Army Photo:</strong> 5 KB to 20 KB JPG (signature 5–10 KB).</li>
+        </ul>
+        <h3 class="text-lg font-bold text-navy-900 pt-2">Troubleshooting Tip</h3>
+        <p>
+          If thin pen strokes fade out when cleaning the paper background, nudge the <strong>Paper Whiteness</strong> slider slightly to the left (around 155–165) until the strokes look dark and solid.
+        </p>
+        <div class="pt-2 border-t border-slate-100 text-xs text-slate-600 flex flex-wrap gap-3">
+          <span>Related tools:</span>
+          <a href={url('/resize-image-to-50kb')} class="text-accent-600 font-semibold hover:underline">Resize to 50 KB</a>
+          <a href={url('/resize-image-to-100kb')} class="text-accent-600 font-semibold hover:underline">Resize to 100 KB</a>
+          <a href={url('/compress-pdf-to-20kb')} class="text-accent-600 font-semibold hover:underline">20 KB PDF Tool</a>
+          <a href={url('/exams/driving-licence')} class="text-accent-600 font-semibold hover:underline">Sarathi DL Kit</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-navy-900 mb-4">Frequently Asked Questions</h2>
+        <div class="divide-y divide-slate-200">
+          {faqs.map((f) => (
+            <details class="py-3.5 group">
+              <summary class="font-semibold text-navy-900 text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>{f.q}</span>
+                <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+              </summary>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 </Layout>

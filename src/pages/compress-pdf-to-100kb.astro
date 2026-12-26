@@ -2,15 +2,42 @@
 import Layout from '../layouts/Layout.astro';
 import PdfTool from '../components/PdfTool.astro';
 import AdSlot from '../components/AdSlot.astro';
+import { url } from '../utils/url';
+
+const faqs = [
+  {
+    q: 'Which Indian exams require PDF certificates under 100 KB?',
+    a: 'BPSC (Bihar PSC CCE & TRE) is the most common portal enforcing a strict 100 KB PDF cap for Matriculation, Graduation, Caste, NCL, and Domicile certificates. Several state scholarship and local recruitment portals use the same limit.',
+  },
+  {
+    q: 'Why is my 1-page phone photo still above 100 KB as a PDF?',
+    a: 'Modern phone cameras capture 3–8 MB colour photos with fine paper grain. Switching Color Mode to Scan Grayscale removes colour noise and makes text sharper while fitting cleanly under 100 KB.',
+  },
+  {
+    q: 'Should I merge both front and back of Aadhaar into one 100 KB PDF?',
+    a: 'Yes — select both images at once in the tool above. If a two-page colour PDF goes slightly above 100 KB, choose Scan Grayscale so both sides fit cleanly onto one crisp PDF.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
 <Layout
-  title="Compress PDF Under 100 KB Online Free (Marksheets & Certificates)"
+  title="Compress PDF Under 100 KB Online Free (BPSC, Marksheets & Certificates)"
   description="Convert and compress marksheets, Aadhaar, Caste, Income & Domicile certificate photos into a crisp A4 PDF strictly under 100 KB — ideal for BPSC and strict Indian govt portals."
   canonicalPath="/compress-pdf-to-100kb"
+  jsonLd={jsonLd}
 >
   <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
-    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mb-2">Compress PDF Under 100 KB</h1>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mb-2">Compress PDF Under 100 KB</h1>
     <p class="text-slate-600 mb-6 max-w-2xl">
       Turn 1 or more document photos into a clean, readable A4 PDF strictly under <strong>100 KB</strong> — ideal for BPSC, scholarship, and strict govt portals.
     </p>
@@ -19,11 +46,41 @@ import AdSlot from '../components/AdSlot.astro';
 
     <AdSlot slotName="Compress PDF 100KB Bottom" format="horizontal" />
 
-    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 text-sm text-slate-700 space-y-2 leading-relaxed">
-      <h2 class="text-xl font-bold text-navy-900">Best Quality Tip for Under-100 KB PDFs</h2>
-      <p>
-        Switch <strong>Color Mode</strong> to <strong>Scan Grayscale</strong> — text becomes noticeably sharper while cutting file size in half compared to colour scans.
-      </p>
+    <div class="space-y-6 mt-8">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 text-sm text-slate-700 space-y-4 leading-relaxed">
+        <h2 class="text-xl font-bold text-navy-900">Common Documents Compressed Under 100 KB</h2>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>BPSC Certificates:</strong> Class 10 (Matric), Graduation, Caste/EWS/NCL, and Bihar Domicile PDFs.</li>
+          <li><strong>Scholarship &amp; KYC Forms:</strong> Income certificate, bonafide letter, and front/back Aadhaar copies.</li>
+          <li><strong>State Recruitment Portals:</strong> Single-page experience letters and age-proof scans.</li>
+        </ul>
+        <h3 class="text-lg font-bold text-navy-900 pt-2">Quality Tip</h3>
+        <p>
+          Photograph documents flat from directly above near a window (no flash glare). Then choose <strong>Scan Grayscale</strong> — printed text stays dark and legible while shrinking file size by roughly 40–60%.
+        </p>
+        <div class="pt-2 border-t border-slate-100 text-xs text-slate-600 flex flex-wrap gap-3">
+          <span>Quick links:</span>
+          <a href={url('/exams/bpsc')} class="text-accent-600 font-semibold hover:underline">BPSC Form Kit</a>
+          <a href={url('/compress-pdf-to-200kb')} class="text-accent-600 font-semibold hover:underline">Under 200 KB PDF</a>
+          <a href={url('/compress-pdf-to-300kb')} class="text-accent-600 font-semibold hover:underline">Under 300 KB PDF</a>
+          <a href={url('/resize-image-to-100kb')} class="text-accent-600 font-semibold hover:underline">100 KB JPG Tool</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-navy-900 mb-4">Frequently Asked Questions</h2>
+        <div class="divide-y divide-slate-200">
+          {faqs.map((f) => (
+            <details class="py-3.5 group">
+              <summary class="font-semibold text-navy-900 text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>{f.q}</span>
+                <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+              </summary>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 </Layout>

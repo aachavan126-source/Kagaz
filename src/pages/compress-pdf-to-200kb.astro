@@ -3,12 +3,38 @@ import Layout from '../layouts/Layout.astro';
 import PdfTool from '../components/PdfTool.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { url } from '../utils/url';
+
+const faqs = [
+  {
+    q: 'Which Indian portals commonly use a 200 KB PDF limit?',
+    a: '200 KB is the sweet-spot standard across many State PSCs (TNPSC, UPPSC, TGPSC, APPSC, RPSC, MPPSC, WBCS), university admission portals, and state scholarship portals for marksheets and certificates.',
+  },
+  {
+    q: 'Will a 200 KB PDF keep official stamps and signatures clear?',
+    a: 'Yes. For 1–2 pages, 200 KB keeps colour seals, QR codes, barcodes, and small printed numbers crisp and fully readable for document verification.',
+  },
+  {
+    q: 'Why do portals reject PDFs even when they are under 200 KB?',
+    a: 'The most common reasons are password protection, weird filenames containing spaces or brackets, or uploading a renamed .jpg file instead of a genuine PDF. This tool exports a clean, unencrypted standard A4 PDF.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
 <Layout
-  title="Compress PDF Under 200 KB Online Free (Certificates & IDs)"
-  description="Convert and compress marksheets, Aadhaar, Caste & Domicile certificate images into a clean A4 PDF strictly under 200 KB — 100% private in browser."
+  title="Compress PDF Under 200 KB Online Free (Certificates, Marksheets & IDs)"
+  description="Convert and compress marksheets, Aadhaar, Caste & Domicile certificate images into a clean A4 PDF strictly under 200 KB for TNPSC, UPPSC, APPSC, TGPSC, RPSC & scholarship forms."
   canonicalPath="/compress-pdf-to-200kb"
+  jsonLd={jsonLd}
 >
   <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
     <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mb-2">Compress PDF Under 200 KB</h1>
@@ -20,8 +46,37 @@ import { url } from '../utils/url';
 
     <AdSlot slotName="Compress PDF 200KB Bottom" format="horizontal" />
 
-    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 text-sm text-slate-700 leading-relaxed">
-      <p>Need a tighter limit? Open <a href={url('/compress-pdf-to-100kb')} class="text-accent-600 font-semibold hover:underline">Compress PDF Under 100 KB</a> or <a href={url('/compress-pdf-to-300kb')} class="text-accent-600 font-semibold hover:underline">Under 300 KB</a>.</p>
+    <div class="space-y-6 mt-8">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 text-sm text-slate-700 space-y-4 leading-relaxed">
+        <h2 class="text-xl font-bold text-navy-900">Best Practices for 200 KB Government Form PDFs</h2>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Original Colour vs Scan Grayscale:</strong> Keep <em>Original Colour</em> for 1-page certificates with official stamps or photos; switch to <em>Scan Grayscale</em> if combining 2–3 pages.</li>
+          <li><strong>Ensure text isn't tilted:</strong> Shoot documents flat and straight so verification officers can read roll numbers quickly.</li>
+          <li><strong>No password protection:</strong> Portals automatically reject locked/encrypted Aadhaar e-PDFs. Taking a clean screenshot or photo and rebuilding it here removes the password cleanly.</li>
+        </ul>
+        <div class="pt-2 border-t border-slate-100 text-xs text-slate-600 flex flex-wrap gap-3">
+          <span>Related tools:</span>
+          <a href={url('/compress-pdf-to-100kb')} class="text-accent-600 font-semibold hover:underline">Under 100 KB PDF</a>
+          <a href={url('/compress-pdf-to-300kb')} class="text-accent-600 font-semibold hover:underline">Under 300 KB PDF</a>
+          <a href={url('/exams/tnpsc')} class="text-accent-600 font-semibold hover:underline">TNPSC Kit</a>
+          <a href={url('/exams/uppsc')} class="text-accent-600 font-semibold hover:underline">UPPSC Kit</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-navy-900 mb-4">Frequently Asked Questions</h2>
+        <div class="divide-y divide-slate-200">
+          {faqs.map((f) => (
+            <details class="py-3.5 group">
+              <summary class="font-semibold text-navy-900 text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>{f.q}</span>
+                <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+              </summary>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 </Layout>

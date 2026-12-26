@@ -3,12 +3,38 @@ import Layout from '../layouts/Layout.astro';
 import ImageTool from '../components/ImageTool.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { url } from '../utils/url';
+
+const faqs = [
+  {
+    q: 'Which Indian portals accept 100 KB images?',
+    a: 'CTET (10–100 KB photo), WBPSC/WBCS (20–100 KB photo), OPSC (20–100 KB photo, sign & thumb), HPSC/HSSC (20–100 KB photo), RPSC/Rajasthan SSO (50–100 KB photo), and IBPS/SBI Handwritten Declarations (800×400 px, 50–100 KB) all use the 100 KB ceiling.',
+  },
+  {
+    q: 'Can I use this tool for a Rajasthan SSO 50–100 KB photo?',
+    a: 'Yes! Simply change Min KB from 20 to 50 and leave Max KB at 100. The tool guarantees your downloaded JPG lands squarely inside 50–100 KB.',
+  },
+  {
+    q: 'Should I choose Fill / Crop or Fit Full for a handwritten declaration?',
+    a: 'Choose Fit Full so none of the words at the left or right edge of your handwritten declaration get cropped off when resizing to 800 × 400 px.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
 <Layout
-  title="Resize Image to 100 KB Online Free (JPG Photo & Document)"
-  description="Compress any photograph, declaration, or document image strictly under 100 KB (20–100 KB) for IBPS, SBI, CTET, WBCS, OPSC, HPSC & govt portals. 100% private."
+  title="Resize Image to 100 KB Online Free (JPG Photo, Declaration & Scan)"
+  description="Compress any photograph, handwritten declaration, or scanned document strictly under 100 KB (20–100 KB or 50–100 KB) for IBPS, SBI, CTET, WBCS, OPSC, RPSC/SSO & HPSC."
   canonicalPath="/resize-image-to-100kb"
+  jsonLd={jsonLd}
 >
   <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
     <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mb-2">Resize Image to 100 KB Online</h1>
@@ -20,12 +46,37 @@ import { url } from '../utils/url';
 
     <AdSlot slotName="Resize 100KB Bottom" format="horizontal" />
 
-    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 text-sm text-slate-700 space-y-2 leading-relaxed">
-      <h2 class="text-xl font-bold text-navy-900">Portals Commonly Using 100 KB Limits</h2>
-      <p>CTET, WBCS, OPSC, HPSC, RPSC/SSO, and IBPS/SBI Handwritten Declarations (50–100 KB) all commonly accept crisp JPG images under 100 KB.</p>
-      <p class="text-xs text-slate-500 pt-1">
-        Need smaller? Try <a href={url('/resize-image-to-50kb')} class="text-accent-600 font-semibold hover:underline">50 KB</a> or <a href={url('/resize-image-to-20kb')} class="text-accent-600 font-semibold hover:underline">20 KB</a>.
-      </p>
+    <div class="space-y-6 mt-8">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 text-sm text-slate-700 space-y-4 leading-relaxed">
+        <h2 class="text-xl font-bold text-navy-900">Portals Commonly Using 100 KB Limits</h2>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Teaching &amp; State PSC Photos:</strong> CTET (10–100 KB), WBPSC/WBCS (20–100 KB), OPSC (20–100 KB), HPSC/HSSC (20–100 KB), and RPSC/Rajasthan SSO (50–100 KB).</li>
+          <li><strong>Banking Handwritten Declarations:</strong> IBPS PO/Clerk and SBI PO/Clerk strictly require 800 × 400 px JPG between 50 KB and 100 KB.</li>
+          <li><strong>Higher-Res Uploads:</strong> Good when a portal rejects low-KB photos for looking blurry or pixelated.</li>
+        </ul>
+        <div class="pt-2 border-t border-slate-100 text-xs text-slate-600 flex flex-wrap gap-3">
+          <span>Related tools:</span>
+          <a href={url('/resize-image-to-50kb')} class="text-accent-600 font-semibold hover:underline">Resize to 50 KB</a>
+          <a href={url('/resize-image-to-20kb')} class="text-accent-600 font-semibold hover:underline">Resize to 20 KB</a>
+          <a href={url('/compress-pdf-to-100kb')} class="text-accent-600 font-semibold hover:underline">100 KB PDF Tool</a>
+          <a href={url('/exams/rpsc')} class="text-accent-600 font-semibold hover:underline">RPSC / SSO Kit</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-navy-900 mb-4">Frequently Asked Questions</h2>
+        <div class="divide-y divide-slate-200">
+          {faqs.map((f) => (
+            <details class="py-3.5 group">
+              <summary class="font-semibold text-navy-900 text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>{f.q}</span>
+                <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+              </summary>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 </Layout>

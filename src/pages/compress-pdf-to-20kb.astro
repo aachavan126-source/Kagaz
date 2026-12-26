@@ -3,12 +3,38 @@ import Layout from '../layouts/Layout.astro';
 import PdfTool from '../components/PdfTool.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { url } from '../utils/url';
+
+const faqs = [
+  {
+    q: 'Can I compress a multi-page marksheet PDF under 20 KB?',
+    a: 'No — multi-page scans become unreadable below 20 KB. Only compress a single, tightly cropped page (such as a small declaration, receipt, or simple document) under 20 KB.',
+  },
+  {
+    q: 'How do I keep text readable in a 20 KB PDF?',
+    a: 'Take the photo in bright natural light with no shadows, crop out the table/background around the paper, and switch Color Mode to Scan Grayscale before generating the PDF.',
+  },
+  {
+    q: 'What if a portal actually wants a 20 KB JPG instead of a PDF?',
+    a: 'Double-check the upload box text. Most Indian portals asking for 20 KB (like SSC signatures or Sarathi Parivahan) require JPG format — use our Resize Image to 20 KB JPG tool for that.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
 <Layout
   title="Resize Image to 20 KB PDF Online Free (Compress PDF Under 20 KB)"
-  description="Convert and compress a single document image or certificate photo into a clean PDF strictly under 20 KB — fast, free, and private."
+  description="Convert and compress a single document image or certificate photo into a clean A4 PDF strictly under 20 KB. Includes grayscale text-sharpness mode and troubleshooting tips."
   canonicalPath="/compress-pdf-to-20kb"
+  jsonLd={jsonLd}
 >
   <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
     <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mb-2">Resize Image to 20 KB PDF</h1>
@@ -20,15 +46,38 @@ import { url } from '../utils/url';
 
     <AdSlot slotName="Compress PDF 20KB Bottom" format="horizontal" />
 
-    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-8 text-sm text-slate-700 space-y-3 leading-relaxed">
-      <h2 class="text-xl font-bold text-navy-900">Best Tips for Hitting Under 20 KB PDF</h2>
-      <ul class="list-disc pl-5 space-y-1.5">
-        <li>Upload <strong>1 page only</strong> — multi-page PDFs cannot stay legible under 20 KB.</li>
-        <li>Switch <strong>Color Mode</strong> to <strong>Scan Grayscale</strong> to shrink file size sharply while keeping text readable.</li>
-      </ul>
-      <p class="text-xs text-slate-500 pt-1">
-        Need a JPG instead of PDF? Open <a href={url('/resize-image-to-20kb')} class="text-accent-600 font-semibold hover:underline">Resize Image to 20 KB JPG</a> · Or try <a href={url('/compress-pdf-to-100kb')} class="text-accent-600 font-semibold hover:underline">Under 100 KB PDF</a>.
-      </p>
+    <div class="space-y-6 mt-8">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 text-sm text-slate-700 space-y-4 leading-relaxed">
+        <h2 class="text-xl font-bold text-navy-900">How to Hit Under 20 KB Without Losing Readability</h2>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>Crop tightly first:</strong> Trim away any desk, wall, or dark border around the document before uploading.</li>
+          <li><strong>Use 1 page only:</strong> Split multi-page documents and compress each page separately.</li>
+          <li><strong>Turn on Scan Grayscale:</strong> Grayscale cuts colour data dramatically while boosting black-ink text contrast.</li>
+          <li><strong>Check the preview before uploading:</strong> Zoom in on dates, roll numbers, and seals to confirm they remain readable.</li>
+        </ol>
+        <div class="pt-2 border-t border-slate-100 text-xs text-slate-600 flex flex-wrap gap-3">
+          <span>Related tools:</span>
+          <a href={url('/resize-image-to-20kb')} class="text-accent-600 font-semibold hover:underline">20 KB JPG Tool</a>
+          <a href={url('/compress-pdf-to-100kb')} class="text-accent-600 font-semibold hover:underline">Under 100 KB PDF</a>
+          <a href={url('/compress-pdf-to-200kb')} class="text-accent-600 font-semibold hover:underline">Under 200 KB PDF</a>
+          <a href={url('/exams/driving-licence')} class="text-accent-600 font-semibold hover:underline">Sarathi DL (20 KB JPG)</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-navy-900 mb-4">Frequently Asked Questions</h2>
+        <div class="divide-y divide-slate-200">
+          {faqs.map((f) => (
+            <details class="py-3.5 group">
+              <summary class="font-semibold text-navy-900 text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>{f.q}</span>
+                <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+              </summary>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 </Layout>
