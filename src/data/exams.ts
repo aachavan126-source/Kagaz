@@ -1830,6 +1830,71 @@ export const EXAMS: ExamPreset[] = [
       },
     ],
   },
+  {
+    slug: 'nsp-scholarship',
+    name: 'National Scholarship Portal (NSP) Document & Photo Size',
+    shortName: 'NSP Scholarship',
+    category: 'Govt ID',
+    conductingBody: 'National Scholarship Portal (scholarships.gov.in)',
+    summary:
+      'Resize your passport photo and compress Income, Caste, Domicile, Bonafide, Marksheet & Bank Passbook PDFs cleanly under 200 KB for the National Scholarship Portal (NSP).',
+    popular: true,
+    photo: {
+      label: 'Student Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm (200 DPI)',
+      minKB: 10,
+      maxKB: 100,
+      format: 'JPG',
+      notes: 'Clear recent colour passport photo against a plain white/light background for OTR/institute verification.',
+    },
+    signature: {
+      label: 'Student Signature (Optional)',
+      widthPx: 315,
+      heightPx: 140,
+      cmSize: 'Horizontal signature',
+      minKB: 10,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Clean black or blue ink signature on plain white paper for bonafide/self-declaration forms when requested.',
+    },
+    pdfNote: 'NSP commonly limits uploaded documents (Domicile, Income, Caste, Fee Receipt, Bonafide Certificate, Previous Year Marksheet, Bank Passbook) to PDF/JPG strictly under 200 KB each.',
+    ageDefaults: {
+      minAge: 10,
+      maxAge: 35,
+      cutoffNote: 'Eligibility varies by scheme (Pre-Matric, Post-Matric, Merit-cum-Means, or Central Sector). Check your exact scheme guidelines on scholarships.gov.in.',
+    },
+    mistakes: [
+      'Uploading scanned Income, Caste, or Bonafide PDFs above NSP’s strict 200 KB limit causing instant upload error.',
+      'Submitting password-protected e-Aadhaar or blurry bank passbook photos where IFSC/Account Number is unreadable.',
+      'Uploading a rotated or dark phone photo of the institute Bonafide certificate that gets marked defective by the nodal officer.',
+    ],
+    dos: [
+      'Compress each certificate (Income, Caste, Domicile, Bonafide, Marksheet, Passbook) cleanly under 200 KB using our PDF Compressor.',
+      'Use Scan Grayscale mode for black-and-white printed receipts so text stays crisp under 100–200 KB.',
+      'Verify that Account Number, IFSC code, and certificate issuing date/number are clearly readable before uploading.',
+    ],
+    donts: [
+      'Do not upload expired Income or NCL certificates from a previous financial year.',
+      'Do not merge unrelated certificates into one PDF unless the portal asks for a single combined file.',
+      'Do not submit screenshots with heavy shadows, glare, or cropped borders.',
+    ],
+    faqs: [
+      {
+        q: 'What is the maximum document PDF size on the National Scholarship Portal (NSP)?',
+        a: 'Most schemes on scholarships.gov.in cap uploaded supporting documents (Income, Caste, Domicile, Bonafide, Marksheet, and Fee Receipt) at 200 KB in PDF or JPG format.',
+      },
+      {
+        q: 'What is the recommended student photo size for NSP?',
+        a: 'A clean colour passport-size JPG photo of 3.5 × 4.5 cm (276 × 354 px at 200 DPI) between 10 KB and 100 KB on a plain white/light background works reliably.',
+      },
+      {
+        q: 'Why does an NSP nodal officer mark uploaded documents as defective?',
+        a: 'The most common reasons are blurry scans after over-compression, unreadable certificate/issue numbers, expired income certificates, or mismatched bank passbook details. Always inspect your final PDF before submitting.',
+      },
+    ],
+  },
 ];
 
 export function getExamBySlug(slug: string): ExamPreset | undefined {

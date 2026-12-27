@@ -25,7 +25,7 @@ Before starting Day 1 of new pages, thicken these existing `exams.ts` presets (f
 
 ## Batch 1 — High-Demand Govt IDs, Scholarships & Central Portals (Days 1–15)
 - [x] **Day 1:** `/exams/voter-id` — Voter ID (NVSP / Voters' Service Portal) Photo Resizer
-- [ ] **Day 2:** `/exams/nsp-scholarship` — National Scholarship Portal (NSP) Document & Photo Size
+- [x] **Day 2:** `/exams/nsp-scholarship` — National Scholarship Portal (NSP) Document & Photo Size
 - [ ] **Day 3:** `/exams/epfo-kyc` — EPFO / UAN Portal Photo & Document PDF Compressor
 - [ ] **Day 4:** `/exams/ssc-gd` — SSC GD Constable Photo & Signature Resizer
 - [ ] **Day 5:** `/exams/ssc-mts` — SSC MTS & Havaldar Photo & Signature Resizer
