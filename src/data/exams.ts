@@ -975,20 +975,31 @@ export const EXAMS: ExamPreset[] = [
       cutoffNote: 'SBI PO is typically 21–30 years; SBI Clerk is 20–28 years (relaxation for OBC/SC/ST/PwBD).',
     },
     mistakes: [
-      'Uploading signature in capital letters.',
-      'Wrong dimensions on the 800×400 px handwritten declaration.',
-      'Swapping Left Thumb and Signature files.',
+      'Uploading a signature written in ALL CAPS (capital letters).',
+      'Wrong dimensions on the 800×400 px handwritten declaration causing blurred preview.',
+      'Swapping the Left Thumb Impression and Signature files during upload.',
     ],
     dos: [
-      'Check each file size carefully: Photo 20–50 KB, Sign 10–20 KB, Thumb 20–50 KB, Declaration 50–100 KB.',
+      'Verify each file size before uploading: Photo 20–50 KB, Sign 10–20 KB, Thumb 20–50 KB, Declaration 50–100 KB.',
+      'Write the handwritten declaration in black ink in your normal running handwriting on plain white paper.',
+      'Use Fit Full mode with Auto-Trim for the signature and thumb impression so they stay crisp.',
     ],
     donts: [
       'Do not use blue ink for the SBI handwritten declaration (black ink is specified).',
+      'Do not upload a smudged or faint thumb impression or ruled notebook photo.',
     ],
     faqs: [
       {
         q: 'What is the SBI handwritten declaration size?',
-        a: '800 × 400 px in JPG format, strictly between 50 KB and 100 KB.',
+        a: '800 × 400 px in JPG format, strictly between 50 KB and 100 KB, written in black ink on white paper in English.',
+      },
+      {
+        q: 'What is the SBI PO / Clerk photo and signature size?',
+        a: 'Passport photo: 200 × 230 px (20–50 KB, JPG). Signature: 140 × 60 px (10–20 KB, JPG).',
+      },
+      {
+        q: 'What is the SBI left thumb impression dimension?',
+        a: '240 × 240 px (3 × 3 cm at 200 DPI) in JPG format strictly between 20 KB and 50 KB.',
       },
     ],
   },
@@ -1093,19 +1104,31 @@ export const EXAMS: ExamPreset[] = [
       cutoffNote: 'General male limit is typically 21–40 years (additional relaxation for Rajasthan reserved/female categories).',
     },
     mistakes: [
-      'Uploading a photo smaller than 50 KB (SSO portals reject files below 50 KB).',
-      'Signature smaller than 20 KB.',
+      'Uploading a photo smaller than 50 KB — Rajasthan SSO portals strictly reject files below 50 KB.',
+      'Uploading a signature smaller than 20 KB or over 50 KB.',
+      'Using an outdated photo with dark studio shadows behind the head.',
     ],
     dos: [
-      'Use our tool to hit 50–100 KB for photos and 20–50 KB for signatures.',
+      'Keep your passport photo strictly between 50 KB and 100 KB JPG (3.5 × 4.5 cm).',
+      'Keep your signature crisp between 20 KB and 50 KB JPG using our white-background cleaner.',
+      'Verify your Rajasthan SSO OTR profile preview before paying the application fee.',
     ],
     donts: [
-      'Do not wear sunglasses or tinted lenses.',
+      'Do not wear sunglasses, caps, or tinted lenses.',
+      'Do not upload PNG files renamed to .jpg on the SSO recruitment portal.',
     ],
     faqs: [
       {
         q: 'Why does Rajasthan SSO reject my 30 KB photo?',
-        a: 'RPSC/SSO forms typically enforce a minimum of 50 KB for photos and 20 KB for signatures.',
+        a: 'RPSC/SSO forms typically enforce a minimum of 50 KB for photos (50–100 KB) and 20 KB for signatures (20–50 KB).',
+      },
+      {
+        q: 'What is the RPSC signature size limit?',
+        a: 'Your signature must be in JPG format strictly between 20 KB and 50 KB on plain white paper.',
+      },
+      {
+        q: 'Can I use this same preset for RSMSSB / Rajasthan Police forms?',
+        a: 'Yes — most recruitment forms submitted through the Rajasthan SSO portal share the same 50–100 KB photo and 20–50 KB signature rules.',
       },
     ],
   },
@@ -1146,19 +1169,31 @@ export const EXAMS: ExamPreset[] = [
       cutoffNote: 'General category upper limit is typically 40 years (33 for uniformed posts; relaxations for MP reserved categories).',
     },
     mistakes: [
-      'Low-light or blurred signatures with dark paper shadows.',
-      'Missing Name & Date on the photo when requested by the cycle.',
+      'Low-light or blurred signatures with dark grey paper shadows.',
+      'Missing Name & Date on the photo when requested by the exam cycle.',
+      'Uploading a file below 25 KB or above 200 KB on the MP Online portal.',
     ],
     dos: [
-      'Use clean white background and even front lighting.',
+      'Use a clean white background and even front lighting with both ears visible.',
+      'Add your full Name & Date of Photo on the white bottom strip without covering your chin.',
+      'Keep your signature sharp and dark on plain unruled white paper (10–100 KB JPG).',
     ],
     donts: [
-      'Do not submit PNG or WebP files.',
+      'Do not submit PNG or WebP files into JPG upload slots.',
+      'Do not use heavily filtered selfies or cropped group photos.',
     ],
     faqs: [
       {
         q: 'What is the MPPSC photo size requirement?',
-        a: 'MPPSC typically accepts JPG photographs between 25 KB and 200 KB and signatures between 10 KB and 100 KB.',
+        a: 'MPPSC typically accepts JPG photographs between 25 KB and 200 KB (3.5 × 4.5 cm) and signatures between 10 KB and 100 KB.',
+      },
+      {
+        q: 'Is Name and Date required on the MPPSC photograph?',
+        a: 'Yes — MPPSC commonly expects your full Name and the Date the photograph was taken on a clean white strip at the bottom.',
+      },
+      {
+        q: 'What PDF size limit applies to MPPSC domicile or category certificates?',
+        a: 'Supporting certificates are generally uploaded as clear, unencrypted PDFs under 200 KB–300 KB.',
       },
     ],
   },
@@ -1198,19 +1233,31 @@ export const EXAMS: ExamPreset[] = [
       cutoffNote: 'General Merit upper limit is typically 35 years (38 for 2A/2B/3A/3B, 40 for SC/ST/Cat-1).',
     },
     mistakes: [
-      'Uploading scanned certificates over the PDF size limit.',
-      'Blurred or oversized photo files.',
+      'Uploading scanned certificates over the portal PDF size limit.',
+      'Submitting blurry or oversized (> 50 KB) photo and signature files.',
+      'Using a coloured or patterned wall background instead of plain white.',
     ],
     dos: [
-      'Keep photo and signature crisp under 50 KB in JPG format.',
+      'Keep both photo and signature crisp under 50 KB in genuine JPG format.',
+      'Use Auto-Trim and Clean White Background on your signature for clear black-on-white strokes.',
+      'Compress Kannada medium, rural, and caste certificates under 200–500 KB PDF.',
     ],
     donts: [
-      'Do not use heavily filtered mobile photos.',
+      'Do not use heavily filtered mobile photos or sunglasses.',
+      'Do not leave wide blank margins around your signature.',
     ],
     faqs: [
       {
         q: 'What is the KPSC photo size limit?',
-        a: 'Standard KPSC forms accept JPG photos under 50 KB (3.5 × 4.5 cm).',
+        a: 'Standard KPSC forms (KAS, FDA, SDA) accept JPG photos of 3.5 × 4.5 cm strictly under 50 KB (10–50 KB).',
+      },
+      {
+        q: 'What is the KPSC signature size limit?',
+        a: 'Your signature must be in JPG format under 50 KB (5–50 KB), signed cleanly in black ink on plain white paper.',
+      },
+      {
+        q: 'What PDF size should KPSC supporting certificates be?',
+        a: 'Rural, Kannada medium, and category certificates are generally kept under 200 KB–500 KB in clear PDF format.',
       },
     ],
   },
@@ -1251,18 +1298,30 @@ export const EXAMS: ExamPreset[] = [
     },
     mistakes: [
       'Signature aspect ratio too tall/square — GOAPS specifically requires a wide horizontal strip.',
-      'Face occupying less than 60% of the photo height.',
+      'Face occupying less than 60% of the photo height (too zoomed out).',
+      'Strong shadows on the face or wall causing GOAPS automated photo scrutiny to flag defects.',
     ],
     dos: [
-      'Use a clean white background and keep your signature wide and crisp.',
+      'Use a clean white background and zoom slightly so your face fills 60–70% of the frame.',
+      'Crop your signature into a wide horizontal box (such as 560 × 160 px) using black or dark blue ink.',
+      'Keep category/PwD certificates clear and unencrypted between 10 KB and 300 KB PDF.',
     ],
     donts: [
       'Do not wear sunglasses, caps, or headphones in the photograph.',
+      'Do not sign vertically or inside a square box for GOAPS.',
     ],
     faqs: [
       {
         q: 'What is the GATE signature aspect ratio?',
-        a: 'GOAPS generally requires a wide horizontal signature (such as 560 × 160 px) in JPG format between 3 KB and 300 KB.',
+        a: 'GOAPS requires a wide horizontal signature (1:2.75 to 1:3.75 ratio, e.g., 560 × 160 px) in JPG format between 3 KB and 300 KB.',
+      },
+      {
+        q: 'What are the GATE passport photo dimensions?',
+        a: 'A 3:4 portrait JPG (such as 480 × 640 px) between 5 KB and 600 KB on a plain white background with 60–70% face coverage.',
+      },
+      {
+        q: 'Why does GATE mark my photo or signature as "Defective"?',
+        a: 'The top reasons are dark/patterned backgrounds, shadows behind the head, tinted glasses, small face framing, or a signature that does not fill the wide horizontal box cleanly.',
       },
     ],
   },
@@ -1302,19 +1361,31 @@ export const EXAMS: ExamPreset[] = [
       cutoffNote: 'There is no age limit for appearing in CUET UG; check individual university rules.',
     },
     mistakes: [
-      'Signature exceeding the 30 KB NTA limit.',
-      'Uploading a PNG screenshot instead of JPG.',
+      'Signature exceeding the strict 30 KB NTA limit.',
+      'Uploading a PNG screenshot instead of genuine JPG/JPEG.',
+      'Wearing tinted glasses, masks, or caps that hide facial features.',
     ],
     dos: [
-      'Keep your face centered with plain white background.',
+      'Keep your face centered against a plain white background with 80% face coverage.',
+      'Use Auto-Trim and Clean White Background so your signature stays sharp inside 4–30 KB.',
+      'Keep category/PwBD certificates ready as readable PDFs between 50 KB and 300 KB.',
     ],
     donts: [
-      'Do not use dark shadows or heavy mobile filters.',
+      'Do not use dark shadows or heavy mobile beauty filters.',
+      'Do not submit a signature smaller than 4 KB or written in faint pencil.',
     ],
     faqs: [
       {
         q: 'What is the CUET UG photo and signature size?',
-        a: 'Photo: 10 KB–200 KB (JPG). Signature: 4 KB–30 KB (JPG).',
+        a: 'Photo: 10 KB–200 KB (3.5 × 4.5 cm, JPG). Signature: 4 KB–30 KB (JPG).',
+      },
+      {
+        q: 'What is the PDF size limit for CUET UG category certificates?',
+        a: 'Category and PwBD certificates must typically be uploaded in unencrypted PDF format between 50 KB and 300 KB.',
+      },
+      {
+        q: 'Is Name and Date required on the CUET UG photo?',
+        a: 'Check the latest NTA CUET UG information bulletin — most cycles ask for a plain white-background photo with 80% face coverage, and you can toggle the Name & Date bar if required.',
       },
     ],
   },
@@ -1431,17 +1502,30 @@ export const EXAMS: ExamPreset[] = [
     },
     mistakes: [
       'Uploading files smaller than 20 KB when OPSC enforces a 20 KB minimum.',
+      'Submitting a smudged or faint left thumb impression that fails scrutiny.',
+      'Uploading a PNG screenshot instead of genuine JPG/JPEG format.',
     ],
     dos: [
-      'Keep photo, signature, and thumb impression cleanly between 20 KB and 100 KB.',
+      'Keep photo, signature, and left thumb impression cleanly between 20 KB and 100 KB JPG.',
+      'Sign on plain unruled white paper with a dark black/blue ballpoint pen.',
+      'Compress supporting certificates cleanly under 200 KB–500 KB PDF.',
     ],
     donts: [
-      'Do not upload dark or smudged thumb impressions.',
+      'Do not upload dark, tilted, or smudged thumb impressions.',
+      'Do not leave large blank margins around your signature.',
     ],
     faqs: [
       {
         q: 'What is the OPSC photo and signature KB range?',
         a: 'OPSC typically accepts JPG files between 20 KB and 100 KB for photo, signature, and left thumb impression.',
+      },
+      {
+        q: 'What is the OPSC left thumb impression size?',
+        a: 'Use a clean 240 × 240 px square JPG impression between 20 KB and 100 KB with crisp visible ridges.',
+      },
+      {
+        q: 'Why does OPSC reject my 12 KB signature?',
+        a: 'OPSC enforces a minimum 20 KB file size on many posts. Set Min KB to 20 in our tool above to keep it safely within 20–100 KB.',
       },
     ],
   },
@@ -1481,18 +1565,31 @@ export const EXAMS: ExamPreset[] = [
       cutoffNote: 'General upper limit in Telangana notifications is often up to 44–46 years depending on the post.',
     },
     mistakes: [
-      'Uploading a photo over 50 KB or signature over 30 KB.',
+      'Uploading a photo over 50 KB or signature over 30 KB on the TGPSC OTR portal.',
+      'Uploading screenshots or cropped ID card scans instead of a proper passport photo.',
+      'Submitting a dim or blurry phone photo of the signature.',
     ],
     dos: [
-      'Keep photo 10–50 KB and signature 10–30 KB in JPG format.',
+      'Keep photo 10–50 KB (3.5 × 4.5 cm) and signature 10–30 KB strictly in JPG format.',
+      'Use Auto-Trim and Clean White Background for crisp signature contrast.',
+      'Keep educational, study, and caste PDFs clear and unencrypted under 200–300 KB.',
     ],
     donts: [
-      'Do not upload screenshots or cropped ID card scans as your photo.',
+      'Do not upload screenshots, selfies, or cropped ID card scans as your photo.',
+      'Do not sign on ruled notebook paper or with faint gel ink.',
     ],
     faqs: [
       {
         q: 'What is the TGPSC / TSPSC photo size limit?',
-        a: 'Photo: 10–50 KB (3.5×4.5 cm, JPG). Signature: 10–30 KB (JPG).',
+        a: 'Photo: 10–50 KB (3.5 × 4.5 cm, JPG). Signature: 10–30 KB (JPG).',
+      },
+      {
+        q: 'Can I use this preset for TGPSC Group 1, 2, 3, and 4?',
+        a: 'Yes — TGPSC/TSPSC uses the same OTR photo (10–50 KB) and signature (10–30 KB) format across Group 1, 2, 3, and 4 recruitments.',
+      },
+      {
+        q: 'What PDF size limit applies to Telangana PSC certificates?',
+        a: 'Study, educational, and caste certificates are typically uploaded as clear, readable PDFs under 200 KB–300 KB.',
       },
     ],
   },
@@ -1532,18 +1629,31 @@ export const EXAMS: ExamPreset[] = [
       cutoffNote: 'General upper limit is typically 42 years (relaxations apply for BC/SC/ST/EWS/PwD).',
     },
     mistakes: [
-      'Oversized photo/signature files failing OTPR validation.',
+      'Oversized photo (> 50 KB) or signature (> 30 KB) failing OTPR validation.',
+      'Uploading a dark background or tilted selfie instead of a plain white-background photo.',
+      'Leaving excess empty paper around the signature so it looks tiny.',
     ],
     dos: [
-      'Use JPG format under 50 KB for photo and under 30 KB for signature.',
+      'Use genuine JPG format under 50 KB for photo and under 30 KB for signature.',
+      'Use Auto-Trim on your signature so black ink fills the 3.5 × 1.5 cm box cleanly.',
+      'Compress certificates uploaded to APPSC OTPR cleanly under 200–300 KB PDF.',
     ],
     donts: [
       'Do not leave large blank white borders around the signature.',
+      'Do not upload PNG or WebP files renamed to .jpg.',
     ],
     faqs: [
       {
         q: 'What is the APPSC OTPR photo and signature limit?',
-        a: 'Standard APPSC OTPR accepts JPG photos up to 50 KB and signatures up to 30 KB.',
+        a: 'Standard APPSC OTPR accepts JPG photos up to 50 KB (10–50 KB) and signatures up to 30 KB (5–30 KB).',
+      },
+      {
+        q: 'Does this preset work for APPSC Group 1, Group 2 & Village Secretariat?',
+        a: 'Yes — all applications linked through APPSC OTPR share the same photo and signature upload dimensions.',
+      },
+      {
+        q: 'Why does APPSC reject my signature even below 30 KB?',
+        a: 'Usually due to grey shadows on paper, wrong file format (PNG instead of JPG), or cropping too far out. Use Clean White Background and Auto-Trim above.',
       },
     ],
   },
@@ -1583,18 +1693,31 @@ export const EXAMS: ExamPreset[] = [
       cutoffNote: 'General male upper limit is typically 35 years (relaxation for female & Gujarat reserved categories).',
     },
     mistakes: [
-      'Uploading a 20–50 KB photo — OJAS rejects anything above 15 KB instantly!',
+      'Uploading a 20–50 KB photo — Gujarat OJAS strictly rejects anything above 15 KB instantly.',
+      'Uploading a blurry signature because too much blank white paper was left around it.',
+      'Submitting PNG/WebP images instead of genuine JPG format on OJAS.',
     ],
     dos: [
-      'Use this preset to hit 5–15 KB cleanly while keeping the face sharp.',
+      'Keep both photo and signature strictly between 5 KB and 15 KB JPG using this preset.',
+      'Use Auto-Trim and Clean White Background so signature strokes remain sharp below 15 KB.',
+      'Preview the downloaded 5 × 3.6 cm photo before submitting your GPSC or OJAS form.',
     ],
     donts: [
-      'Do not use PNG files on OJAS.',
+      'Do not upload PNG files or screenshots on OJAS.',
+      'Do not wear sunglasses, caps, or heavy filters in your OJAS photograph.',
     ],
     faqs: [
       {
         q: 'Why does OJAS / GPSC reject my 30 KB photo?',
-        a: 'OJAS strictly requires both photograph and signature in JPG format below 15 KB.',
+        a: 'Gujarat OJAS strictly enforces one of the smallest caps in India: both photograph and signature must be in JPG format strictly under 15 KB.',
+      },
+      {
+        q: 'What are the exact OJAS photo and signature dimensions?',
+        a: 'Photo: 5 cm high × 3.6 cm wide (5–15 KB JPG). Signature: 2.5 cm high × 7.5 cm wide (4–15 KB JPG).',
+      },
+      {
+        q: 'Can I use this preset for Gujarat Police, Talati, and Clerk OJAS forms?',
+        a: 'Yes — nearly all Gujarat government recruitments hosted on OJAS use this exact under-15 KB photo and signature rule.',
       },
     ],
   },
@@ -1634,18 +1757,31 @@ export const EXAMS: ExamPreset[] = [
       cutoffNote: 'General limit for HCS/most Haryana govt exams is typically 18–42 years (relaxations for reserved categories).',
     },
     mistakes: [
-      'Uploading dark mobile scans of certificates above the portal KB cap.',
+      'Uploading dark mobile scans of certificates above the portal PDF KB cap.',
+      'Submitting a photo smaller than 20 KB or larger than 100 KB.',
+      'Uploading a faint or crooked signature with heavy shadows.',
     ],
     dos: [
-      'Use bright daylight and a clean white wall background for the photo.',
+      'Use bright daylight and a clean white wall background for the passport photo (20–100 KB JPG).',
+      'Clean and crop your signature neatly between 10 KB and 50 KB JPG.',
+      'Compress PPP (Parivar Pehchan Patra), marksheets, and caste PDFs under 200–300 KB.',
     ],
     donts: [
-      'Do not wear dark glasses or caps.',
+      'Do not wear dark glasses, caps, or heavy filters.',
+      'Do not upload password-protected PDF documents.',
     ],
     faqs: [
       {
-        q: 'What is the HPSC/HSSC photo size limit?',
-        a: 'Typically 20 KB–100 KB (3.5×4.5 cm, JPG) for photo and 10 KB–50 KB for signature.',
+        q: 'What is the HPSC / HSSC photo and signature size limit?',
+        a: 'Typically 20 KB–100 KB (3.5 × 4.5 cm, JPG) for the photograph and 10 KB–50 KB (JPG) for the signature.',
+      },
+      {
+        q: 'Does this preset work for Haryana CET and HCS forms?',
+        a: 'Yes — both HPSC (HCS) and HSSC (CET/Group C & D) follow standard JPG portrait photo and horizontal signature formatting.',
+      },
+      {
+        q: 'What PDF limit should I use for Parivar Pehchan Patra and certificates?',
+        a: 'Keep supporting documents as crisp, unencrypted A4 PDFs under 200 KB–300 KB for instant upload.',
       },
     ],
   },
@@ -1750,18 +1886,30 @@ export const EXAMS: ExamPreset[] = [
     },
     mistakes: [
       'Signature exceeding the strict 30 KB NTA limit.',
-      'Uploading PNG screenshots instead of JPG.',
+      'Uploading PNG screenshots instead of genuine JPG/JPEG.',
+      'Low-light photo or tilted face where both ears are not visible.',
     ],
     dos: [
-      'Keep your face centered against a plain white background.',
+      'Keep your face centered against a plain white background with 80% face coverage (10–200 KB JPG).',
+      'Use Auto-Trim and Clean White Background to keep your signature crisp inside 4–30 KB JPG.',
+      'Keep category, PwD, and JRF certificates clear and unencrypted between 50 KB and 300 KB PDF.',
     ],
     donts: [
-      'Do not use old blurry photos or tinted glasses.',
+      'Do not use old blurry photos, masks, or tinted glasses.',
+      'Do not sign in capital letters or on ruled notebook paper.',
     ],
     faqs: [
       {
         q: 'What is the UGC NET photo and signature size?',
-        a: 'Photo: 10 KB–200 KB (JPG). Signature: 4 KB–30 KB (JPG).',
+        a: 'Photo: 10 KB–200 KB (3.5 × 4.5 cm, JPG). Signature: 4 KB–30 KB (JPG).',
+      },
+      {
+        q: 'What PDF size does NTA UGC NET allow for category certificates?',
+        a: 'Category, EWS, and PwD certificates are generally uploaded as readable, unencrypted PDFs between 50 KB and 300 KB.',
+      },
+      {
+        q: 'Should I put a black-and-white or colour photo for UGC NET?',
+        a: 'NTA allows recent colour or black-and-white photos, though a clear colour passport photo on a plain white background is strongly recommended.',
       },
     ],
   },
