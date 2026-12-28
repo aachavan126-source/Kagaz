@@ -1895,6 +1895,71 @@ export const EXAMS: ExamPreset[] = [
       },
     ],
   },
+  {
+    slug: 'epfo-kyc',
+    name: 'EPFO / UAN Portal Photo, Passbook & Cheque Size Resizer',
+    shortName: 'EPFO / UAN KYC',
+    category: 'Govt ID',
+    conductingBody: 'Employees’ Provident Fund Organisation (unifiedportal-mem.epfindia.gov.in)',
+    summary:
+      'Resize your EPFO UAN member photo (under 100 KB) and bank passbook / cancelled cheque scan (100 KB–500 KB JPG) for smooth PF withdrawal and KYC approval.',
+    popular: true,
+    photo: {
+      label: 'EPFO Member Profile Photo',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm (200 DPI)',
+      minKB: 10,
+      maxKB: 100,
+      format: 'JPG',
+      notes: 'Clean front-facing passport photo (JPEG/JPG) showing at least 80% face coverage against a plain light background for your UAN profile.',
+    },
+    signature: {
+      label: 'Bank Passbook / Cancelled Cheque (JPG)',
+      widthPx: 900,
+      heightPx: 500,
+      cmSize: 'Landscape clear scan',
+      minKB: 100,
+      maxKB: 500,
+      format: 'JPG',
+      notes: 'EPFO online PF claims (Form 19, 10C, 31) require a legible JPG/JPEG image of your Bank Passbook front page or Cancelled Cheque strictly between 100 KB and 500 KB.',
+    },
+    pdfNote: 'Form 15G (TDS exemption for PF withdrawal above ₹50,000 before 5 years) and Joint Declaration supporting proofs must be clean, unencrypted PDFs under 1 MB (300–500 KB uploads fastest).',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 58,
+      cutoffNote: 'EPS pension withdrawal/retirement rules depend on service years and age (58 years normal retirement).',
+    },
+    mistakes: [
+      'Uploading a Bank Passbook or Cancelled Cheque smaller than 100 KB or larger than 500 KB — the EPFO claim portal rejects it instantly.',
+      'Submitting a Cancelled Cheque without the member’s printed name (for unnamed cheques, EPFO requires a stamped bank passbook page instead).',
+      'Uploading a PNG screenshot or blurry angled photo where IFSC code and Account Number cannot be read by the field officer.',
+    ],
+    dos: [
+      'Resize your Bank Passbook front page or Cancelled Cheque to 100 KB–500 KB JPG with Fit Full mode so no edges are cropped.',
+      'Confirm Account Number, IFSC code, Bank Branch, and your exact printed name are sharp and clearly legible.',
+      'Keep your UAN profile photograph crisp in JPG format (3.5 × 4.5 cm, under 100 KB) on a plain light background.',
+    ],
+    donts: [
+      'Do not upload a PDF into the Passbook/Cheque box — EPFO strictly requires JPG/JPEG for claim bank proof.',
+      'Do not overwrite or edit your bank details digitally; altered images cause claim rejection.',
+      'Do not use an outdated passbook showing an old IFSC code after bank mergers.',
+    ],
+    faqs: [
+      {
+        q: 'What is the cancelled cheque or bank passbook size limit on EPFO?',
+        a: 'The EPFO Unified Member Portal strictly accepts JPG/JPEG images between 100 KB and 500 KB showing your printed name, account number, and IFSC code.',
+      },
+      {
+        q: 'Why does EPFO reject my PF withdrawal claim for bank proof?',
+        a: 'Common reasons include a file below 100 KB or over 500 KB, uploading a PDF/PNG instead of JPG, a blurry IFSC/account number, or uploading a blank cheque that does not display your printed name.',
+      },
+      {
+        q: 'What is the UAN profile photo size for EPFO?',
+        a: 'Use a clean passport-size colour JPG/JPEG photograph of 3.5 × 4.5 cm (276 × 354 px at 200 DPI), strictly under 100 KB.',
+      },
+    ],
+  },
 ];
 
 export function getExamBySlug(slug: string): ExamPreset | undefined {
