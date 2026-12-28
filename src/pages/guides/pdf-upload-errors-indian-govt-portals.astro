@@ -1,0 +1,100 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { url } from '../../utils/url';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'How to Fix Every Common PDF Upload Error on Indian Govt Portals',
+  description: 'Troubleshooting guide for Indian exam and govt portal PDF errors: password-locked e-Aadhaar, oversized scans, sideways certificates, and strict 100/200/300 KB limits.',
+  author: { '@type': 'Organization', name: 'KagazReady.in' },
+  publisher: { '@type': 'Organization', name: 'KagazReady.in' },
+  mainEntityOfPage: 'https://kagazready.in/guides/pdf-upload-errors-indian-govt-portals',
+};
+---
+
+<Layout
+  title="How to Fix Common PDF Upload Errors on Indian Govt Portals"
+  description="Fix password-locked e-Aadhaar PDFs, files over 100/200/300 KB, sideways scanned certificates, and multi-page merge errors cleanly."
+  canonicalPath="/guides/pdf-upload-errors-indian-govt-portals"
+  jsonLd={jsonLd}
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+    <nav class="text-xs text-slate-500 mb-4 flex items-center gap-2">
+      <a href={url('/')} class="hover:text-navy-800">Home</a>
+      <span>/</span>
+      <a href={url('/guides')} class="hover:text-navy-800">Guides</a>
+      <span>/</span>
+      <span class="text-navy-800 font-semibold">PDF Upload Errors</span>
+    </nav>
+
+    <span class="text-xs font-bold uppercase tracking-wider text-accent-600 bg-accent-50 border border-orange-200 px-3 py-1 rounded-full">
+      PDF Help · 5 min read
+    </span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mt-4 leading-tight">
+      How to Fix Every Common PDF Upload Error on Indian Govt Portals
+    </h1>
+    <p class="text-slate-600 mt-3 text-base sm:text-lg leading-relaxed">
+      Marksheets, caste certificates, Aadhaar cards, and bonafide letters often fail silently on Indian recruitment and scholarship portals. Here are the 5 most frequent PDF errors and how to clear each one in under a minute.
+    </p>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mt-8 space-y-6 text-slate-700 leading-relaxed text-[15px]">
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">1. “Encrypted / Password-Protected PDF Not Allowed”</h2>
+        <p>
+          Downloaded e-Aadhaar, bank statements, and some digital certificates are locked with a password (such as your name letters + birth year). Nearly all government portals (UPSC, BPSC, NSP, PAN, State PSCs) reject locked PDFs because their verification viewers cannot open them.
+        </p>
+        <p>
+          <strong>The Fix:</strong> Unlock the PDF using Print → Save as PDF on your computer, or take a clean cropped image of the open document and rebuild a fresh, unencrypted A4 PDF in our <a href={url('/pdf-compressor')} class="text-accent-600 font-semibold hover:underline">PDF Compressor</a>.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">2. “File Size Exceeds Maximum Limit (100 KB / 200 KB / 300 KB)”</h2>
+        <p>
+          A single smartphone photo of a marksheet averages 3 MB to 6 MB. When saved straight into a PDF, it instantly crosses BPSC’s <strong>100 KB</strong> limit, NSP’s <strong>200 KB</strong> limit, or UPSC/NTA’s <strong>300 KB</strong> limit.
+        </p>
+        <p>
+          <strong>The Fix:</strong> First crop out tables and background borders. Then choose <strong>Scan Grayscale</strong> inside our PDF Compressor — black-and-white printed text stays dark and crisp while cutting colour data by half or more.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">3. “Invalid File Type” (Renamed Images)</h2>
+        <p>
+          Manually renaming <code>marksheet.jpg</code> to <code>marksheet.pdf</code> never works. Portals inspect the internal file signature (`%PDF-`) and block renamed images immediately. Always export a genuine PDF.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">4. Sideways or Upside-Down Scanned Certificates</h2>
+        <p>
+          Phone scanners occasionally rotate landscape degree certificates by 90°. While the upload succeeds, verification officers sometimes mark sideways documents as unreadable. Fix the orientation permanently using our <a href={url('/rotate-pdf')} class="text-accent-600 font-semibold hover:underline">Rotate PDF</a> tool before submitting.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">5. Wrong Number of Pages in One Upload Slot</h2>
+        <p>
+          If a portal asks for <em>one combined PDF</em> of all semester marksheets or Aadhaar front + back, use <a href={url('/merge-pdf')} class="text-accent-600 font-semibold hover:underline">Merge PDF</a> to combine them in chronological order. If you accidentally scanned 5 documents together and only need page 2, extract just that page cleanly with <a href={url('/split-pdf')} class="text-accent-600 font-semibold hover:underline">Split PDF</a>.
+        </p>
+      </section>
+
+      <AdSlot slotName="Guide PDF Bottom" format="horizontal" />
+
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="font-bold text-navy-900 text-base">All PDF tools in one clean toolkit</div>
+          <div class="text-xs text-slate-600 mt-0.5">Compress, merge, split, or rotate certificates privately.</div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href={url('/pdf-compressor')} class="rounded-xl bg-navy-800 text-white font-bold text-xs px-4 py-2.5 hover:bg-navy-700">Compress PDF →</a>
+          <a href={url('/merge-pdf')} class="rounded-xl bg-white border border-slate-300 text-navy-900 font-bold text-xs px-4 py-2.5 hover:border-navy-800">Merge</a>
+          <a href={url('/split-pdf')} class="rounded-xl bg-white border border-slate-300 text-navy-900 font-bold text-xs px-4 py-2.5 hover:border-navy-800">Split</a>
+          <a href={url('/rotate-pdf')} class="rounded-xl bg-white border border-slate-300 text-navy-900 font-bold text-xs px-4 py-2.5 hover:border-navy-800">Rotate</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>

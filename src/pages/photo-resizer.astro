@@ -64,6 +64,17 @@ const jsonLd = {
       <p class="text-xs text-slate-500 pt-2">
         Need to clean and resize your signature next? Open the <a href={url('/signature-resizer')} class="text-accent-600 font-semibold hover:underline">Signature Resizer &amp; Cleaner</a>.
       </p>
+      <div class="pt-4 border-t border-slate-200 space-y-3">
+        <h3 class="text-lg font-bold text-navy-900">Why Photos Get Rejected (Even When KB Looks Right)</h3>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm">
+          <li><strong>Wrong DPI metadata:</strong> Strict portals like UTIITSL PAN check actual 300 DPI headers inside the JPG file. Choose your exact DPI from the dropdown above.</li>
+          <li><strong>Wall shadows &amp; glare:</strong> Stand 2–3 feet away from a plain white wall facing natural daylight, and remove spectacles to avoid reflections.</li>
+          <li><strong>Wrong file format:</strong> Always export a genuine <code>.jpg</code> file instead of renaming a <code>.png</code> screenshot.</li>
+        </ul>
+        <p class="text-xs text-slate-600">
+          Helpful guides: <a href={url('/guides/how-to-take-passport-photo-at-home-india')} class="text-accent-600 font-semibold hover:underline">How to Take a Passport Photo at Home</a> · <a href={url('/guides/dpi-vs-pixels-vs-kb-explained')} class="text-accent-600 font-semibold hover:underline">Pixels vs CM vs DPI vs KB Explained</a>
+        </p>
+      </div>
     </div>
   </section>
 

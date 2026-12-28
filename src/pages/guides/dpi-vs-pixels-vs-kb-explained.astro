@@ -1,0 +1,120 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { url } from '../../utils/url';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Pixels vs. CM vs. DPI vs. KB Explained for Indian Exam Forms',
+  description: 'Plain-English guide explaining how cm, pixels, DPI metadata, and KB file size work together on SSC, UPSC, IBPS, PAN Card (NSDL/UTIITSL), and Passport portals.',
+  author: { '@type': 'Organization', name: 'KagazReady.in' },
+  publisher: { '@type': 'Organization', name: 'KagazReady.in' },
+  mainEntityOfPage: 'https://kagazready.in/guides/dpi-vs-pixels-vs-kb-explained',
+};
+---
+
+<Layout
+  title="Pixels vs. CM vs. DPI vs. KB Explained for Indian Exam Forms"
+  description="Stop guessing upload dimensions. Understand how cm, pixels, DPI metadata, and KB file size connect — with a ready reference table for Indian exams and PAN Card."
+  canonicalPath="/guides/dpi-vs-pixels-vs-kb-explained"
+  jsonLd={jsonLd}
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+    <nav class="text-xs text-slate-500 mb-4 flex items-center gap-2">
+      <a href={url('/')} class="hover:text-navy-800">Home</a>
+      <span>/</span>
+      <a href={url('/guides')} class="hover:text-navy-800">Guides</a>
+      <span>/</span>
+      <span class="text-navy-800 font-semibold">DPI vs Pixels vs KB</span>
+    </nav>
+
+    <span class="text-xs font-bold uppercase tracking-wider text-accent-600 bg-accent-50 border border-orange-200 px-3 py-1 rounded-full">
+      Technical Basics · 6 min read
+    </span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mt-4 leading-tight">
+      Pixels vs. CM vs. DPI vs. KB Explained for Indian Exam Forms
+    </h1>
+    <p class="text-slate-600 mt-3 text-base sm:text-lg leading-relaxed">
+      Why does one form ask for <strong>3.5 × 4.5 cm</strong>, another ask for <strong>276 × 354 px at 200 DPI</strong>, and a third reject your file strictly because it is <strong>52 KB instead of 50 KB</strong>? Here is how all four measurements fit together in plain English.
+    </p>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mt-8 space-y-6 text-slate-700 leading-relaxed text-[15px]">
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">1. Pixels (px) — The True Digital Size</h2>
+        <p>
+          Every digital photo is a grid of tiny coloured dots called <strong>pixels</strong>. When a portal says <code>200 × 230 px</code> (like IBPS), it means exactly 200 dots wide by 230 dots tall. No matter what screen you view it on, pixel dimensions control the exact sharpness and aspect ratio.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">2. Centimetres (cm) &amp; Inches — Physical Print Size</h2>
+        <p>
+          Centimetres only have meaning when an image is printed on paper (for example, on an admit card or PAN card). A classic Indian passport photo is <strong>3.5 × 4.5 cm</strong>, while an Indian Passport/US Visa photo is <strong>2 × 2 inches (5.1 × 5.1 cm)</strong>.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">3. DPI (Dots Per Inch) — The Bridge Between CM and Pixels</h2>
+        <p>
+          DPI tells a printer (or a strict portal like <strong>UTIITSL PAN</strong>) how tightly to pack pixels onto paper. The conversion formula is simple:
+        </p>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 font-mono text-sm text-navy-900 text-center">
+          Pixels = (Size in cm ÷ 2.54) × DPI
+        </div>
+        <p>
+          For example, a <strong>3.5 × 4.5 cm</strong> photo at <strong>200 DPI</strong> becomes <code>(3.5 ÷ 2.54) × 200 = 276 px</code> wide by <code>(4.5 ÷ 2.54) × 200 = 354 px</code> tall. At <strong>300 DPI</strong> (used for printing and PAN cards), the same physical size becomes <code>413 × 531 px</code>.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">4. KB (Kilobytes) — Storage File Size</h2>
+        <p>
+          KB measures how much storage space the saved file takes up on a server — <strong>not</strong> its width or height. A crisp JPEG of <code>276 × 354 px</code> can easily be saved as 15 KB (higher compression) or 48 KB (lighter compression). That is why resizing dimensions alone sometimes still fails a strict <strong>20–50 KB</strong> check!
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-extrabold text-navy-900">Quick Indian Portal Conversion Table</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border border-slate-200 rounded-xl overflow-hidden">
+            <thead class="bg-navy-800 text-white text-xs uppercase">
+              <tr>
+                <th class="px-4 py-3 font-semibold">Physical Size</th>
+                <th class="px-4 py-3 font-semibold">200 DPI</th>
+                <th class="px-4 py-3 font-semibold">300 DPI</th>
+                <th class="px-4 py-3 font-semibold">Common Use</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="px-4 py-3 font-medium">3.5 × 4.5 cm</td><td class="px-4 py-3">276 × 354 px</td><td class="px-4 py-3">413 × 531 px</td><td class="px-4 py-3">SSC, UPSC, NTA, State PSC</td></tr>
+              <tr><td class="px-4 py-3 font-medium">4.0 × 2.0 cm</td><td class="px-4 py-3">315 × 158 px</td><td class="px-4 py-3">472 × 236 px</td><td class="px-4 py-3">Standard Signatures</td></tr>
+              <tr><td class="px-4 py-3 font-medium">2 × 2 inch</td><td class="px-4 py-3">400 × 400 px</td><td class="px-4 py-3">600 × 600 px</td><td class="px-4 py-3">Indian Passport / Visa</td></tr>
+              <tr><td class="px-4 py-3 font-medium">4 × 6 inch</td><td class="px-4 py-3">800 × 1200 px</td><td class="px-4 py-3">1200 × 1800 px</td><td class="px-4 py-3">NEET Postcard / Print Sheet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">Why UTIITSL PAN Checks Actual JPG DPI Headers</h2>
+        <p>
+          Most generic phone editors save images at a default <code>72 DPI</code> or <code>96 DPI</code> even if the pixel count looks right. Strict portals such as <strong>UTIITSL PAN</strong> read the JFIF header inside the JPEG file to confirm <strong>300 DPI</strong> for photos and <strong>600 DPI</strong> for signatures. On KagazReady, our DPI dropdown writes that exact metadata directly into your downloaded `.jpg`.
+        </p>
+      </section>
+
+      <AdSlot slotName="Guide DPI Bottom" format="horizontal" />
+
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="font-bold text-navy-900 text-base">Convert px, cm, DPI &amp; KB automatically</div>
+          <div class="text-xs text-slate-600 mt-0.5">Select 100, 200, 300, or 600 DPI with live cm conversion.</div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href={url('/photo-resizer')} class="rounded-xl bg-navy-800 text-white font-bold text-xs px-4 py-2.5 hover:bg-navy-700">Open Photo Resizer →</a>
+          <a href={url('/exams/pan-card')} class="rounded-xl bg-white border border-slate-300 text-navy-900 font-bold text-xs px-4 py-2.5 hover:border-navy-800">PAN Card Preset</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>

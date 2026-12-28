@@ -324,6 +324,10 @@ export const EXAMS: ExamPreset[] = [
         q: 'What background colour is allowed for RRB NTPC photos?',
         a: 'A plain white background is strictly recommended by Railway Recruitment Boards.',
       },
+      {
+        q: 'What is the RRB signature dimension and KB range?',
+        a: 'RRB NTPC, ALP, and Group D generally require a running-handwriting signature of 50 mm × 20 mm (around 300 × 140 px) in JPG format between 30 KB and 70 KB.',
+      },
     ],
   },
   {
@@ -408,6 +412,10 @@ export const EXAMS: ExamPreset[] = [
         q: 'What is the NEET UG signature size limit?',
         a: 'The signature must be in JPG format strictly between 4 KB and 30 KB.',
       },
+      {
+        q: 'What size should NEET UG finger and thumb impressions be?',
+        a: 'Left and right hand fingers & thumb impressions should be clean blue/black ink scans in JPG format between 10 KB and 200 KB on plain white paper.',
+      },
     ],
   },
   {
@@ -466,6 +474,10 @@ export const EXAMS: ExamPreset[] = [
       {
         q: 'What is the JEE Main signature size limit?',
         a: 'Your signature must be between 4 KB and 30 KB in JPG/JPEG format.',
+      },
+      {
+        q: 'What PDF size does NTA allow for JEE Main category certificates?',
+        a: 'Category, EWS, and PwD certificates must be uploaded as clear, unencrypted PDFs between 50 KB and 300 KB.',
       },
     ],
   },
@@ -653,6 +665,10 @@ export const EXAMS: ExamPreset[] = [
         q: 'Can I compress my Maharashtra domicile PDF here?',
         a: 'Yes! Use the PDF Compressor tool on KagazReady to reduce your document size quickly and privately.',
       },
+      {
+        q: 'What ink and paper should I use for my MPSC signature?',
+        a: 'Sign cleanly with a black ink ballpoint pen on plain unruled white paper, then crop and clean shadows before uploading (10–50 KB JPG).',
+      },
     ],
   },
   {
@@ -710,6 +726,10 @@ export const EXAMS: ExamPreset[] = [
       {
         q: 'What is the CTET signature size in KB?',
         a: 'The CTET signature must be in JPG format between 3 KB and 30 KB.',
+      },
+      {
+        q: 'Why does CTET reject my signature image during upload?',
+        a: 'The usual causes are exceeding 30 KB, uploading a PNG screenshot instead of JPG, or leaving wide blank space around a faint signature.',
       },
     ],
   },
@@ -792,6 +812,10 @@ export const EXAMS: ExamPreset[] = [
         q: 'What size should my PAN Aadhaar proof PDF be?',
         a: 'Both NSDL and UTIITSL typically enforce a 300 KB PDF limit for identity/address proof.',
       },
+      {
+        q: 'What DPI should I select for UTIITSL PAN signature?',
+        a: 'UTIITSL specifies 600 DPI (400 × 200 px, JPG under 60 KB) for the signature and 300 DPI (213 × 213 px, under 30 KB) for the photo. Select the matching DPI in our dropdown above.',
+      },
     ],
   },
   {
@@ -850,6 +874,10 @@ export const EXAMS: ExamPreset[] = [
       {
         q: 'Can I print multiple copies on a 4×6 or A4 sheet?',
         a: 'Yes! Use our free Passport Photo Print Sheet Maker to arrange 4, 6, or 8 copies ready for printing.',
+      },
+      {
+        q: 'Are spectacles or white shirts allowed in Indian passport photos?',
+        a: 'Remove spectacles to avoid glare rejections, and wear a medium or dark solid-coloured top so your shoulders contrast cleanly against the mandatory white background.',
       },
     ],
   },

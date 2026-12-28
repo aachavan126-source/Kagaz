@@ -1,0 +1,112 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { url } from '../../utils/url';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'How to Take an Acceptable Passport Photo at Home on Your Phone',
+  description: 'Step-by-step guide to capturing a plain white-background passport photo on a smartphone that passes SSC, UPSC, NEET, PAN Card, and Indian Passport portals.',
+  author: { '@type': 'Organization', name: 'KagazReady.in' },
+  publisher: { '@type': 'Organization', name: 'KagazReady.in' },
+  mainEntityOfPage: 'https://kagazready.in/guides/how-to-take-passport-photo-at-home-india',
+};
+---
+
+<Layout
+  title="How to Take an Acceptable Passport Photo at Home on Your Phone"
+  description="Step-by-step lighting, distance, background, posture, and spectacles checklist to shoot a rejection-free passport photo at home for Indian exams, PAN, and Passport."
+  canonicalPath="/guides/how-to-take-passport-photo-at-home-india"
+  jsonLd={jsonLd}
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+    <nav class="text-xs text-slate-500 mb-4 flex items-center gap-2">
+      <a href={url('/')} class="hover:text-navy-800">Home</a>
+      <span>/</span>
+      <a href={url('/guides')} class="hover:text-navy-800">Guides</a>
+      <span>/</span>
+      <span class="text-navy-800 font-semibold">Passport Photo at Home</span>
+    </nav>
+
+    <span class="text-xs font-bold uppercase tracking-wider text-accent-600 bg-accent-50 border border-orange-200 px-3 py-1 rounded-full">
+      Photography Guide · 5 min read
+    </span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mt-4 leading-tight">
+      How to Take an Acceptable Passport Photo at Home on Your Phone
+    </h1>
+    <p class="text-slate-600 mt-3 text-base sm:text-lg leading-relaxed">
+      You rarely need to visit a photo studio just to fill out an online exam or government application. With a plain wall and five minutes of daylight, any modern smartphone can capture a crisp, portal-ready photograph.
+    </p>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mt-8 space-y-6 text-slate-700 leading-relaxed text-[15px]">
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">1. Choose the Right Wall and Stand Slightly Forward</h2>
+        <p>
+          Pick a <strong>plain, matte white or very light cream wall</strong> with zero switches, frames, or texture behind your head. A common mistake is pressing your back flat against the wall — this creates a dark halo shadow directly behind your hair and ears, which automated validation scripts often flag.
+        </p>
+        <p>
+          Instead, step <strong>2 to 3 feet away from the wall</strong>. That small gap softens background shadows and makes the wall appear evenly bright.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">2. Face Natural Daylight (Avoid Overhead Tube Lights)</h2>
+        <p>
+          Direct overhead ceiling bulbs cast dark shadows under your eyes and nose. The cleanest light at home is <strong>soft daylight coming through a window directly in front of you</strong> — stand facing the window, with the plain wall behind you.
+        </p>
+        <p>
+          Make sure both sides of your face look evenly lit. If one cheek looks noticeably brighter than the other, step a foot further back from the window so the light spreads evenly.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">3. Use the Rear Camera at Eye Level</h2>
+        <p>
+          Whenever possible, ask a family member or friend to take the shot using the <strong>rear camera</strong> (or place your phone on a shelf with a 3-second timer). Rear cameras have sharper focus and far less wide-angle face distortion than selfie cameras held at arm’s length.
+        </p>
+        <p>
+          Hold the phone strictly at <strong>eye level</strong>, about 4 to 5 feet away. Slightly tilting the camera upward or downward makes the head shape look unnatural and fails face-coverage checks.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">4. Posture, Expression, Spectacles &amp; Clothing</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Shoulders &amp; head:</strong> Keep shoulders square to the camera, head level, and look straight into the lens.</li>
+          <li><strong>Both ears visible:</strong> Tuck loose hair neatly behind your ears — SSC, NTA (NEET/JEE/CUET), and Passport portals specifically check for visible ears.</li>
+          <li><strong>Expression:</strong> Keep a neutral expression with your mouth closed and eyes fully open.</li>
+          <li><strong>Spectacles:</strong> Remove sunglasses or tinted lenses completely. Even clear prescription glasses often cause screen or window glare, so removing them for the photo is the safest move.</li>
+          <li><strong>Clothing:</strong> Wear a solid dark or medium-coloured collared shirt or kurta so your shoulders contrast clearly against the white background. Avoid white tops on a white wall.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">5. Skip Beauty Filters and Heavy AI Edits</h2>
+        <p>
+          Phone portrait-mode blur and beauty smoothing filters distort edges around hair and skin texture. Recruitment boards increasingly run automated quality checks that flag over-edited or AI-retouched photographs. Always shoot in standard <strong>Photo mode</strong> with filters turned off.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">6. Crop, Add Name/Date (If Needed) &amp; Hit the Exact KB Limit</h2>
+        <p>
+          Once you have a clean original photo, resize it to the exact dimensions required by your portal — for example <strong>3.5 × 4.5 cm (20–50 KB)</strong> for SSC/IBPS/State PSCs, <strong>2 × 2 inch (600 × 600 px)</strong> for Indian Passports, or with a clean white <strong>Name &amp; Date of Photo strip</strong> for UPSC, NEET, and TNPSC.
+        </p>
+      </section>
+
+      <AdSlot slotName="Guide Photo Bottom" format="horizontal" />
+
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="font-bold text-navy-900 text-base">Ready to format your photo?</div>
+          <div class="text-xs text-slate-600 mt-0.5">Crop, set exact KB &amp; DPI, and optionally add a Name &amp; Date strip.</div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href={url('/photo-resizer')} class="rounded-xl bg-navy-800 text-white font-bold text-xs px-4 py-2.5 hover:bg-navy-700">Open Photo Resizer →</a>
+          <a href={url('/add-name-and-date-on-photo')} class="rounded-xl bg-white border border-slate-300 text-navy-900 font-bold text-xs px-4 py-2.5 hover:border-navy-800">Add Name &amp; Date</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>

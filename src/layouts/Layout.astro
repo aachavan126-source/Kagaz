@@ -21,7 +21,7 @@ const navLinks = [
   { href: '/pdf-compressor', label: 'PDF' },
   { href: '/passport-sheet', label: 'Print Sheet' },
   { href: '/cgpa-calculator', label: 'CGPA' },
-  { href: '/age-calculator', label: 'Age' },
+  { href: '/guides', label: 'Guides' },
 ];
 
 const isActive = (path: string) => canonicalPath === path || canonicalPath.startsWith(`${path}/`);
@@ -162,6 +162,7 @@ const isActive = (path: string) => canonicalPath === path || canonicalPath.start
         <a href={url('/passport-sheet')} class="block px-3 py-2.5 rounded-lg hover:bg-slate-100">Passport Photo Print Sheet (4×6 / A4)</a>
         <a href={url('/cgpa-calculator')} class="block px-3 py-2.5 rounded-lg hover:bg-slate-100">CGPA &amp; Marks to Percentage</a>
         <a href={url('/age-calculator')} class="block px-3 py-2.5 rounded-lg hover:bg-slate-100">Exam Age Eligibility Checker</a>
+        <a href={url('/guides')} class="block px-3 py-2.5 rounded-lg hover:bg-slate-100">Guides &amp; Troubleshooting</a>
         <a href={url('/exams')} class="block px-3 py-2.5 rounded-lg bg-navy-800 text-white font-semibold text-center mt-2">Browse All 31 Exam &amp; ID Presets</a>
       </nav>
     </header>
@@ -224,6 +225,7 @@ const isActive = (path: string) => canonicalPath === path || canonicalPath.start
           <h3 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Company &amp; Legal</h3>
           <ul class="space-y-2.5 text-sm text-slate-400">
             <li><a href={url('/about')} class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href={url('/guides')} class="hover:text-white transition-colors">Help Guides</a></li>
             <li><a href={url('/contact')} class="hover:text-white transition-colors">Contact Us</a></li>
             <li><a href={url('/privacy-policy')} class="hover:text-white transition-colors">Privacy Policy</a></li>
             <li><a href={url('/disclaimer')} class="hover:text-white transition-colors">Disclaimer</a></li>

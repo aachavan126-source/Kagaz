@@ -1,0 +1,105 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { url } from '../../utils/url';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Why Exam Portals Reject Signatures as Blurry (And How to Fix It)',
+  description: 'Fix blurry, faint, oversized, or rejected signatures on SSC, UPSC, IBPS, SBI, BPSC, WBPSC, and Sarathi Parivahan portals with simple paper, pen, cropping, and KB steps.',
+  author: { '@type': 'Organization', name: 'KagazReady.in' },
+  publisher: { '@type': 'Organization', name: 'KagazReady.in' },
+  mainEntityOfPage: 'https://kagazready.in/guides/fix-blurry-rejected-signature-exam-forms',
+};
+---
+
+<Layout
+  title="Why Exam Portals Reject Signatures as Blurry (And How to Fix It)"
+  description="Practical guide to fixing blurry, dim, oversized, or rejected signatures for SSC, IBPS, SBI, UPSC, BPSC, WBPSC, and Sarathi Parivahan forms."
+  canonicalPath="/guides/fix-blurry-rejected-signature-exam-forms"
+  jsonLd={jsonLd}
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+    <nav class="text-xs text-slate-500 mb-4 flex items-center gap-2">
+      <a href={url('/')} class="hover:text-navy-800">Home</a>
+      <span>/</span>
+      <a href={url('/guides')} class="hover:text-navy-800">Guides</a>
+      <span>/</span>
+      <span class="text-navy-800 font-semibold">Fix Blurry Signatures</span>
+    </nav>
+
+    <span class="text-xs font-bold uppercase tracking-wider text-accent-600 bg-accent-50 border border-orange-200 px-3 py-1 rounded-full">
+      Troubleshooting · 5 min read
+    </span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mt-4 leading-tight">
+      Why Exam Portals Reject Signatures as Blurry (And How to Fix It)
+    </h1>
+    <p class="text-slate-600 mt-3 text-base sm:text-lg leading-relaxed">
+      Signatures are the single most rejected upload on Indian exam forms — even more than photographs. Almost every rejection comes down to four fixable mistakes.
+    </p>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mt-8 space-y-6 text-slate-700 leading-relaxed text-[15px]">
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">1. Too Much Empty White Paper Around the Ink</h2>
+        <p>
+          When you snap a signature from a foot above the page, empty paper fills 80% of the photo. Once shrunk to <strong>140 × 60 px (IBPS)</strong> or <strong>220 × 100 px (BPSC)</strong>, the actual signature strokes collapse into a few faint, unreadable pixels.
+        </p>
+        <p>
+          <strong>The Fix:</strong> Crop tightly around your signature leaving only a thin white border on all four sides — or turn on <strong>Auto-Trim Empty White Paper</strong> in our Signature Cleaner, which automatically zooms onto the ink.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">2. Greyish Shadows &amp; Dim Paper Backgrounds</h2>
+        <p>
+          Indoor room lights almost always cast a slight shadow across the paper when you hold your phone above it. Under JPEG compression at 10–20 KB, grey shadows create blocky noise that makes the signature look smudged.
+        </p>
+        <p>
+          <strong>The Fix:</strong> Use a <strong>dark black ballpoint pen</strong> (avoid thin light-blue gel pens or pencils) on plain unruled white A4 paper, photograph near a bright window, and run the <strong>Clean White Background &amp; Boost Ink Contrast</strong> toggle so the paper turns pure white while strokes turn crisp dark black.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">3. Signing in ALL CAPS (Block Letters)</h2>
+        <p>
+          SSC, IBPS, SBI, and Railway Recruitment Boards explicitly reject signatures written in <strong>CAPITAL / BLOCK LETTERS</strong>. Even if your image passes the automated KB checker, human scrutiny during admit card or exam-hall verification can disqualify the form.
+        </p>
+        <p>
+          Always sign in your normal running handwriting — the exact same signature you will reproduce on the attendance sheet in the exam hall.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">4. Wrong Aspect Ratio (Square Box for a Wide Signature)</h2>
+        <p>
+          Uploading a tall or square image into a wide horizontal signature box (like <strong>GATE GOAPS</strong> or <strong>4 × 2 cm SSC</strong>) stretches or shrinks the text dramatically. Always match a landscape ratio — check the live preview before clicking download.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-extrabold text-navy-900">5. Quick 10-Second Signature Checklist</h2>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li>Plain unruled white paper — never ruled notebook lines.</li>
+          <li>Black or dark blue ballpoint pen with clean, unbroken strokes.</li>
+          <li>Genuine <strong>.jpg / .jpeg</strong> file (not a renamed PNG screenshot).</li>
+          <li>Simple filename with no spaces (e.g., <code>signature.jpg</code>).</li>
+          <li>File size strictly inside the exam’s min &amp; max range (e.g., 10–20 KB for SSC/IBPS/TNPSC, 5–15 KB for BPSC/OJAS, 4–30 KB for NTA).</li>
+        </ul>
+      </section>
+
+      <AdSlot slotName="Guide Signature Bottom" format="horizontal" />
+
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="font-bold text-navy-900 text-base">Clean &amp; resize your signature now</div>
+          <div class="text-xs text-slate-600 mt-0.5">Auto-trims white space, removes shadows &amp; hits exact KB limits.</div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href={url('/signature-resizer')} class="rounded-xl bg-navy-800 text-white font-bold text-xs px-4 py-2.5 hover:bg-navy-700">Open Signature Cleaner →</a>
+          <a href={url('/resize-image-to-20kb')} class="rounded-xl bg-white border border-slate-300 text-navy-900 font-bold text-xs px-4 py-2.5 hover:border-navy-800">10–20 KB Tool</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>
