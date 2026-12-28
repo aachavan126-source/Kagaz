@@ -1,0 +1,243 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { url } from '../utils/url';
+
+const faqs = [
+  {
+    q: 'Does rotating a PDF reduce its print or text quality?',
+    a: 'No — rotating sets the official PDF page orientation without re-compressing text, stamps, or scanned images, so original clarity is 100% preserved.',
+  },
+  {
+    q: 'Which rotation angle fixes a sideways scanned certificate?',
+    a: 'Choose 90° Clockwise if the top of the certificate points left, 90° Counter-Clockwise if it points right, or 180° if the page is completely upside down.',
+  },
+  {
+    q: 'Can I rotate only a single page inside a multi-page PDF?',
+    a: 'Yes — either rotate All Pages at once, or enter specific page numbers (like "2" or "2,4") to straighten only the sideways pages.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Rotate PDF Online Free — KagazReady.in',
+    applicationCategory: 'UtilityApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Layout
+  title="Rotate PDF Online Free (Fix Sideways & Upside-Down Scans)"
+  description="Rotate all pages or specific pages of any PDF by 90°, 180°, or 270° permanently without losing quality. Perfect for sideways scanned certificates and marksheets."
+  canonicalPath="/rotate-pdf"
+  jsonLd={jsonLd}
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mb-2">Rotate PDF Online Free</h1>
+    <p class="text-slate-600 mb-6 max-w-2xl">
+      Fix sideways or upside-down scanned marksheets, certificates, and ID PDFs permanently — rotate all pages or only selected pages without losing quality.
+    </p>
+
+    <div class="bg-white rounded-2xl border border-slate-300 shadow-md overflow-hidden">
+      <div class="bg-navy-800 text-white px-5 py-4 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500 text-white text-xs font-extrabold">PDF</span>
+          <h2 class="font-extrabold text-white text-base sm:text-lg">Permanently Rotate PDF Pages</h2>
+        </div>
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-emerald-200 bg-emerald-500/20 border border-emerald-400/40 rounded-full px-3 py-1">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          Private &amp; secure
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <label class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-navy-700 hover:bg-slate-50 transition-colors rounded-xl p-8 text-center cursor-pointer">
+          <input type="file" accept="application/pdf" id="rot-file" class="sr-only" />
+          <span id="rot-label" class="text-sm font-bold text-navy-900">Tap to choose a PDF file</span>
+          <span id="rot-info" class="text-xs text-slate-500 mt-1">Select any unencrypted PDF</span>
+        </label>
+
+        <div class="grid sm:grid-cols-3 gap-4 items-end">
+          <div>
+            <label for="rot-angle" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">Rotation Angle</label>
+            <select id="rot-angle" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-navy-900">
+              <option value="90">90° Clockwise (Right)</option>
+              <option value="180">180° (Upside Down)</option>
+              <option value="270">90° Counter-Clockwise (Left)</option>
+            </select>
+          </div>
+          <div>
+            <label for="rot-pages" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">Pages (blank = All)</label>
+            <input id="rot-pages" type="text" placeholder="All pages (or e.g. 2,4)" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+          </div>
+          <button
+            type="button"
+            id="rot-btn"
+            disabled
+            class="w-full rounded-xl bg-navy-800 disabled:bg-slate-200 disabled:text-slate-500 text-white font-extrabold text-sm py-2.5 px-4 hover:bg-navy-700 transition-colors cursor-pointer disabled:cursor-not-allowed"
+          >
+            Rotate &amp; Save PDF
+          </button>
+        </div>
+
+        <div id="rot-error" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800"></div>
+
+        <div id="rot-result" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-4 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div id="rot-result-title" class="text-sm font-bold text-emerald-900">Rotated PDF Ready!</div>
+            <div id="rot-result-meta" class="text-xs text-emerald-800 mt-0.5">—</div>
+          </div>
+          <button
+            type="button"
+            id="rot-download"
+            class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm px-5 py-2.5 cursor-pointer transition-colors"
+          >
+            Download rotated.pdf
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <AdSlot slotName="Rotate PDF Bottom" format="horizontal" />
+
+    <div class="space-y-6 mt-8">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 text-sm text-slate-700 space-y-4 leading-relaxed">
+        <h2 class="text-xl font-bold text-navy-900">Why Sideways Scans Cause Application Issues</h2>
+        <p>
+          Many verification officers reject or mark certificates unreadable when they open sideways or upside-down on a portal viewer. Fixing orientation permanently before submitting ensures clean viewing on every device.
+        </p>
+        <div class="pt-2 border-t border-slate-100 text-xs text-slate-600 flex flex-wrap gap-3">
+          <span>Related PDF tools:</span>
+          <a href={url('/merge-pdf')} class="text-accent-600 font-semibold hover:underline">Merge PDF</a>
+          <a href={url('/split-pdf')} class="text-accent-600 font-semibold hover:underline">Split PDF</a>
+          <a href={url('/pdf-compressor')} class="text-accent-600 font-semibold hover:underline">PDF Compressor</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-navy-900 mb-4">Frequently Asked Questions</h2>
+        <div class="divide-y divide-slate-200">
+          {faqs.map((f) => (
+            <details class="py-3.5 group">
+              <summary class="font-semibold text-navy-900 text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>{f.q}</span>
+                <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+              </summary>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { PDFDocument, degrees } from 'pdf-lib';
+
+    const fileEl = document.getElementById('rot-file') as HTMLInputElement;
+    const labelEl = document.getElementById('rot-label') as HTMLElement;
+    const infoEl = document.getElementById('rot-info') as HTMLElement;
+    const angleEl = document.getElementById('rot-angle') as HTMLSelectElement;
+    const pagesEl = document.getElementById('rot-pages') as HTMLInputElement;
+    const btnEl = document.getElementById('rot-btn') as HTMLButtonElement;
+    const errEl = document.getElementById('rot-error') as HTMLElement;
+    const resEl = document.getElementById('rot-result') as HTMLElement;
+    const resTitle = document.getElementById('rot-result-title') as HTMLElement;
+    const resMeta = document.getElementById('rot-result-meta') as HTMLElement;
+    const dlEl = document.getElementById('rot-download') as HTMLButtonElement;
+
+    let rawBytes: ArrayBuffer | null = null;
+    let totalPages = 0;
+    let outBytes: Uint8Array | null = null;
+
+    fileEl.addEventListener('change', async () => {
+      const f = fileEl.files?.[0];
+      if (!f) return;
+      errEl.classList.add('hidden');
+      resEl.classList.add('hidden');
+      try {
+        rawBytes = await f.arrayBuffer();
+        const doc = await PDFDocument.load(rawBytes);
+        totalPages = doc.getPageCount();
+        labelEl.textContent = `Loaded: ${f.name}`;
+        infoEl.textContent = `${totalPages} page(s) · ${(f.size / 1024).toFixed(0)} KB`;
+        btnEl.disabled = false;
+      } catch {
+        rawBytes = null;
+        btnEl.disabled = true;
+        errEl.textContent = 'Could not read this PDF. Please check that it is not password-protected or corrupted.';
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    btnEl.addEventListener('click', async () => {
+      if (!rawBytes) return;
+      errEl.classList.add('hidden');
+      resEl.classList.add('hidden');
+      try {
+        const doc = await PDFDocument.load(rawBytes);
+        const angle = parseInt(angleEl.value, 10) || 90;
+        const spec = pagesEl.value.trim();
+        const pages = doc.getPages();
+
+        let targets: number[] = [];
+        if (!spec) {
+          targets = pages.map((_, i) => i);
+        } else {
+          const parts = spec.split(',').map((s) => s.trim()).filter(Boolean);
+          for (const part of parts) {
+            if (part.includes('-')) {
+              const [a, b] = part.split('-').map((n) => parseInt(n.trim(), 10));
+              if (isNaN(a) || isNaN(b) || a < 1 || b > pages.length) throw new Error(`Invalid range "${part}".`);
+              for (let p = Math.min(a, b); p <= Math.max(a, b); p++) targets.push(p - 1);
+            } else {
+              const p = parseInt(part, 10);
+              if (isNaN(p) || p < 1 || p > pages.length) throw new Error(`Invalid page "${part}".`);
+              targets.push(p - 1);
+            }
+          }
+        }
+
+        const unique = Array.from(new Set(targets));
+        for (const i of unique) {
+          const cur = pages[i].getRotation().angle;
+          pages[i].setRotation(degrees((cur + angle) % 360));
+        }
+
+        outBytes = await doc.save();
+        resTitle.textContent = `Rotated PDF Ready — ${(outBytes.byteLength / 1024).toFixed(1)} KB`;
+        resMeta.textContent = `Rotated ${unique.length} page(s) by ${angle}°`;
+        resEl.classList.remove('hidden');
+      } catch (e: any) {
+        errEl.textContent = e?.message || 'Could not rotate PDF.';
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    dlEl.addEventListener('click', () => {
+      if (!outBytes) return;
+      const blob = new Blob([outBytes], { type: 'application/pdf' });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = u;
+      a.download = 'rotated.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 1000);
+    });
+  </script>
+</Layout>

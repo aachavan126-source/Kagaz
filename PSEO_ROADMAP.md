@@ -128,9 +128,9 @@ Before starting Day 1 of new pages, thicken these existing `exams.ts` presets (f
 - [ ] **Day 80:** `/image-dpi-converter` — Change Image DPI (200 / 300 / 600 DPI) Online
 - [ ] **Day 81:** `/passport-photo-4x6-sheet-maker` — Dedicated 4×6 Inch 8-Photo Studio Sheet
 - [ ] **Day 82:** `/passport-photo-a4-sheet-maker` — Dedicated A4 Sheet Maker (12–24 Copies)
-- [ ] **Day 83:** `/merge-pdf` — Free Multi-Image & PDF Merger (For Marksheets/KYC)
-- [ ] **Day 84:** `/split-pdf` — Free PDF Page Splitter (Extract Single Page)
-- [ ] **Day 85:** `/rotate-pdf` — Fix Sideways Scanned Certificate PDFs
+- [x] **Day 83:** `/merge-pdf` — Free Multi-Image & PDF Merger (For Marksheets/KYC)
+- [x] **Day 84:** `/split-pdf` — Free PDF Page Splitter (Extract Single Page)
+- [x] **Day 85:** `/rotate-pdf` — Fix Sideways Scanned Certificate PDFs
 - [ ] **Day 86:** `/cm-to-pixels-converter` — CM / MM to Pixels Converter (At 100/200/300/600 DPI)
 - [ ] **Day 87:** `/cbse-cgpa-to-percentage` — Dedicated CBSE ×9.5 Converter + Formula Table
 - [ ] **Day 88:** `/vtu-cgpa-to-percentage` — Dedicated VTU CGPA to Percentage Calculator

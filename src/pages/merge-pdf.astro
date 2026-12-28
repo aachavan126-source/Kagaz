@@ -1,0 +1,264 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { url } from '../utils/url';
+
+const faqs = [
+  {
+    q: 'Can I reorder PDF files before merging them?',
+    a: 'Yes — after adding your PDF files, use the Move Up / Move Down buttons to put pages in the exact order your portal expects (for example, front side first, back side second).',
+  },
+  {
+    q: 'Can I merge password-protected PDFs like e-Aadhaar?',
+    a: 'Password-protected PDFs must be unlocked first or saved as clear images and rebuilt using our PDF Compressor. Unencrypted PDFs merge smoothly right here.',
+  },
+  {
+    q: 'What should I do if the merged PDF exceeds my exam portal KB limit?',
+    a: 'If a portal enforces a strict 100 KB, 200 KB, or 300 KB cap, keep each page as a clean image and combine them inside our PDF Compressor tool to lock in the exact KB limit.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Merge PDF Online Free — KagazReady.in',
+    applicationCategory: 'UtilityApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Layout
+  title="Merge PDF Online Free (Combine Marksheets & Certificates)"
+  description="Merge multiple PDF files into one clean, properly ordered PDF for Indian exam forms, scholarships, KYC, and job applications. Fast, free, and private."
+  canonicalPath="/merge-pdf"
+  jsonLd={jsonLd}
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-950 mb-2">Merge PDF Online Free</h1>
+    <p class="text-slate-600 mb-6 max-w-2xl">
+      Combine 2 or more PDFs (such as marksheets, Aadhaar front &amp; back, or supporting certificates) into a single clean PDF in the exact order you want.
+    </p>
+
+    <div class="bg-white rounded-2xl border border-slate-300 shadow-md overflow-hidden">
+      <div class="bg-navy-800 text-white px-5 py-4 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500 text-white text-xs font-extrabold">PDF</span>
+          <h2 class="font-extrabold text-white text-base sm:text-lg">Combine Multiple PDFs</h2>
+        </div>
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-emerald-200 bg-emerald-500/20 border border-emerald-400/40 rounded-full px-3 py-1">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          Private &amp; secure
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <label class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-navy-700 hover:bg-slate-50 transition-colors rounded-xl p-8 text-center cursor-pointer">
+          <input type="file" accept="application/pdf" multiple id="merge-files" class="sr-only" />
+          <svg class="h-9 w-9 text-navy-700 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span class="text-sm font-bold text-navy-900">Tap to add PDF files</span>
+          <span class="text-xs text-slate-500 mt-1">Select 2 or more unencrypted PDFs (you can add more anytime)</span>
+        </label>
+
+        <div id="merge-list" class="hidden space-y-2"></div>
+
+        <div id="merge-error" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800"></div>
+
+        <div class="flex flex-wrap gap-3">
+          <button
+            type="button"
+            id="merge-btn"
+            disabled
+            class="flex-1 sm:flex-none rounded-xl bg-navy-800 disabled:bg-slate-200 disabled:text-slate-500 text-white font-extrabold text-sm px-6 py-3.5 hover:bg-navy-700 transition-colors cursor-pointer disabled:cursor-not-allowed"
+          >
+            Merge PDFs
+          </button>
+          <button
+            type="button"
+            id="merge-clear"
+            class="hidden rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-sm px-4 py-3.5 hover:bg-slate-50 cursor-pointer"
+          >
+            Clear All
+          </button>
+        </div>
+
+        <div id="merge-result" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-4 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div id="merge-result-title" class="text-sm font-bold text-emerald-900">Merged PDF Ready!</div>
+            <div id="merge-result-meta" class="text-xs text-emerald-800 mt-0.5">—</div>
+          </div>
+          <button
+            type="button"
+            id="merge-download"
+            class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm px-5 py-2.5 cursor-pointer transition-colors"
+          >
+            Download merged.pdf
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <AdSlot slotName="Merge PDF Bottom" format="horizontal" />
+
+    <div class="space-y-6 mt-8">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 text-sm text-slate-700 space-y-4 leading-relaxed">
+        <h2 class="text-xl font-bold text-navy-900">Common Uses for Indian Exam &amp; Govt Forms</h2>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li>Combine <strong>multiple semester marksheets</strong> into one single PDF for PSU, bank, or university applications.</li>
+          <li>Attach <strong>address proof + age proof</strong> together when a portal provides only one upload slot.</li>
+          <li>Join <strong>experience letters</strong> or NOC documents in chronological order.</li>
+        </ul>
+        <div class="pt-2 border-t border-slate-100 text-xs text-slate-600 flex flex-wrap gap-3">
+          <span>Related PDF tools:</span>
+          <a href={url('/split-pdf')} class="text-accent-600 font-semibold hover:underline">Split PDF</a>
+          <a href={url('/rotate-pdf')} class="text-accent-600 font-semibold hover:underline">Rotate PDF</a>
+          <a href={url('/pdf-compressor')} class="text-accent-600 font-semibold hover:underline">PDF Compressor</a>
+          <a href={url('/compress-pdf-to-300kb')} class="text-accent-600 font-semibold hover:underline">Under 300 KB PDF</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-navy-900 mb-4">Frequently Asked Questions</h2>
+        <div class="divide-y divide-slate-200">
+          {faqs.map((f) => (
+            <details class="py-3.5 group">
+              <summary class="font-semibold text-navy-900 text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>{f.q}</span>
+                <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+              </summary>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { PDFDocument } from 'pdf-lib';
+
+    const inputEl = document.getElementById('merge-files') as HTMLInputElement;
+    const listEl = document.getElementById('merge-list') as HTMLElement;
+    const errEl = document.getElementById('merge-error') as HTMLElement;
+    const btnEl = document.getElementById('merge-btn') as HTMLButtonElement;
+    const clearEl = document.getElementById('merge-clear') as HTMLButtonElement;
+    const resEl = document.getElementById('merge-result') as HTMLElement;
+    const resTitle = document.getElementById('merge-result-title') as HTMLElement;
+    const resMeta = document.getElementById('merge-result-meta') as HTMLElement;
+    const dlEl = document.getElementById('merge-download') as HTMLButtonElement;
+
+    let files: File[] = [];
+    let mergedBytes: Uint8Array | null = null;
+
+    function renderList() {
+      resEl.classList.add('hidden');
+      errEl.classList.add('hidden');
+      if (!files.length) {
+        listEl.classList.add('hidden');
+        clearEl.classList.add('hidden');
+        btnEl.disabled = true;
+        return;
+      }
+      listEl.classList.remove('hidden');
+      clearEl.classList.remove('hidden');
+      btnEl.disabled = files.length < 2;
+
+      listEl.innerHTML = '';
+      files.forEach((f, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-3 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm';
+        row.innerHTML = `
+          <div class="min-w-0 truncate font-medium text-navy-900">
+            <span class="font-extrabold text-slate-500 mr-1.5">${idx + 1}.</span>
+            ${f.name.replace(/</g, '&lt;')}
+            <span class="text-xs text-slate-500 ml-1">(${(f.size / 1024).toFixed(0)} KB)</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-act="up" data-i="${idx}" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded border border-slate-300 bg-white text-xs font-bold disabled:opacity-40 cursor-pointer">↑</button>
+            <button type="button" data-act="down" data-i="${idx}" ${idx === files.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded border border-slate-300 bg-white text-xs font-bold disabled:opacity-40 cursor-pointer">↓</button>
+            <button type="button" data-act="del" data-i="${idx}" class="px-2 py-1 rounded border border-rose-200 bg-rose-50 text-rose-700 text-xs font-bold cursor-pointer">✕</button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+
+      listEl.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', () => {
+          const i = Number((b as HTMLButtonElement).dataset.i);
+          const act = (b as HTMLButtonElement).dataset.act;
+          if (act === 'up' && i > 0) [files[i - 1], files[i]] = [files[i], files[i - 1]];
+          else if (act === 'down' && i < files.length - 1) [files[i + 1], files[i]] = [files[i], files[i + 1]];
+          else if (act === 'del') files.splice(i, 1);
+          renderList();
+        });
+      });
+    }
+
+    inputEl.addEventListener('change', () => {
+      const picked = Array.from(inputEl.files || []);
+      files = files.concat(picked);
+      inputEl.value = '';
+      renderList();
+    });
+
+    clearEl.addEventListener('click', () => {
+      files = [];
+      mergedBytes = null;
+      renderList();
+    });
+
+    btnEl.addEventListener('click', async () => {
+      if (files.length < 2) return;
+      errEl.classList.add('hidden');
+      btnEl.disabled = true;
+      btnEl.textContent = 'Merging…';
+      try {
+        const out = await PDFDocument.create();
+        let totalPages = 0;
+        for (const f of files) {
+          const ab = await f.arrayBuffer();
+          const doc = await PDFDocument.load(ab);
+          const copied = await out.copyPages(doc, doc.getPageIndices());
+          copied.forEach((p) => out.addPage(p));
+          totalPages += copied.length;
+        }
+        mergedBytes = await out.save();
+        resTitle.textContent = `Merged PDF Ready — ${(mergedBytes.byteLength / 1024).toFixed(1)} KB`;
+        resMeta.textContent = `${files.length} files combined · ${totalPages} total page(s)`;
+        resEl.classList.remove('hidden');
+      } catch (e) {
+        errEl.textContent = 'Could not merge one of the PDFs. Please check that none of your files are password-protected or corrupted.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btnEl.disabled = false;
+        btnEl.textContent = 'Merge PDFs';
+      }
+    });
+
+    dlEl.addEventListener('click', () => {
+      if (!mergedBytes) return;
+      const blob = new Blob([mergedBytes], { type: 'application/pdf' });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = u;
+      a.download = 'merged.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 1000);
+    });
+  </script>
+</Layout>
