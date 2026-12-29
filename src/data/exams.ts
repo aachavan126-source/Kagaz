@@ -2136,6 +2136,71 @@ export const EXAMS: ExamPreset[] = [
       },
     ],
   },
+  {
+    slug: 'ssc-gd',
+    name: 'SSC GD Constable Photo & Signature Resizer',
+    shortName: 'SSC GD Constable',
+    category: 'National',
+    conductingBody: 'Staff Selection Commission (SSC — CAPFs, SSF & Assam Rifles)',
+    summary:
+      'Resize your SSC GD Constable passport photograph (20–50 KB JPG) and signature (10–20 KB JPG, 4×2 cm) cleanly for BSF, CISF, CRPF, SSB, ITBP, AR & SSF recruitment.',
+    popular: true,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm (200 DPI)',
+      minKB: 20,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Clear colour passport photo against a plain white/light background, both ears visible, no cap or glasses. Note: recent SSC portals also use live webcam capture during form submission.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 315,
+      heightPx: 158,
+      cmSize: '4.0 cm × 2.0 cm (200 DPI)',
+      minKB: 10,
+      maxKB: 20,
+      format: 'JPG',
+      notes: 'Running-handwriting signature on plain white unruled paper in black or dark blue ink strictly between 10 KB and 20 KB. Never sign in ALL CAPS.',
+    },
+    pdfNote: 'Keep your Class 10 (Matriculation) certificate, Domicile/PRC, NCC, and Caste/EWS certificates handy as clear PDFs under 200 KB–300 KB for document verification.',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 23,
+      cutoffNote: 'General category age limit for SSC GD Constable is typically 18–23 years (OBC +3 yrs, SC/ST +5 yrs relaxation).',
+    },
+    mistakes: [
+      'Uploading a signature written in CAPITAL LETTERS — SSC GD rejects block-letter signatures outright.',
+      'Leaving wide empty white margins around the signature so it looks tiny and blurred inside 10–20 KB.',
+      'Submitting a blurred, sideways, or dark-shadowed selfie photo with cap or tinted spectacles.',
+    ],
+    dos: [
+      'Keep your signature strictly between 10 KB and 20 KB in genuine JPG format (4.0 × 2.0 cm @ 200 DPI).',
+      'Use Auto-Trim and Clean White Background so black ink strokes stay dark and legible.',
+      'Take your passport/live photo facing a bright window against a plain light wall with both ears visible.',
+    ],
+    donts: [
+      'Do not wear caps, helmets, masks, or sunglasses in your SSC GD photo.',
+      'Do not upload PNG screenshots renamed to .jpg into the signature box.',
+      'Do not sign on lined notebook paper or with faint gel ink.',
+    ],
+    faqs: [
+      {
+        q: 'What is the SSC GD Constable signature size and dimension?',
+        a: 'SSC GD requires a horizontal JPG/JPEG signature of 4.0 cm × 2.0 cm (about 315 × 158 px at 200 DPI) strictly between 10 KB and 20 KB.',
+      },
+      {
+        q: 'Do I still need to upload a photo file for SSC GD?',
+        a: 'Recent SSC OTR portals (ssc.gov.in) capture a live photograph via webcam or the mySSC app. If your form or admit-card annexure asks for an uploaded photo, use 3.5 × 4.5 cm JPG between 20 KB and 50 KB.',
+      },
+      {
+        q: 'What is the age limit for SSC GD Constable (General category)?',
+        a: 'Typically 18 to 23 years as of the notification cutoff date, with +3 years relaxation for OBC and +5 years for SC/ST candidates.',
+      },
+    ],
+  },
 ];
 
 export function getExamBySlug(slug: string): ExamPreset | undefined {
