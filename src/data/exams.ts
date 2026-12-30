@@ -2201,6 +2201,71 @@ export const EXAMS: ExamPreset[] = [
       },
     ],
   },
+  {
+    slug: 'ssc-mts',
+    name: 'SSC MTS & Havaldar Photo & Signature Resizer',
+    shortName: 'SSC MTS / Havaldar',
+    category: 'National',
+    conductingBody: 'Staff Selection Commission (SSC — MTS & CBIC/CBN Havaldar)',
+    summary:
+      'Resize your SSC MTS (Non-Technical) and Havaldar signature (4.0×2.0 cm, 10–20 KB JPG) and passport photo (20–50 KB JPG) cleanly for ssc.gov.in.',
+    popular: true,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm (200 DPI)',
+      minKB: 20,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Plain white or light background, front-facing, both ears visible. Recent SSC MTS cycles also use live webcam capture directly inside the portal or mySSC app.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 315,
+      heightPx: 158,
+      cmSize: '4.0 cm × 2.0 cm (200 DPI)',
+      minKB: 10,
+      maxKB: 20,
+      format: 'JPG',
+      notes: 'Running-handwriting signature on plain unruled white paper with black/dark blue ink strictly between 10 KB and 20 KB JPG.',
+    },
+    pdfNote: 'Keep your Class 10 Matriculation certificate, Caste/EWS/OBC-NCL certificate, and ID proof handy as clear PDFs under 200 KB–300 KB for document verification.',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 25,
+      cutoffNote: 'General limit is 18–25 years for MTS & CBN Havaldar (18–27 years for CBIC Havaldar and certain MTS posts), with OBC +3 yrs and SC/ST +5 yrs relaxation.',
+    },
+    mistakes: [
+      'Uploading a miniature or blurred signature because wide blank paper margins were left around the ink.',
+      'Signing in ALL CAPS (block letters), which SSC rejects during scrutiny.',
+      'Exceeding the strict 20 KB ceiling or dropping below 10 KB on the SSC MTS signature box.',
+    ],
+    dos: [
+      'Resize your signature to 4.0 × 2.0 cm (315 × 158 px @ 200 DPI) strictly between 10 KB and 20 KB JPG.',
+      'Turn on Auto-Trim and Clean White Background so strokes look crisp and dark.',
+      'Use natural daylight and a plain white wall if capturing a live webcam photo on ssc.gov.in.',
+    ],
+    donts: [
+      'Do not wear caps, masks, or reflective glasses during your photo capture.',
+      'Do not upload a PNG screenshot renamed to .jpg into the signature field.',
+      'Do not sign on ruled notebook paper or with faint pencil/gel pen.',
+    ],
+    faqs: [
+      {
+        q: 'What is the exact SSC MTS & Havaldar signature size?',
+        a: 'SSC MTS requires a horizontal JPG/JPEG signature of 4.0 cm × 2.0 cm (about 315 × 158 px at 200 DPI) strictly between 10 KB and 20 KB.',
+      },
+      {
+        q: 'What is the SSC MTS photo upload requirement?',
+        a: 'Recent SSC MTS forms on ssc.gov.in use live photo capture via webcam or the mySSC app. When an uploaded file is required, use a 3.5 × 4.5 cm JPG between 20 KB and 50 KB.',
+      },
+      {
+        q: 'What is the age limit difference between SSC MTS and Havaldar?',
+        a: 'Standard General limit is 18–25 years for MTS and CBN Havaldar, and 18–27 years for CBIC Havaldar (plus standard OBC/SC/ST/PwBD relaxations).',
+      },
+    ],
+  },
 ];
 
 export function getExamBySlug(slug: string): ExamPreset | undefined {
