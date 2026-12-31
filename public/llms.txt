@@ -25,6 +25,7 @@
 
 ## Exact-Size & Sub-Document Tools
 - [Resize Image to 20 KB JPG](https://kagazready.in/resize-image-to-20kb)
+- [Increase Image / JPG Size to 20 KB](https://kagazready.in/increase-image-size-to-20kb)
 - [Resize Image to 50 KB JPG](https://kagazready.in/resize-image-to-50kb)
 - [Resize Image to 100 KB JPG](https://kagazready.in/resize-image-to-100kb)
 - [Compress PDF Under 20 KB](https://kagazready.in/compress-pdf-to-20kb)
