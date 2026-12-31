@@ -2266,6 +2266,71 @@ export const EXAMS: ExamPreset[] = [
       },
     ],
   },
+  {
+    slug: 'ssc-cpo',
+    name: 'SSC CPO (SI in Delhi Police / CAPF) Photo & Signature',
+    shortName: 'SSC CPO (SI)',
+    category: 'National',
+    conductingBody: 'Staff Selection Commission (SSC — Delhi Police & CAPFs)',
+    summary:
+      'Resize your SSC CPO (Sub-Inspector in Delhi Police, BSF, CISF, CRPF, ITBP & SSB) signature (4.0×2.0 cm, 10–20 KB JPG) and passport photo (20–50 KB JPG) cleanly.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm (200 DPI)',
+      minKB: 20,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Plain white/light background, front-facing, both ears visible, no cap or glasses. Recent SSC CPO cycles capture a live photo via webcam or the mySSC app.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 315,
+      heightPx: 158,
+      cmSize: '4.0 cm × 2.0 cm (200 DPI)',
+      minKB: 10,
+      maxKB: 20,
+      format: 'JPG',
+      notes: 'Running-handwriting signature in black or dark blue ink on plain white unruled paper strictly between 10 KB and 20 KB JPG.',
+    },
+    pdfNote: 'Keep your Graduation marksheet, Caste/EWS certificate, and (for Delhi Police SI male candidates) a valid LMV Driving Licence handy as clear PDFs under 200–300 KB.',
+    ageDefaults: {
+      minAge: 20,
+      maxAge: 25,
+      cutoffNote: 'General category age limit for SSC CPO is 20–25 years (OBC +3 yrs, SC/ST +5 yrs relaxation).',
+    },
+    mistakes: [
+      'Uploading a signature written in CAPITAL LETTERS — SSC CPO rejects block-letter signatures.',
+      'Leaving wide blank margins around the signature so strokes look pixelated inside the 10–20 KB cap.',
+      'Submitting a blurred, sideways, or dark-shadowed live photo or forgetting glasses glare checks.',
+    ],
+    dos: [
+      'Keep your signature strictly between 10 KB and 20 KB in genuine JPG format (4.0 × 2.0 cm @ 200 DPI).',
+      'Enable Auto-Trim and Clean White Background so the ink remains dark and sharp.',
+      'Stand facing natural daylight against a plain white wall for the live photo check on ssc.gov.in.',
+    ],
+    donts: [
+      'Do not wear caps, helmets, masks, or sunglasses during the photo capture.',
+      'Do not upload PNG screenshots renamed to .jpg.',
+      'Do not sign on lined notebook paper or with faint gel ink.',
+    ],
+    faqs: [
+      {
+        q: 'What is the SSC CPO signature size and dimension?',
+        a: 'SSC CPO requires a horizontal JPG/JPEG signature of 4.0 cm × 2.0 cm (about 315 × 158 px at 200 DPI) strictly between 10 KB and 20 KB.',
+      },
+      {
+        q: 'Is an uploaded photo needed for SSC CPO on ssc.gov.in?',
+        a: 'Recent SSC CPO forms capture a live photograph via webcam or the mySSC app. If an uploaded image is requested, use a 3.5 × 4.5 cm JPG between 20 KB and 50 KB.',
+      },
+      {
+        q: 'What is the SSC CPO age limit and special Delhi Police SI requirement?',
+        a: 'Standard General age limit is 20–25 years (with OBC +3 yrs, SC/ST +5 yrs). Male candidates applying for Delhi Police SI must also hold a valid LMV Driving Licence (motorcycle and car) by the PET/MST stage.',
+      },
+    ],
+  },
 ];
 
 export function getExamBySlug(slug: string): ExamPreset | undefined {
