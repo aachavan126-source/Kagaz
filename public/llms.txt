@@ -1,0 +1,51 @@
+# KagazReady.in
+
+> Free, fast, and private online document-preparation tools and exact upload specification guides for Indian competitive exams, scholarships, and government ID portals.
+
+## Key Facts
+- Website: https://kagazready.in
+- Contact: fusionplaystudios7@gmail.com
+- Language: English (India)
+- Pricing: Completely free, no sign-up required
+- Privacy: User photos, signatures, and PDFs are not stored on KagazReady servers.
+- Disclaimer: Independent utility site, not affiliated with SSC, UPSC, IBPS, SBI, RRB, NTA, CBSE, MEA, ECI, EPFO, or any State PSC. Candidates should verify final requirements with the latest official notification PDF.
+
+## Core Tools
+- [Passport Photo Resizer (+ Name & Date Strip)](https://kagazready.in/photo-resizer): Exact px/cm, DPI header writing (100/200/300/600 DPI), and min/max KB JPG targeting.
+- [Signature Resizer & White-Background Cleaner](https://kagazready.in/signature-resizer): Auto-trims empty white paper margins, removes shadows, sharpens ink, hits 10–20 KB / 5–15 KB / 4–30 KB JPG limits.
+- [Add Name & Date on Photo](https://kagazready.in/add-name-and-date-on-photo): Clean white bottom strip for Name and Date of Photo (DOP) for UPSC, NEET, TNPSC, and MPPSC.
+- [PNG / WebP to JPG Converter](https://kagazready.in/png-to-jpg-converter): Re-encodes PNG/WebP to genuine white-background JPEG with optional KB caps.
+- [PDF Document Compressor](https://kagazready.in/pdf-compressor): Converts and compresses document images into readable A4 PDFs under 20/50/100/200/300/500 KB (with Scan Grayscale mode).
+- [Merge PDF](https://kagazready.in/merge-pdf): Combines and reorders multiple unencrypted PDFs cleanly.
+- [Split PDF](https://kagazready.in/split-pdf): Extracts specific pages or page ranges without losing quality.
+- [Rotate PDF](https://kagazready.in/rotate-pdf): Permanently rotates sideways or upside-down PDF pages (90/180/270 degrees).
+- [Passport Photo Print Sheet Maker](https://kagazready.in/passport-sheet): Arranges 4–24 copies of 3.5×4.5 cm or 2×2 inch photos on 4×6 inch or A4 sheets at 300 DPI.
+- [CGPA & Marks to Percentage Converter](https://kagazready.in/cgpa-calculator): CBSE (×9.5), AKTU/Anna (×10), VTU, Mumbai University, and marks-to-percentage calculator.
+- [Exam Age Eligibility Checker](https://kagazready.in/age-calculator): Exact age on cutoff date with OBC (+3), SC/ST (+5), and PwBD (+10/+13/+15) relaxations.
+
+## Exact-Size & Sub-Document Tools
+- [Resize Image to 20 KB JPG](https://kagazready.in/resize-image-to-20kb)
+- [Resize Image to 50 KB JPG](https://kagazready.in/resize-image-to-50kb)
+- [Resize Image to 100 KB JPG](https://kagazready.in/resize-image-to-100kb)
+- [Compress PDF Under 20 KB](https://kagazready.in/compress-pdf-to-20kb)
+- [Compress PDF Under 100 KB](https://kagazready.in/compress-pdf-to-100kb)
+- [Compress PDF Under 200 KB](https://kagazready.in/compress-pdf-to-200kb)
+- [Compress PDF Under 300 KB](https://kagazready.in/compress-pdf-to-300kb)
+- [NEET UG Postcard Photo (4×6 in, 10–200 KB)](https://kagazready.in/neet-postcard-photo-resizer)
+- [IBPS Left Thumb Impression (240×240 px, 20–50 KB)](https://kagazready.in/ibps-left-thumb-impression-resizer)
+
+## Guides & Reference Hubs
+- [2027 Indian Exam Form Document Checklist & Size Guide](https://kagazready.in/2027-exam-form-document-guide)
+- [All Help Guides](https://kagazready.in/guides)
+- [How to Take an Acceptable Passport Photo at Home on Your Phone](https://kagazready.in/guides/how-to-take-passport-photo-at-home-india)
+- [Pixels vs. CM vs. DPI vs. KB Explained for Indian Exam Forms](https://kagazready.in/guides/dpi-vs-pixels-vs-kb-explained)
+- [Why Exam Portals Reject Signatures as Blurry (And How to Fix It)](https://kagazready.in/guides/fix-blurry-rejected-signature-exam-forms)
+- [How to Fix Common PDF Upload Errors on Indian Govt Portals](https://kagazready.in/guides/pdf-upload-errors-indian-govt-portals)
+
+## Exam & Government ID Presets (34)
+- Central SSC: [SSC CGL / CHSL](https://kagazready.in/exams/ssc-cgl-chsl), [SSC GD Constable](https://kagazready.in/exams/ssc-gd), [SSC MTS / Havaldar](https://kagazready.in/exams/ssc-mts), [SSC CPO (SI)](https://kagazready.in/exams/ssc-cpo)
+- UPSC & Defence: [UPSC CSE](https://kagazready.in/exams/upsc-cse), [Agniveer Army / Navy / IAF](https://kagazready.in/exams/agniveer)
+- Banking & Railways: [IBPS PO / Clerk](https://kagazready.in/exams/ibps-po-clerk), [SBI PO / Clerk](https://kagazready.in/exams/sbi-po-clerk), [RRB NTPC / Group D](https://kagazready.in/exams/rrb-ntpc)
+- Entrance & Teaching: [NEET UG](https://kagazready.in/exams/neet-ug), [JEE Main](https://kagazready.in/exams/jee-main), [GATE (GOAPS)](https://kagazready.in/exams/gate), [CUET UG](https://kagazready.in/exams/cuet-ug), [UGC NET](https://kagazready.in/exams/ugc-net), [CTET](https://kagazready.in/exams/ctet)
+- Government IDs & Portals: [PAN Card (NSDL / UTIITSL)](https://kagazready.in/exams/pan-card), [Indian Passport (2×2 in)](https://kagazready.in/exams/indian-passport), [Driving Licence (Sarathi / Parivahan)](https://kagazready.in/exams/driving-licence), [Voter ID (NVSP)](https://kagazready.in/exams/voter-id), [NSP Scholarship](https://kagazready.in/exams/nsp-scholarship), [EPFO / UAN KYC](https://kagazready.in/exams/epfo-kyc)
+- State PSCs: [BPSC](https://kagazready.in/exams/bpsc), [UPPSC](https://kagazready.in/exams/uppsc), [MPSC](https://kagazready.in/exams/mpsc), [TNPSC](https://kagazready.in/exams/tnpsc), [RPSC / SSO](https://kagazready.in/exams/rpsc), [MPPSC](https://kagazready.in/exams/mppsc), [KPSC](https://kagazready.in/exams/kpsc), [WBCS / WBPSC](https://kagazready.in/exams/wbcs), [OPSC](https://kagazready.in/exams/opsc), [TGPSC / TSPSC](https://kagazready.in/exams/tspsc), [APPSC](https://kagazready.in/exams/appsc), [GPSC / OJAS](https://kagazready.in/exams/gpsc), [HPSC / HSSC](https://kagazready.in/exams/hpsc)
