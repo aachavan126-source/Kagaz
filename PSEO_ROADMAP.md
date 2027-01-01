@@ -30,7 +30,7 @@ Before starting Day 1 of new pages, thicken these existing `exams.ts` presets (f
 - [x] **Day 4:** `/exams/ssc-gd` — SSC GD Constable Photo & Signature Resizer
 - [x] **Day 5:** `/exams/ssc-mts` — SSC MTS & Havaldar Photo & Signature Resizer
 - [x] **Day 6:** `/exams/ssc-cpo` — SSC CPO (SI in Delhi Police / CAPF) Photo & Signature
-- [ ] **Day 7:** `/exams/ssc-je` — SSC JE Photo & Signature Resizer
+- [x] **Day 7:** `/exams/ssc-je` — SSC JE Photo & Signature Resizer
 - [ ] **Day 8:** `/exams/ssc-stenographer` — SSC Stenographer Photo & Signature Resizer
 - [ ] **Day 9:** `/exams/upsc-nda-cds` — UPSC NDA & CDS Photo (Name & Date) & Signature
 - [ ] **Day 10:** `/exams/upsc-capf` — UPSC CAPF AC Photo, Signature & ID Proof PDF

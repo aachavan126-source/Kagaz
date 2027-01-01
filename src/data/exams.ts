@@ -2331,6 +2331,71 @@ export const EXAMS: ExamPreset[] = [
       },
     ],
   },
+  {
+    slug: 'ssc-je',
+    name: 'SSC JE (Junior Engineer) Photo & Signature Resizer',
+    shortName: 'SSC JE',
+    category: 'National',
+    conductingBody: 'Staff Selection Commission (SSC — Civil, Mechanical & Electrical)',
+    summary:
+      'Resize your SSC JE (Junior Engineer) signature (4.0×2.0 cm, 10–20 KB JPG) and passport photograph (20–50 KB JPG) cleanly for CPWD, BRO, MES, CWC & central engineering posts on ssc.gov.in.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm (200 DPI)',
+      minKB: 20,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Clear colour passport photo against a plain white/light background, both ears visible, no cap or glasses. Recent SSC JE cycles capture a live photo via webcam or the mySSC app.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 315,
+      heightPx: 158,
+      cmSize: '4.0 cm × 2.0 cm (200 DPI)',
+      minKB: 10,
+      maxKB: 20,
+      format: 'JPG',
+      notes: 'Running-handwriting signature in black or dark blue ink on plain unruled white paper strictly between 10 KB and 20 KB JPG.',
+    },
+    pdfNote: 'Keep your Engineering Degree / Diploma marksheets, provisional certificate, Caste/EWS certificate, and ID proof handy as clear PDFs under 200–300 KB for document verification.',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 32,
+      cutoffNote: 'General upper limit is up to 30 years for most posts (CWC, BRO, MES, etc.) and up to 32 years for CPWD posts, with OBC +3 yrs and SC/ST +5 yrs relaxation.',
+    },
+    mistakes: [
+      'Uploading a signature written in CAPITAL LETTERS — SSC JE rejects block-letter signatures.',
+      'Leaving wide blank paper margins around the signature so it turns blurry inside 10–20 KB.',
+      'Taking the SSC JE live photo with spectacles glare, cap, or poor backlighting.',
+    ],
+    dos: [
+      'Resize your signature strictly between 10 KB and 20 KB in genuine JPG format (4.0 × 2.0 cm @ 200 DPI).',
+      'Use Auto-Trim and Clean White Background so thin ink strokes stay crisp and legible.',
+      'Check your department-specific age limit (30 vs 32 years for General category) before locking your OTR form.',
+    ],
+    donts: [
+      'Do not upload PNG screenshots renamed to .jpg into the signature field.',
+      'Do not sign on ruled notebook paper or with faint gel ink.',
+      'Do not wear masks, caps, or sunglasses during the photo capture.',
+    ],
+    faqs: [
+      {
+        q: 'What is the SSC JE signature size and pixel dimension?',
+        a: 'SSC JE requires a horizontal JPG/JPEG signature of 4.0 cm × 2.0 cm (about 315 × 158 px at 200 DPI) strictly between 10 KB and 20 KB.',
+      },
+      {
+        q: 'Do I need to upload a photo file for SSC JE on ssc.gov.in?',
+        a: 'Recent SSC JE applications capture a live photograph through the portal webcam or the mySSC app. When an uploaded image is asked for, use a 3.5 × 4.5 cm JPG between 20 KB and 50 KB.',
+      },
+      {
+        q: 'What is the SSC JE upper age limit for Civil, Mechanical and Electrical?',
+        a: 'General candidates can apply up to 30 years for most departments (MES, BRO, CWC, etc.) and up to 32 years for CPWD posts, with standard OBC (+3 yrs), SC/ST (+5 yrs), and PwBD relaxations.',
+      },
+    ],
+  },
 ];
 
 export function getExamBySlug(slug: string): ExamPreset | undefined {
