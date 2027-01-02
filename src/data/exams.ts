@@ -2396,6 +2396,71 @@ export const EXAMS: ExamPreset[] = [
       },
     ],
   },
+  {
+    slug: 'ssc-stenographer',
+    name: 'SSC Stenographer Grade C & D Photo & Signature Resizer',
+    shortName: 'SSC Stenographer',
+    category: 'National',
+    conductingBody: 'Staff Selection Commission (SSC — Grade C & Grade D)',
+    summary:
+      'Resize your SSC Stenographer (Grade C & D) signature (4.0×2.0 cm, 10–20 KB JPG) and passport photo (20–50 KB JPG) cleanly for ssc.gov.in.',
+    popular: false,
+    photo: {
+      label: 'Passport Photograph',
+      widthPx: 276,
+      heightPx: 354,
+      cmSize: '3.5 cm × 4.5 cm (200 DPI)',
+      minKB: 20,
+      maxKB: 50,
+      format: 'JPG',
+      notes: 'Plain white/light background, front-facing, both ears visible, no cap or dark glasses. Recent SSC Stenographer forms on ssc.gov.in use live webcam capture or the mySSC app.',
+    },
+    signature: {
+      label: 'Signature',
+      widthPx: 315,
+      heightPx: 158,
+      cmSize: '4.0 cm × 2.0 cm (200 DPI)',
+      minKB: 10,
+      maxKB: 20,
+      format: 'JPG',
+      notes: 'Running-handwriting signature in black or dark blue ink on plain unruled white paper strictly between 10 KB and 20 KB JPG.',
+    },
+    pdfNote: 'Keep your Class 12 passing certificate, Caste/EWS/OBC-NCL certificate, and ID proof ready as clear PDFs under 200–300 KB for document verification.',
+    ageDefaults: {
+      minAge: 18,
+      maxAge: 30,
+      cutoffNote: 'General category age limit is 18–27 years for Grade D and 18–30 years for Grade C (OBC +3 yrs, SC/ST +5 yrs relaxation).',
+    },
+    mistakes: [
+      'Uploading a signature written in CAPITAL LETTERS — SSC rejects block-letter signatures.',
+      'Leaving wide empty white borders around the signature so it looks tiny and blurred inside 10–20 KB.',
+      'Taking the live SSC photo in dim light, with spectacles glare, or against a patterned wall.',
+    ],
+    dos: [
+      'Resize your signature strictly between 10 KB and 20 KB in genuine JPG format (4.0 × 2.0 cm @ 200 DPI).',
+      'Use Auto-Trim and Clean White Background so thin ink strokes remain dark and sharp.',
+      'Stand facing natural window daylight against a plain white wall for the live photo capture on ssc.gov.in.',
+    ],
+    donts: [
+      'Do not upload PNG screenshots renamed to .jpg into the signature box.',
+      'Do not wear caps, helmets, masks, or sunglasses during the photo capture.',
+      'Do not sign on ruled notebook paper or with faint gel ink.',
+    ],
+    faqs: [
+      {
+        q: 'What is the SSC Stenographer signature size and dimension?',
+        a: 'SSC Stenographer requires a horizontal JPG/JPEG signature of 4.0 cm × 2.0 cm (about 315 × 158 px at 200 DPI) strictly between 10 KB and 20 KB.',
+      },
+      {
+        q: 'Is an uploaded photo needed for SSC Stenographer on ssc.gov.in?',
+        a: 'Recent SSC Stenographer cycles capture a live photograph via webcam or the mySSC app. If an uploaded image is requested, use a 3.5 × 4.5 cm JPG between 20 KB and 50 KB.',
+      },
+      {
+        q: 'What is the age limit for SSC Stenographer Grade C vs Grade D?',
+        a: 'Standard General age limit is 18–30 years for Grade C and 18–27 years for Grade D, with OBC (+3 yrs), SC/ST (+5 yrs), and PwBD relaxations.',
+      },
+    ],
+  },
 ];
 
 export function getExamBySlug(slug: string): ExamPreset | undefined {

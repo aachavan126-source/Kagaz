@@ -43,8 +43,8 @@
 - [Why Exam Portals Reject Signatures as Blurry (And How to Fix It)](https://kagazready.in/guides/fix-blurry-rejected-signature-exam-forms)
 - [How to Fix Common PDF Upload Errors on Indian Govt Portals](https://kagazready.in/guides/pdf-upload-errors-indian-govt-portals)
 
-## Exam & Government ID Presets (35)
-- Central SSC: [SSC CGL / CHSL](https://kagazready.in/exams/ssc-cgl-chsl), [SSC GD Constable](https://kagazready.in/exams/ssc-gd), [SSC MTS / Havaldar](https://kagazready.in/exams/ssc-mts), [SSC CPO (SI)](https://kagazready.in/exams/ssc-cpo), [SSC JE](https://kagazready.in/exams/ssc-je)
+## Exam & Government ID Presets (36)
+- Central SSC: [SSC CGL / CHSL](https://kagazready.in/exams/ssc-cgl-chsl), [SSC GD Constable](https://kagazready.in/exams/ssc-gd), [SSC MTS / Havaldar](https://kagazready.in/exams/ssc-mts), [SSC CPO (SI)](https://kagazready.in/exams/ssc-cpo), [SSC JE](https://kagazready.in/exams/ssc-je), [SSC Stenographer](https://kagazready.in/exams/ssc-stenographer)
 - UPSC & Defence: [UPSC CSE](https://kagazready.in/exams/upsc-cse), [Agniveer Army / Navy / IAF](https://kagazready.in/exams/agniveer)
 - Banking & Railways: [IBPS PO / Clerk](https://kagazready.in/exams/ibps-po-clerk), [SBI PO / Clerk](https://kagazready.in/exams/sbi-po-clerk), [RRB NTPC / Group D](https://kagazready.in/exams/rrb-ntpc)
 - Entrance & Teaching: [NEET UG](https://kagazready.in/exams/neet-ug), [JEE Main](https://kagazready.in/exams/jee-main), [GATE (GOAPS)](https://kagazready.in/exams/gate), [CUET UG](https://kagazready.in/exams/cuet-ug), [UGC NET](https://kagazready.in/exams/ugc-net), [CTET](https://kagazready.in/exams/ctet)
